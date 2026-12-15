@@ -2,8 +2,9 @@
 
 Journey-and-supplies review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/trailmixture/
 
-Current version: 1.10
+Current version: 1.10.1
 
+- v1.10.1: painted pictures for the last four events (bear, marmot, wildflowers, ranger). Every event now has a picture.
 - v1.10: the Set 3 painted pictures are in: 16 souvenirs on the shelf (`SOUV_ART`) and the four crew members walking behind the cart (`CREW_ART`: Bea, Moe, Ty, Al). Still emoji only: the bear, marmot, wildflower and ranger events.
 - v1.9.1: the Set 4 painted pictures are in: all 17 stop badges and the 3 story pictures now show the Central Valley to High Sierra route. `stop-summit` arrived with an empty transparency layer, so its round edge was rebuilt from its black background. Still emoji only: the bear, marmot, wildflower and ranger events.
 - v1.9:
