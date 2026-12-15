@@ -2,8 +2,19 @@
 
 Journey-and-supplies review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/trailmixture/
 
-Current version: 1.1
+Current version: 1.2
 
+- v1.2 (everything below reuses the shared files Mole-ky Way! uses; nothing was built twice):
+  - **CHEM 1A trail**: add `?course=1A`. 11 stops for OpenStax chapters 1 to 11, the Final Boss 1A bank for the Summit, progress saved apart from CHEM 3A. Each 1A stop borrows a painted picture from the 3A set. No offline copy and no lesson videos for 1A yet.
+  - **Second chance, method cards, new numbers**: after a miss, the next trail question is a similar one on the same skill (+5 miles if it is right on the first try). The hint and the feedback after a miss show the class method card (`games/brand/methods.v1.js`, CHEM 3A only). About 1 in 5 trail questions in a calculation chapter is a new-numbers question (`finalexam/assets/gen.js`).
+  - **Trail report** at every stop: strong skills, skills to practice with a link to the game that practices each one (`questionbank/skills.json`), and the chapter video. The Trail Journal lists the skills missed most.
+  - **Daily Trail** (60 miles, a new chapter each day, streak badges) and **Weak-Spot Detour** (80 miles from the up-to-three chapters with the lowest first-try score: at least 4 answers and under 85%).
+  - **Crew of four**: Bea, Moe, Ty and Al each have their own health. Under 25, a crew member rides in the cart and the cart goes 10% slower.
+  - **23 events** (10 new) and **lab-skill questions** made in code (`labQ`): read a graduated cylinder, read a buret, pick the glassware. Rivers have a new "read the depth gauge" crossing. Lab-skill questions are not sent to the stats.
+  - **Proof of practice** code in the Trail Journal (same format as Mole-ky Way!, check word `trailmixture-proof-1`). Goal links: `?goal=daily3`, `?goal=stops5`, `?goal=summit1`, `?goal=xp500`; `?goal=off` clears it.
+  - **Class board** with a team goal: Firebase path `tmboards/<class>/<week>/<uid>`. The rules for that path are in `finalexam/tools/firebase-rules.json` and must be published in the Firebase console before the board works. `?teach=<class code>` is the instructor view; `?net=local` keeps the board in the browser for tests.
+  - **Sound**: a soft tune and a few effects made in code. Off until the student taps 🔇.
+  - **Painted stops in the trail scene**: the stop ahead and the place just left are drawn with their painted pictures. Digby and the cart are still drawn in code (see ART-BRIEF.md, Image 23).
 - v1.1: painted art (made in ChatGPT from `ART-BRIEF.md`, converted to 256 px WebP in `assets/`, about 450 KB in all): the logo, a picture for each of the 14 stops (Day Hike list and the "You reached…" report), Base Camp (send-off at the start of the Long Trail), Summit Station (finish report), and the four trip tiles. Every picture falls back to the old drawn icon or emoji if it can't load. `assets/share.jpg` is the link-preview picture (Open Graph tags). The moving trail scene (cart, Digby, scenery) is still drawn in code. `tools/check.js` now checks that all 21 pictures are present.
 - v1.0: first version. An original game in the trail-journey genre (its own name, story, art and events).
 

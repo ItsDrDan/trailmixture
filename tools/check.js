@@ -15,8 +15,13 @@ scripts.forEach((s, i) => { try { new Function(s); } catch (e) { ok(false, 'scri
 const win = {}; try { new Function('window', scripts[0])(win); } catch (e) { ok(false, 'snapshot script throws: ' + e.message); }
 const snap = win.BANK_SNAPSHOT || { items: [], videos: {} };
 const game = scripts[1] || '';
-const grab = (name, end) => { const m = game.match(new RegExp('const ' + name + '=([\\s\\S]*?)' + end)); try { return m ? new Function('return ' + m[1])() : null; } catch (e) { return null; } };
+const grab = (name, end, is1A) => { const m = game.match(new RegExp('const ' + name + '=([\\s\\S]*?)' + end)); try { return m ? new Function('IS1A', 'return ' + m[1])(!!is1A) : null; } catch (e) { return null; } };
 const STOPS = grab('STOPS', ';\\nconst SUMMIT') || [], BIO = grab('BIO', ';\\nconst sky') || {}, EVENTS = grab('EVENTS', ';\\nconst RANDOM_EVENTS') || {}, RANDOM = grab('RANDOM_EVENTS', ';\\n') || [], RIVERS = grab('RIVERS', ';') || {};
+/* the CHEM 1A trail (?course=1A): 11 OpenStax chapters, each borrowing a painted stop picture */
+const STOPS1A = grab('STOPS', ';\\nconst SUMMIT', true) || [], RIVERS1A = grab('RIVERS', ';', true) || {};
+ok(STOPS1A.length === 11 && STOPS1A.every((s, i) => s.ch === i + 1), 'CHEM 1A STOPS must list chapters 1 to 11 in order');
+for (const s of STOPS1A) { ok(BIO[s.bio] && BIO[s.bio].length === 7, '1A stop ' + s.name + ': scenery is not in BIO'); ok(/^stop-\d+$/.test(s.art || '') && fs.existsSync(path.join(ROOT, 'assets', s.art + '.webp')), '1A stop ' + s.name + ': art picture is missing'); }
+ok(Object.keys(RIVERS1A).length === 4 && Object.keys(RIVERS1A).every(k => +k >= 1 && +k <= 10), 'CHEM 1A RIVERS: 4 rivers on legs 1 to 10');
 ok(STOPS.length === 14 && STOPS.every((s, i) => s.ch === i + 1), 'STOPS must list chapters 1 to 14 in order (found ' + STOPS.map(s => s.ch).join(',') + ')');
 ok(new Set(STOPS.map(s => s.name)).size === 14, 'stop names must be different');
 for (const s of STOPS) ok(BIO[s.bio] && BIO[s.bio].length === 7, 'stop ' + s.name + ': scenery "' + s.bio + '" is not in BIO');
@@ -24,14 +29,14 @@ ok(BIO.peak && BIO.meadow, 'BIO needs peak (Summit) and meadow (Trail School)');
 ok(Object.keys(RIVERS).length === 4 && Object.keys(RIVERS).every(k => +k >= 1 && +k <= 13), 'RIVERS: 4 rivers on legs 1 to 13');
 ok(RANDOM.length >= 8 && RANDOM.every(id => EVENTS[id]), 'every RANDOM_EVENTS id is in EVENTS');
 ok(EVENTS.hungry && EVENTS.berries, 'EVENTS needs hungry (empty food crate) and berries (Trail School)');
-const FX = ['food', 'health', 'parts', 'coins', 'miles', 'day'];
+const FX = ['food', 'health', 'parts', 'coins', 'miles', 'day', 'one'];   /* one: 1 = the health change is for one crew member */
 for (const [id, ev] of Object.entries(EVENTS)) {
   ok(ev.ic && ev.t && Array.isArray(ev.o) && ev.o.length >= 1 && ev.o.length <= 3, 'event ' + id + ': icon, text and 1 to 3 choices');
   ok(ev.o.some(o => !o.need), 'event ' + id + ': at least one choice must always be possible');
   for (const o of ev.o || []) {
     const outs = o.solve ? [o.win, o.lose] : [o];
     ok(o.l && outs.every(r => r && r.m && r.fx && Object.keys(r.fx).every(k => FX.includes(k) && Number.isFinite(r.fx[k]))), 'event ' + id + ' choice "' + o.l + '": needs a message and known fx keys');
-    if (o.need) ok(['parts', 'c5', 'c6'].includes(o.need), 'event ' + id + ': unknown need ' + o.need);
+    if (o.need) ok(['parts', 'c5', 'c6', 'f15'].includes(o.need), 'event ' + id + ': unknown need ' + o.need);
   }
 }
 for (let ch = 1; ch <= 14; ch++) {
@@ -49,16 +54,20 @@ ok(/ddTour\.init\(\s*\{\s*id\s*:\s*'trailmixture'\s*,\s*button\s*:\s*'#tourSlot'
 ok(/html\s*\{[^}]*touch-action\s*:\s*manipulation/.test(html), 'CSS has html{touch-action:manipulation}');
 const steps = (html.match(/const TOUR_STEPS=\[([\s\S]*?)\];/) || [])[1] || '';
 const targets = [...steps.matchAll(/\['#([\w-]+)'/g)].map(m => m[1]);
-for (const t of targets) ok(html.includes('id="' + t + '"') || /^m-(school|trail|hike|summit)$/.test(t), 'tour target #' + t + ' is not in the page');
-for (const t of ['m-school', 'm-trail', 'm-hike', 'm-summit', 'statBar', 'paceRow', 'btnRow', 'campBtn', 'journey', 'refPanel']) ok(targets.includes(t), 'the tour covers #' + t);
+for (const t of targets) ok(html.includes('id="' + t + '"') || /^m-(school|daily|trail|hike|detour|summit)$/.test(t), 'tour target #' + t + ' is not in the page');
+for (const t of ['m-school', 'm-daily', 'm-trail', 'm-hike', 'm-detour', 'm-summit', 'statBar', 'crewRow', 'paceRow', 'btnRow', 'sndBtn', 'campBtn', 'journey', 'boardPanel', 'refPanel']) ok(targets.includes(t), 'the tour covers #' + t);
 ok(!/scrollIntoView\s*\(/.test(game), 'never call scrollIntoView (use ddView)');
 ok(!/\(\?<[=!]/.test(game), 'no regex lookbehind (old iOS Safari)');
 ok(/questionbank\/qb\.js/.test(html), 'loads the shared question bank (qb.js)');
-for (const k of ['school', 'trail', 'hike', 'summit']) ok(new RegExp(k + ":'[^']+'").test((html.match(/const KIND=\{[^}]+\}/) || [''])[0]), 'trip kind ' + k + ' needs a stats name (KIND)');
+for (const k of ['school', 'daily', 'trail', 'hike', 'detour', 'summit']) ok(new RegExp(k + ":'[^']+'").test((html.match(/const KIND=\{[^}]+\}/) || [''])[0]), 'trip kind ' + k + ' needs a stats name (KIND)');
 const art = ['logo', 'stop-base', 'stop-summit', 'mode-school', 'mode-trail', 'mode-hike', 'mode-summit'].concat(STOPS.map(s => 'stop-' + s.ch));
 ok(art.length === 21, 'expected 21 pictures, found ' + art.length);
 for (const a of art) ok(fs.existsSync(path.join(ROOT, 'assets', a + '.webp')), 'missing picture assets/' + a + '.webp');
 ok(fs.existsSync(path.join(ROOT, 'assets', 'share.jpg')) && /og:image/.test(html), 'missing assets/share.jpg or its og:image tag');
-for (const k of ['school', 'trail', 'hike', 'summit']) ok(new RegExp("\\['" + k + "',").test(game), 'trip tile ' + k + ' (its picture is assets/mode-' + k + '.webp)');
+for (const k of ['school', 'daily', 'trail', 'hike', 'detour', 'summit']) ok(new RegExp("\\['" + k + "',").test(game), 'trip tile ' + k + ' is missing from the home screen');
+for (const s of ['methods.v1.js', 'gen.js', 'namefilter.js']) ok(html.includes(s), 'shared script not loaded: ' + s);
+ok(/tmboards/.test(game) && !/mwboards/.test(game), 'the class board must use its own tmboards path');
+ok(/trailmixture-proof-1/.test(game), 'the proof-of-practice code needs its own check word');
+ok(Object.keys(EVENTS).length >= 23, 'expected 23 or more events');
 console.log(bad ? `${bad} problem(s) in ${file}` : `OK · ${file}: 14 stops, ${art.length} pictures, ${Object.keys(EVENTS).length} events, ${snap.items.length} snapshot items, ${Object.keys(snap.videos).length} videos, tour wired`);
 process.exit(bad ? 1 : 0);

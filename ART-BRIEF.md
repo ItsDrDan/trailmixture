@@ -75,6 +75,14 @@ A wide **1200 × 630** picture (not a badge, no gold ring, no transparency): Dig
 
 File name: `share.png`
 
+## Image 23 (optional): Digby and the cart for the moving scene
+
+This one is **not** a badge. Draw **only Digby pulling the lab cart**, side view, facing right, exactly as in the logo, on a **fully transparent background**: no gold ring, no sky, no ground, no shadow. A wide image, about **1200 × 600**, with Digby and the cart filling most of it and all four feet and both wheels resting on the same straight line near the bottom edge. No words.
+
+File name: `sprite-cart.png`
+
+The game will use it in place of the simple drawn cart in the moving trail scene.
+
 ## When you're done
 
 Put the PNG files in a folder (for example `Desktop/Trail Mixture art/`) and tell Claude where they are. Claude will crop them, convert them to small `.webp` files, add them to the game and the Study Hub, and check how they look on a phone. A partial set is fine: the game keeps its drawn icons for any picture that is missing. The logo alone is enough to give the game its picture on the Study Hub.

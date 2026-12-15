@@ -13,6 +13,9 @@
    · hike (Day Hike, one chapter) · summit (Summit Climb, all chapters). Deep links: ?school=1 ?trail=1 ?ch=6 ?summit=1
  RULES Dr. Dan accepted for arcade-style games: no lockouts, no timer, never reward speed over accuracy.
    Nobody is ever "out": an empty food crate or a worn-out crew costs days, not the game.
+ v1.2: CHEM 1A trail (?course=1A), crew of four, 23 events, lab-skill questions (labQ), class method cards + second chance + new numbers
+   (same shared files as Mole-ky Way!: methods.v1.js, gen.js), trail report, Daily Trail, Weak-Spot Detour, proof-of-practice code, class board
+   (tmboards), sound (off by default), painted stops in the trail scene.
  ART: painted pictures in assets/ (made in ChatGPT from ART-BRIEF.md, 256 px WebP): logo, stop-1..14, stop-base, stop-summit,
    mode-school/trail/hike/summit, share.jpg (link preview). Every picture falls back to the drawn icon or emoji if it can't load.
    The moving trail scene (cart, Digby, scenery) is still drawn in code.
@@ -32,6 +35,9 @@
 <script src="https://itsdrdan.github.io/games/brand/icons.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/party.v1.js" defer></script>
+<script src="https://itsdrdan.github.io/finalexam/assets/namefilter.js" defer></script><!-- shared nickname filter (cgBadName), used by the class board -->
+<script src="https://itsdrdan.github.io/games/brand/methods.v1.js" defer></script><!-- shared "How we solve it in class" method cards (ddMethod), CHEM 3A -->
+<script src="https://itsdrdan.github.io/finalexam/assets/gen.js" defer></script><!-- shared new-numbers calculation templates (FBGEN); needs chemparse above -->
 <style>
 :root{--ink:#22313b;--muted:#5c6a75;--line:#e4dfd3;--card:#fffefa;--blue:#4a9fd6}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -65,7 +71,7 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .hikes button img{grid-row:span 2;width:46px;height:46px;display:block}.hikes button small{grid-column:2/-1;font-size:12px;font-weight:600;color:#4c5a65}.hikes .st{color:#e7a81c;letter-spacing:.05em}.hikes .st i{font-style:normal;color:#d8dce0}
 #newTrail{margin-top:10px}
 /* layout */
-.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"card ref" "card jour" "card vid";gap:14px;align-items:start;margin-top:10px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"card ref" "card jour" "card board" "card vid";gap:14px;align-items:start;margin-top:10px}
 #homeCard,#practice{grid-area:card;min-width:0}#practice{position:relative;overflow:hidden}#refPanel{grid-area:ref}#journey{grid-area:jour}#videoPanel{grid-area:vid}
 #practice:before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#e0675a,#f7c968,#43b6a8,#2f8fd0,#ad8cce)}
 .toprow{display:flex;justify-content:space-between;align-items:center;gap:12px}.toprow h2{min-width:0}#campBtn{flex:none}
@@ -134,6 +140,21 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .bank svg,.bank img{max-width:100%;height:auto}.bank figure{margin:.4em 0}
 .bank kbd{display:inline-block;border:1px solid #b9c4ce;border-bottom-width:3px;border-radius:6px;padding:0 6px;background:#fff;font-size:.9em}
 .tally .stat{flex:0 1 130px}
+/* class board, team goal, proof of practice (same styles as Mole-ky Way!) */
+.lb p{margin:0 0 8px;font-size:13.5px;font-weight:600}.lb label{display:block;font-size:13px;font-weight:800;margin:8px 0 3px}.lb input{width:100%;box-sizing:border-box;min-height:44px;font:inherit;font-size:16px;font-weight:700;padding:8px 10px;border:2px solid #d5dce2;border-radius:10px;background:#fff;color:inherit}
+.lb .lbrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.lb .lbrow .btn{min-height:44px;font-size:14px}.lb .lbq{background:#fff;border:2px solid #d5dce2}.lb .lbname{display:flex;gap:8px}.lb .lbname input{flex:1;min-width:0}
+.lb ol{list-style:none;margin:6px 0 0;padding:0}.lb li{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;padding:7px 8px;border-radius:10px;font-weight:700;font-size:14.5px}.lb li:nth-child(odd){background:#f3f6f8}.lb li.me{background:#fff3cf;outline:2px solid #f2b632}.lb li .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lb li .xp{font-variant-numeric:tabular-nums;font-weight:800}.lb .gap{text-align:center;font-weight:800;color:#6b7a86;padding:2px}.lb .warn{color:#a3341d}
+.tch h5{margin:12px 0 4px;font-size:14px}.tch table{width:100%;border-collapse:collapse;font-size:13.5px;font-weight:700}.tch th,.tch td{text-align:right;padding:5px 6px;border-bottom:1px solid #e3e8ec}.tch th:first-child,.tch td:first-child{text-align:left}.tch .tgrid{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14.5px;font-weight:700}.tch .tgrid span:nth-child(even){text-align:right}.tch a{font-weight:800;overflow-wrap:anywhere}.tch code{display:block;background:#f3f6f8;border-radius:8px;padding:6px 8px;font-size:12.5px;overflow-wrap:anywhere;margin:2px 0 6px}
+.team{background:#f1ecff;border:2px solid #cfc2f2;border-radius:12px;padding:10px 12px;margin:8px 0}.team b{display:block;font-size:15px}.team small{display:block;font-size:13px;font-weight:700;margin-top:6px}.team.won{background:#e8f6ea;border-color:#8cc797}.tbar{height:14px;background:#fff;border:2px solid #b9a8e6;border-radius:99px;overflow:hidden;margin-top:8px}.tbar i{display:block;height:100%;background:linear-gradient(90deg,#8d6fe0,#c56fd6);border-radius:99px}
+.pfgoal{background:#fff6dc;border:2px solid #ecc765;border-radius:12px;padding:9px 12px;margin:0 0 8px;font-size:14px;font-weight:700}.pfgoal.met{background:#e8f6ea;border-color:#8cc797}.pfgoal div{margin-top:3px}
+.pfcard{background:#fff;border:2px solid #cfd8e0;border-radius:12px;padding:12px;font-size:14px;font-weight:700}.pfcard .pft{font-family:Fredoka,inherit;font-size:16px;font-weight:700;margin-bottom:6px}.pfcard label{display:block;font-size:13px;font-weight:800;margin:6px 0 3px}.pfcard input,.pfv input{width:100%;box-sizing:border-box;min-height:44px;font:inherit;font-size:16px;font-weight:700;padding:8px 10px;border:2px solid #d5dce2;border-radius:10px;background:#fff;color:inherit}
+.pfgrid{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:10px 0}.pfgrid span:nth-child(even){text-align:right;font-variant-numeric:tabular-nums}.pfcode{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px;font-weight:800;letter-spacing:.04em;background:#f3f6f8;border-radius:10px;padding:10px;text-align:center;overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}.pfcode.empty{font-family:inherit;font-size:14px;letter-spacing:0;font-weight:700}.pfnote{font-size:12.5px;font-weight:600;margin:8px 0 0}
+.pfv{margin-top:10px;font-size:13.5px;font-weight:700}.pfv summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.pfv label{display:block;font-size:13px;font-weight:800;margin:6px 0 3px}.pfv .out{margin-top:8px}
+#boardPanel{grid-area:board}#boardPanel>summary{background:linear-gradient(120deg,#eef6ff,#f3ecff)}.toprow .tools{display:flex;gap:6px;flex:0 0 auto}#sndBtn{min-width:44px;padding-left:8px;padding-right:8px}
+.eqline{text-align:center;font-weight:800;margin:8px 0 0}.hintbox .ddm-card,.fb .ddm-card{margin-top:10px;text-align:left}
+.mrep{text-align:left;background:#f6f8fb;border:2px solid #e1e7ee;border-radius:14px;padding:10px 12px;margin:12px 0 4px;font-size:14px;font-weight:600;color:#26304f}.mrep b.t{display:block;font-size:14.5px;margin-bottom:4px}.mrep ul{margin:4px 0 6px;padding-left:20px}.mrep li{margin:3px 0}.mrep a{font-weight:800}.mrep .linkbtn{font-weight:800}
+.weak{margin:0;padding-left:20px;font-size:13.5px;font-weight:600}.weak li{margin:3px 0}.weak a{font-weight:800}
+.crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 0}.crew span{font-size:12px;font-weight:800;background:#fff;border:1px solid #e6e0d2;border-radius:10px;padding:3px 7px;white-space:nowrap;overflow:hidden}.crew b{float:right;font-variant-numeric:tabular-nums}.crew i{display:block;clear:both;height:5px;border-radius:9px;background:#efe9da;margin-top:2px}.crew u{display:block;height:100%;border-radius:9px;background:#e0675a}.crew .ride{background:#fff3e6;border-color:#e9b98a}
 /* side panels */
 .side{padding:0}.side>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:900;font-size:17px;min-height:48px;display:flex;align-items:center;gap:8px;border-radius:22px}
 .side>summary::-webkit-details-marker{display:none}.side>summary:after{content:'▸';margin-left:auto;transition:transform .15s}.side[open]>summary:after{transform:rotate(90deg)}
@@ -149,7 +170,7 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .vwrap{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#222}.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#fff8e6;border:3px solid #f0cf86;border-radius:16px;padding:12px 18px;font-weight:800;pointer-events:none;transition:.3s;z-index:50;max-width:92vw}.toast.on{opacity:1;transform:translate(-50%,0)}
 .confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 3s linear forwards;z-index:40;pointer-events:none}@keyframes fall{to{transform:translateY(calc(var(--ddVh,1vh)*105)) rotate(720deg)}}
-@media(max-width:1000px){.main{grid-template-columns:1fr;grid-template-areas:"card" "ref" "jour" "vid"}}
+@media(max-width:1000px){.main{grid-template-columns:1fr;grid-template-areas:"card" "ref" "jour" "board" "vid"}}
 @media(max-width:700px){.app{padding:10px}.card{padding:14px}.hero{padding:12px 14px}.subtitle{display:none}.logo{width:72px;flex-basis:72px}.options{grid-template-columns:1fr}
  .toprow h2{font-size:21px}.prompt{font-size:18px}.scene{height:118px;margin:8px 0 6px}.pace{margin:6px 0 0}.pace button{font-size:13.5px}.stat b{font-size:18px}.stat small{font-size:10.5px}.event b{font-size:17px}.event .ic{font-size:34px}}
 @media(max-width:380px){.store{grid-template-columns:1fr}.stat small{font-size:10px}}
@@ -175,16 +196,19 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
  <li>Nobody is ever out of the game. Trouble only costs days.</li></ul></details></div>
 <div class="main">
 <section id="homeCard">
+ <div id="goalLine"></div>
  <nav class="modes" id="modes" aria-label="Choose a trip"></nav>
  <div class="card hidden" id="hikeBox"><h3>🥾 Day Hike: pick a chapter</h3><div class="hikes" id="hikeGrid"></div></div>
  <button type="button" class="dd-btn-quiet hidden" id="newTrail">Start the Long Trail over</button>
+ <p class="tip" id="courseSwitch" style="margin-top:12px"></p>
 </section>
 <section class="card hidden" id="practice">
- <div class="toprow"><h2 id="modeTitle">Trail</h2><button type="button" class="dd-btn-quiet" id="campBtn">↩ Camp</button></div>
+ <div class="toprow"><h2 id="modeTitle">Trail</h2><span class="tools"><button type="button" class="dd-btn-quiet" id="sndBtn" aria-pressed="false" aria-label="Sound and music">🔇</button><button type="button" class="dd-btn-quiet" id="campBtn">↩ Camp</button></span></div>
  <div class="scene"><canvas id="sky" role="img" aria-label="A mole pulls a lab cart along the trail"></canvas></div>
  <div id="trailMap"></div>
  <div class="stats" id="statBar">
   <span class="stat s1"><b id="nDay">1</b><small>📅 Day</small></span><span class="stat s2"><b id="nFood">0</b><small>🥫 Food</small></span><span class="stat s3"><b id="nHealth">0</b><small>❤️ Health</small></span><span class="stat s4"><b id="nParts">0</b><small>🔧 Parts</small></span><span class="stat s5"><b id="nCoins">0</b><small>🪙 Coins</small></span></div>
+ <div class="crew" id="crewRow" role="group" aria-label="Crew health"></div>
  <div class="pace" id="paceRow" role="group" aria-label="Travel pace"><span>Pace</span><button type="button" data-p="easy">🐢 Easy</button><button type="button" data-p="steady">🥾 Steady</button><button type="button" data-p="push">🏃 Push</button></div>
  <div id="qPrompt"></div><div id="qArea"></div>
  <!-- one filled button at a time: Check Answer while answering; after Check this row hides and the Next button shows under the explanation -->
@@ -195,8 +219,10 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 <details class="card side" id="refPanel"><summary>📜 Trail rules</summary><div class="body" id="refBody"></div></details>
 <details class="card side" id="journey"><summary>🧭 Trail Journal <span class="badge" id="jChip" style="margin-left:auto;margin-right:6px">Greenhorn</span></summary><div class="body">
  <div class="xprow"><span id="lvl">Level 1</span><div class="track"><div class="fill" id="xpFill"></div></div><span id="xpTxt">0 / 100 XP</span></div>
- <h4>📊 Chapter report</h4><div id="report"></div><h4>🏅 Badges</h4><div class="badges" id="badges"></div>
+ <h4>📊 Chapter report</h4><div id="report"></div><h4>🔧 Skills to practice</h4><div id="weak"></div><h4>🏅 Badges</h4><div class="badges" id="badges"></div>
+ <h4>📋 Proof of practice</h4><div id="proof" class="lb"></div>
  <button class="btn" id="resetBtn" style="margin-top:10px;font-size:14px;min-height:44px;background:#fff;border:2px solid #d5dce2">Reset progress</button></div></details>
+<details class="card side" id="boardPanel"><summary>🏆 Class board <span class="badge" id="lbChip" style="margin-left:auto;margin-right:6px">Join</span></summary><div class="body lb" id="lbBody"></div></details>
 <details class="card side" id="videoPanel"><summary>🎥 Learn with Dr. Dan</summary><div class="body"><div class="vidcard" id="vidCard"></div><div class="vwrap"><iframe id="player" title="Dr. Dan video" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></div></details>
 </div></div>
 <script>
@@ -210,10 +236,21 @@ const GAME_ID='trailmixture';                  // the repo name (ItsDrDan/trailm
 const GAME_NAME='Trail Mixture!';
 const GAME_ICON='🧭';
 const GAME_KEY='itsdrdan-trailmixture';
-const COURSE='3A';
+const COURSE=/^1a$/i.test(new URLSearchParams(location.search).get('course')||'')?'1A':'3A',IS1A=COURSE==='1A';   // ?course=1A = the CHEM 1A trail (OpenStax chapters 1–11). Its progress is saved apart from CHEM 3A.
 const PLAYLIST='PLEaxsqCAZKoAvzESG5KwkzeNLHWl0ElL9'; // fallback playlist (CHEM 3A)
 /* One stop per CHEM 3A chapter (same chapter titles as games/data/chapters.js). bio = the scenery on the way there. */
-const STOPS=[
+const STOPS=IS1A?[   /* CHEM 1A: OpenStax Chemistry 2e chapters 1–11. art = the painted picture each stop borrows from the CHEM 3A set. */
+ {ch:1,name:'Metric Meadows',title:'Essential Ideas',bio:'meadow',art:'stop-1'},
+ {ch:2,name:'Proton Prairie',title:'Atoms, Molecules, and Ions',bio:'prairie',art:'stop-2'},
+ {ch:3,name:'Mole Hill',title:'Composition of Substances and Solutions',bio:'farm',art:'stop-5'},
+ {ch:4,name:'Yield Ridge',title:'Stoichiometry of Chemical Reactions',bio:'mesa',art:'stop-11'},
+ {ch:5,name:'Combustion Canyon',title:'Thermochemistry',bio:'volcano',art:'stop-10'},
+ {ch:6,name:'Spectrum Springs',title:'Electronic Structure and Periodic Properties',bio:'desert',art:'stop-3'},
+ {ch:7,name:'Ionic Junction',title:'Chemical Bonding and Molecular Geometry',bio:'canyon',art:'stop-4'},
+ {ch:8,name:'Orbital Overlook',title:'Advanced Theories of Covalent Bonding',bio:'forest',art:'stop-6'},
+ {ch:9,name:'Boyle’s Bluff',title:'Gases',bio:'cloud',art:'stop-8'},
+ {ch:10,name:'Melting Point',title:'Liquids and Solids',bio:'snow',art:'stop-7'},
+ {ch:11,name:'Lake Solute',title:'Solutions and Colloids',bio:'lake',art:'stop-9'}]:[
  {ch:1,name:'Metric Meadows',title:'Basics of Measurement',bio:'meadow'},
  {ch:2,name:'Proton Prairie',title:'Atomic Structure',bio:'prairie'},
  {ch:3,name:'Spectrum Springs',title:'Light, Electrons, and the Periodic Table',bio:'desert'},
@@ -228,13 +265,13 @@ const STOPS=[
  {ch:12,name:'Litmus Landing',title:'Acids and Bases',bio:'swamp'},
  {ch:13,name:'Balance Rock',title:'Chemical Equilibrium',bio:'marsh'},
  {ch:14,name:'Half-Life Hollow',title:'Radioactivity and Nuclear Chemistry',bio:'glow'}];
-const SUMMIT={name:'Summit Station',title:'All chapters'};
-const RIVERS={3:'Rainbow River',7:'Meltwater Creek',10:'Precipitate River',13:'Reversible Rapids'};   /* crossed at the start of that leg (leg 3 = on the way to stop 4) */
-const KIND={school:'Trail School',trail:'Long Trail',hike:'Day Hike',summit:'Summit Climb'};
-const LEG_MI=100,SUMMIT_MI=120,SCHOOL_MI=60,FOOD_DAY=5,FOOD_MAX=150,PX=6;   /* PX = scene pixels per mile */
+const SUMMIT={name:'Summit Station',title:'All chapters'},NS=STOPS.length;
+const RIVERS=IS1A?{2:'Rainbow River',5:'Meltwater Creek',8:'Precipitate River',10:'Reversible Rapids'}:{3:'Rainbow River',7:'Meltwater Creek',10:'Precipitate River',13:'Reversible Rapids'};   /* crossed at the start of that leg (leg 3 = on the way to stop 4) */
+const KIND={school:'Trail School',daily:'Daily Trail',trail:'Long Trail',hike:'Day Hike',detour:'Weak-Spot Detour',summit:'Summit Climb'};
+const LEG_MI=100,SUMMIT_MI=120,SCHOOL_MI=60,DAILY_MI=60,DETOUR_MI=80,AGAIN_MI=5,FOOD_DAY=5,FOOD_MAX=150,PX=6;   /* PX = scene pixels per mile */
 const MILES={first:20,second:12,shown:6};
 const PACE={easy:{n:'Easy',m:.8,h:2,note:'Easy: 20% fewer miles, the crew gains 2 health a day.'},steady:{n:'Steady',m:1,h:-1,note:'Steady: normal miles, the crew loses 1 health a day.'},push:{n:'Push',m:1.25,h:-5,note:'Push: 25% more miles, the crew loses 5 health a day.'}};
-const CREW=['Bea Ker','Moe Larity','Ty Tration','Al Kali'];
+const CREW=['Bea Ker','Moe Larity','Ty Tration','Al Kali'];   /* each has their own health; the ❤️ number is the crew average. Under 25, a member rides in the cart and the cart goes 10% slower. */
 /* Trail events. Each choice: fx = what changes; solve = answer a question (first try → win, otherwise → lose); need = what you must have. */
 const EVENTS={
  wheel:{ic:'🛞',t:'A cart wheel cracks on a rock.',o:[
@@ -248,8 +285,8 @@ const EVENTS={
   {l:'🧺 Pick a few',fx:{food:10},m:'A nice snack for the road.'},
   {l:'🧠 Test which are safe, then pick them all',solve:1,win:{fx:{food:25},m:'You fill two baskets.'},lose:{fx:{food:5},m:'You only trust a handful.'}}]},
  sick:{ic:'🤒',t:'{c} wakes up with a fever.',o:[
-  {l:'😴 Rest for a day',fx:{day:1,health:10},m:'A day of rest helps.'},
-  {l:'🥾 Keep moving',fx:{health:-10},m:'The crew is worn down.'}]},
+  {l:'😴 Rest for a day',fx:{day:1,health:25,one:1},m:'A day of rest helps.'},
+  {l:'🥾 Keep moving',fx:{health:-25,one:1},m:'The fever gets worse on the road.'}]},
  trader:{ic:'🧑‍🌾',t:'A trader waves you over to her cart.',o:[
   {l:'🥫 Buy 20 food for 5 🪙',need:'c5',fx:{coins:-5,food:20},m:'Fresh supplies.'},
   {l:'🔧 Buy a spare part for 6 🪙',need:'c6',fx:{coins:-6,parts:1},m:'One more spare part.'},
@@ -267,10 +304,38 @@ const EVENTS={
  tunnel:{ic:'🕳',t:'Digby the mole sniffs out an old tunnel through the hill.',o:[{l:'🔦 Take the tunnel',fx:{miles:10},m:'You pop out 10 miles ahead.'}]},
  raccoon:{ic:'🦝',t:'Raccoons raid the food crate at night.',o:[{l:'📣 Chase them off',fx:{food:-8},m:'They get away with a few snacks.'}]},
  stew:{ic:'🍲',t:'Friendly travelers share their stew at camp.',o:[{l:'😋 Dig in',fx:{food:10,health:5},m:'A warm meal lifts everyone’s mood.'}]},
+ bridge:{ic:'🌉',t:'A rope bridge sways over a gorge.',o:[
+  {l:'🧠 Work out a safe load and cross',solve:1,win:{fx:{},m:'The bridge holds. You save a long walk.'},lose:{fx:{day:1},m:'You unload and carry everything across. It takes a day.'}},
+  {l:'↩ Take the long way around',fx:{day:1},m:'A day longer, and no risk.'}]},
+ blister:{ic:'🩹',t:'{c} has blisters from the long walk.',o:[
+  {l:'🩹 Bandage up and take a slow day',fx:{day:1,health:20,one:1},m:'A slow day helps.'},
+  {l:'🥾 Keep the pace',fx:{health:-20,one:1},m:'Every mile hurts.'}]},
+ mud:{ic:'🪨',t:'A mudslide covers the trail.',o:[
+  {l:'⛏ Dig it out',fx:{day:1,health:-5},m:'A day of hard digging.'},
+  {l:'🧠 Find a way around',solve:1,win:{fx:{},m:'You spot a dry path and roll on.'},lose:{fx:{day:2},m:'The detour takes two days.'}}]},
+ stars:{ic:'🌠',t:'A clear night. The crew counts shooting stars.',o:[{l:'✨ Enjoy the show',fx:{health:6},m:'Everyone sleeps well.'}]},
+ flask:{ic:'🧪',t:'A flask rolls off the cart and cracks.',o:[
+  {l:'🔧 Use a spare part',need:'parts',fx:{parts:-1},m:'Good as new.'},
+  {l:'🧠 Patch it yourself',solve:1,win:{fx:{},m:'Your patch holds.'},lose:{fx:{coins:-3},m:'It leaks. You pay 3 coins for a new one at the next farm.'}}]},
+ market:{ic:'🎪',t:'A trail market is open today.',o:[
+  {l:'🥫 Sell 15 food for 6 🪙',need:'f15',fx:{food:-15,coins:6},m:'A fair trade.'},
+  {l:'🔧 Buy a spare part for 6 🪙',need:'c6',fx:{coins:-6,parts:1},m:'One more spare part.'},
+  {l:'👋 Keep going',fx:{},m:'You roll on.'}]},
+ bees:{ic:'🐝',t:'{c} bumps into a beehive.',o:[
+  {l:'🏃 Run!',fx:{health:-12,one:1},m:'A few stings.'},
+  {l:'🧠 Calm the bees with smoke',solve:1,win:{fx:{food:12},m:'The bees settle, and you leave with honey.'},lose:{fx:{health:-12,one:1},m:'The smoke is too thin. A few stings.'}}]},
+ heat:{ic:'☀️',t:'A heat wave bakes the trail.',o:[
+  {l:'🌅 Travel at dawn and rest at noon',fx:{day:1},m:'Slow, and everyone stays well.'},
+  {l:'🥵 Push through the heat',fx:{health:-10},m:'The whole crew is drained.'}]},
+ pack:{ic:'🎒',t:'You find a pack left beside the trail, with a note: “Take what you need.”',o:[{l:'🙏 Take it',fx:{coins:4,food:5},m:'A lucky find.'}]},
+ clerk:{ic:'⚗️',t:'A supply clerk will pay for one careful measurement.',o:[
+  {l:'🧪 Take the measurement',lab:1,solve:1,win:{fx:{coins:5},m:'She pays you for good lab work.'},lose:{fx:{},m:'She shakes her head. No pay today.'}},
+  {l:'👋 Keep moving',fx:{},m:'You roll on.'}]},
  hungry:{ic:'🍽',t:'The food crate is empty.',o:[{l:'🌿 Forage for food',solve:1,win:{fx:{food:20},m:'You find plenty to eat.'},lose:{fx:{food:8},m:'You find a little to eat.'}}]}};
-const RANDOM_EVENTS=['wheel','storm','berries','sick','trader','shortcut','spill','spring','fog','tunnel','raccoon','stew'];
+const RANDOM_EVENTS=['wheel','storm','berries','sick','trader','shortcut','spill','spring','fog','tunnel','raccoon','stew','bridge','blister','mud','stars','flask','market','bees','heat','pack','clerk'];
 const riverEvent=name=>({ic:'🌊',river:1,t:name+' blocks the trail.',o:[
  {l:'🛶 Float the cart across',solve:1,win:{fx:{},m:'You float across without a splash.'},lose:{fx:{food:-8},m:'You make it, but a food crate gets soaked.'},shown:{fx:{food:-15,day:1},m:'The cart tips. You spend a day drying out.'}},
+ {l:'📏 Read the depth gauge, then ford it',lab:1,solve:1,win:{fx:{},m:'You read the gauge right and cross at the shallow spot.'},lose:{fx:{food:-8},m:'You misread the gauge and a food crate gets soaked.'}},
  {l:'⛴ Pay the ferry 5 🪙',need:'c5',fx:{coins:-5},m:'A smooth ride across.'},
  {l:'🚶 Wade across',sub:'Free, but risky.',risk:.5,good:{fx:{},m:'The water is shallow. Everyone crosses safely.'},bad:{fx:{food:-12,health:-10},m:'The current is strong. You lose food and the crew is chilled.'}}]});
 const REFERENCE=[
@@ -278,6 +343,11 @@ const REFERENCE=[
  ['Pace','🐢 Easy: fewer miles, the crew heals. 🥾 Steady: normal. 🏃 Push: more miles, the crew tires.'],
  ['Food','The crew eats 5 food a day. With no food, health drops 10 a day. Buy food at a stop, or forage.'],
  ['Health','At 0 the crew camps for 3 days and comes back at 50. You are never out of the game.'],
+ ['Crew','Bea, Moe, Ty and Al each have their own health. ❤️ is the average. Under 25, a crew member rides in the cart 🛒 and the cart goes 10% slower. Rest at a stop or travel at 🐢 Easy to heal.'],
+ ['Second chance','After a miss or 👀 Show answer, the next trail question is a similar one on the same skill. Right on the first try: <b>+5 miles</b>.'],
+ ['Daily Trail and Detour','📅 Daily Trail: 60 miles on a new chapter each day. Finish it every day to build a streak. 🔧 Weak-Spot Detour: 80 miles from the chapters you miss most.'],
+ ['Lab skills','Some rivers and events ask you to read a graduated cylinder or a buret, or pick the right glassware. Read the bottom of the meniscus and estimate one more digit.'],
+ ['Class board and code','🏆 Class board: join with a class code from your instructor. It shows a nickname and weekly XP only. Your proof-of-practice code is in the 🧭 Trail Journal.'],
  ['Coins','First try: 3 🪙. Second try: 1 🪙. Spend them at stops, traders and ferries.'],
  ['Stops','Each stop ends one chapter. Stars come from first-try answers: 85% = ★★★, 60% = ★★.'],
  ['Long Trail finish','Reach Summit Station in 90 days or fewer for ★★★, 115 or fewer for ★★.'],
@@ -286,17 +356,22 @@ const REFERENCE=[
 const TOUR_STEPS=[
  ['#modes','Pick a trip. They go in learning order, and every right answer moves your cart down the trail.'],
  ['#m-school','New here? Start with Trail School: a short practice trip where nothing can be lost.'],
- ['#m-trail','The Long Trail crosses all 14 CHEM 3A chapters, then climbs to Summit Station. Your trip is saved on this device, so you can stop any time.'],
+ ['#m-daily','Daily Trail: one short leg a day, on a new chapter each day. Come back every day to build a streak.'],
+ ['#m-trail','The Long Trail crosses all '+NS+' CHEM '+COURSE+' chapters, then climbs to Summit Station. Your trip is saved on this device, so you can stop any time.'],
  ['#m-hike','Studying one chapter? Day Hike lets you pick it.'],
+ ['#m-detour','Weak-Spot Detour builds a short trip from the chapters you miss most. It opens after you have taken a trip.'],
  ['#m-summit','Summit Climb mixes questions from the whole course, like a final exam review.'],
  ['#trailMap','How far you are from the next stop. On the Long Trail, each dot is one chapter.'],
  ['#statBar','Your supplies. The crew eats 5 food a day. Coins come from right answers. If food or health runs out you lose days, never the game.'],
+ ['#crewRow','Your crew of four. Each one has their own health. Under 25, a crew member rides in the cart and slows it down.'],
  ['#paceRow','Set your pace. Push goes farther each day but tires the crew. Easy lets them heal.'],
  ['#qArea','Answer here. Typed numbers can use E notation, like 6.02E23. There is no timer.'],
- ['#btnRow','Check your answer, get a 💡 Hint, or 👀 Show answer. Right on the first try moves the cart farthest.'],
+ ['#btnRow','Check your answer, get a 💡 Hint (it also shows how we solve it in class), or 👀 Show answer. Right on the first try moves the cart farthest. Miss one and the next question is a second chance on the same skill.'],
+ ['#sndBtn','Turn the trail music and sounds on or off. They start off.'],
  ['#campBtn','Go back to camp. The Long Trail keeps your place.'],
  ['#refPanel','All the trail rules in one place: miles, food, health, coins and stars.'],
- ['#journey','Your Trail Journal: rank, XP, a first-try score for each chapter, and badges.']];
+ ['#journey','Your Trail Journal: rank, XP, a first-try score for each chapter, the skills to practice next, badges, and a Proof of practice code you can send to your instructor.'],
+ ['#boardPanel','Class board: join with a class code from your instructor to see your class’s XP this week. Only your nickname is shown.']];
 
 /* ============================ ENGINE ============================ */
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -305,34 +380,167 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CP=window.ChemParse||null;
 const fmt=(x,s=3)=>CP&&Number.isFinite(x)?CP.fmt(x,s):String(Number(Number(x).toPrecision(s)));
 const params=new URLSearchParams(location.search);
+const dstr=d=>d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+const today=()=>window.__today||dstr(new Date());   /* __today lets the tests move the calendar */
+const dayNum=s=>{const p=String(s).split('-').map(Number);return Math.round(Date.UTC(p[0],p[1]-1,p[2])/864e5)},daysSince=s=>s?dayNum(today())-dayNum(s):999;
 /* saved progress */
-const SK=GAME_KEY+'-save',sBlank=()=>({stars:{},cs:{},school:0,summit:0,trip:null,arrivals:0,bestDays:0,rivers:0,forage:0,pace:'steady',seen:{}});
+const SK=GAME_KEY+(IS1A?'-1a':'')+'-save',sBlank=()=>({stars:{},cs:{},school:0,summit:0,trip:null,arrivals:0,bestDays:0,rivers:0,forage:0,pace:'steady',seen:{},sk:{},daily:{last:'',streak:0,best:0},detours:0,sound:false,goal:'',pn:'',team:0,bonus:0});
 let S=sBlank();try{S=Object.assign(sBlank(),JSON.parse(localStorage.getItem(SK)||'{}'))}catch(e){}
-if(!PACE[S.pace])S.pace='steady';if(S.trip&&(typeof S.trip!=='object'||S.trip.kind!=='trail'||!(S.trip.leg>=0&&S.trip.leg<=STOPS.length)))S.trip=null;
+if(!PACE[S.pace])S.pace='steady';if(!S.daily||typeof S.daily!=='object')S.daily={last:'',streak:0,best:0};if(!S.sk||typeof S.sk!=='object')S.sk={};if(S.trip&&(typeof S.trip!=='object'||S.trip.kind!=='trail'||!(S.trip.leg>=0&&S.trip.leg<=STOPS.length)))S.trip=null;
 const save=()=>{try{localStorage.setItem(SK,JSON.stringify(S))}catch(e){}};
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2800)}
 function confetti(){if(RM)return;if(window.ddParty&&ddParty.celebrate())return;const c=['#ff7d73','#70b7e8','#8fd8c8','#f7c968','#b9a3e6'];for(let i=0;i<50;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=c[i%5];p.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),3600)}}
+/* ---------- sound (tiny synth, no files). Off until the student turns it on with the 🔇 button. ---------- */
+let AC=null;
+function tone(f0,f1,dur,type,vol,delay){try{if(!S.sound)return;AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+ const t=AC.currentTime+(delay||0),o=AC.createOscillator(),g=AC.createGain();o.type=type||'square';o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);
+ g.gain.setValueAtTime(vol||.05,t);g.gain.exponentialRampToValueAtTime(.0008,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.02)}catch(e){}}
+const SFX={good(){tone(660,880,.1,'triangle',.06);tone(880,1320,.16,'triangle',.06,.09)},bad(){tone(240,160,.22,'sine',.07)},roll(){tone(330,392,.09,'triangle',.04)},stop(){[523,659,784,1047].forEach((f,i)=>tone(f,f,.2,'triangle',.06,i*.13))},ev(){tone(494,370,.18,'sine',.06)}};
+/* soft walking tune, made in code. Plays only during a trip, and only while sound is on. */
+const MUSIC={t:null,step:0,next:0,want(){return !!(S.sound&&view==='trail'&&T&&!document.hidden)},
+ sync(){const w=this.want();if(w===!!this.t)return;if(!w){clearInterval(this.t);this.t=null;return}try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return}this.step=0;this.next=AC.currentTime+.15;this.t=setInterval(()=>this.tick(),80)},
+ tick(){if(!this.want()||!AC){clearInterval(this.t);this.t=null;return}if(AC.state!=='running'){this.next=AC.currentTime+.15;return}let g=0;while(this.next<AC.currentTime+.3&&g++<6){this.note(this.step,Math.max(this.next,AC.currentTime+.01));this.step=(this.step+1)%32;this.next+=.3}},
+ play(fr,dur,type,vol,t){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(fr,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.04)},
+ note(i,t){const f=n=>440*Math.pow(2,(n-69)/12),ch=[[48,52,55],[45,48,52],[41,45,48],[43,47,50]][Math.floor(i/8)],mel=[64,67,69,67,64,62,60,62,64,67,72,69,67,64,62,64,65,69,72,69,65,64,62,60,62,67,71,67,62,59,62,67][i];   /* C, A minor, F, G */
+  if(i%8===0)this.play(f(ch[0]),2.2,'sine',.05,t);if(i%2===0)this.play(f(ch[1+(i/2)%2]+12),.28,'triangle',.018,t);if(i%8!==7)this.play(f(mel),.26,'triangle',.028,t)}};
+document.addEventListener('visibilitychange',()=>MUSIC.sync());
+function sndUI(){const b=$('sndBtn');b.textContent=S.sound?'🔊':'🔇';b.setAttribute('aria-pressed',!!S.sound);b.title=S.sound?'Sound and music are on':'Sound and music are off'}
+$('sndBtn').onclick=()=>{S.sound=!S.sound;save();sndUI();if(S.sound)SFX.good();MUSIC.sync();toast(S.sound?'Sound and music on.':'Sound and music off.')};
+/* ---------- class board ----------
+   Opt-in weekly XP board for one class code (same design as Mole-ky Way!). Sent: class code, nickname, this week's XP. Nothing else.
+   Stored in the Class Game's Firebase project under tmboards/<class>/<week>/<uid> (rules: finalexam/tools/firebase-rules.json).
+   Uses the REST API with an anonymous sign-in, so the page holds no open connection. ?net=local keeps the board in this browser only, for tests. */
+const LB={KEY:'AIzaSyDoNEPFex_--k2gaL8WxsvdU0NWl-T8yHI',DB:'https://finalboss-classgame-default-rtdb.firebaseio.com',AK:'itsdrdan-trailmixture-lbauth',LK:'itsdrdan-trailmixture-lblocal',local:params.get('net')==='local',rows:null,at:0,busy:false,err:'',edit:false,me:'',MAX:20000};
+const LB_A=['Cobalt','Neon','Argon','Quantum','Ionic','Molar','Noble','Radiant','Cosmic','Lunar','Solar','Turbo','Copper','Crystal','Plasma','Stellar'],LB_B=['Comet','Falcon','Otter','Fox','Hiker','Panda','Nova','Scout','Gecko','Orbit','Photon','Badger','Heron','Lynx','Meteor','Koala'];
+const lbEsc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function weekId(){const p=today().split('-').map(Number),d=new Date(p[0],p[1]-1,p[2]);d.setDate(d.getDate()-((d.getDay()+6)%7));return dstr(d)}
+function lbRoll(){if(!S.lb||typeof S.lb!=='object')S.lb={c:'',n:'',wk:'',xp:0,sent:-1};const w=weekId();if(S.lb.wk!==w){S.lb.wk=w;S.lb.xp=0;S.lb.sent=-1;LB.rows=null}}
+function lbAdd(d){if(!(d>0))return;lbRoll();S.lb.xp=Math.min(LB.MAX,(+S.lb.xp||0)+d)}
+function lbTick(){lbRoll();const j=+S.lb.j;if(isFinite(j)&&S.lb.j!=null&&J.xp>j)lbAdd(J.xp-j);S.lb.j=J.xp}
+function lbDone(){lbTick();save();if(S.lb.c)lbSync(false)}
+function lbPick(){return LB_A[Math.floor(Math.random()*LB_A.length)]+' '+LB_B[Math.floor(Math.random()*LB_B.length)]}
+function lbClassHint(){let c=(params.get('class')||'').toLowerCase();if(!c||c==='off'){try{c=localStorage.getItem('ddInst')||''}catch(e){c=''}}return /^[a-z0-9_-]{2,12}$/.test(c)?c:''}
+async function lbAuth(){if(LB.local)return{uid:'me',tok:''};
+ let a=null;try{a=JSON.parse(localStorage.getItem(LB.AK)||'null')}catch(e){}
+ if(a&&a.tok&&a.exp>Date.now()+60000)return a;
+ const keep=x=>{try{localStorage.setItem(LB.AK,JSON.stringify(x))}catch(e){}return x};
+ if(a&&a.ref){const r=await fetch('https://securetoken.googleapis.com/v1/token?key='+LB.KEY,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.ref)});
+  if(r.ok){const j=await r.json();return keep({uid:j.user_id,tok:j.id_token,ref:j.refresh_token,exp:Date.now()+(+j.expires_in||3600)*1000})}
+  if(r.status!==400)throw new Error('auth '+r.status)}
+ const r=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+LB.KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});
+ if(!r.ok)throw new Error('auth '+r.status);const j=await r.json();return keep({uid:j.localId,tok:j.idToken,ref:j.refreshToken,exp:Date.now()+(+j.expiresIn||3600)*1000})}
+const lbUrl=(a,c,uid)=>LB.DB+'/tmboards/'+c+'/'+S.lb.wk+(uid?'/'+uid:'')+'.json?auth='+encodeURIComponent(a.tok);
+const lbLoc=()=>{try{return JSON.parse(localStorage.getItem(LB.LK)||'{}')}catch(e){return{}}};
+async function lbPut(c,v){const a=await lbAuth();
+ if(LB.local){const t=lbLoc();t[c]=t[c]||{};t[c][S.lb.wk]=t[c][S.lb.wk]||{};if(v)t[c][S.lb.wk][a.uid]=Object.assign({},v,{t:Date.now()});else delete t[c][S.lb.wk][a.uid];localStorage.setItem(LB.LK,JSON.stringify(t));return}
+ const r=await fetch(lbUrl(a,c,a.uid),v?{method:'PUT',body:JSON.stringify(v)}:{method:'DELETE'});if(!r.ok)throw new Error('put '+r.status)}
+async function lbPost(){if(!S.lb.c||!S.lb.n)return false;lbRoll();const x=Math.max(0,Math.min(LB.MAX,Math.round(+S.lb.xp||0)));if(S.lb.sent===x)return false;
+ await lbPut(S.lb.c,{n:S.lb.n,x:x,t:{'.sv':'timestamp'}});S.lb.sent=x;save();return true}
+async function lbFetch(){const a=await lbAuth();let d;
+ if(LB.local)d=(lbLoc()[S.lb.c]||{})[S.lb.wk]||{};else{const r=await fetch(lbUrl(a,S.lb.c));if(!r.ok)throw new Error('get '+r.status);d=await r.json()}
+ LB.me=a.uid;LB.rows=Object.keys(d||{}).map(k=>({u:k,n:String((d[k]||{}).n||''),x:+(d[k]||{}).x||0,t:+(d[k]||{}).t||0})).sort((p,q)=>q.x-p.x||p.t-q.t);LB.at=Date.now()}
+async function lbSync(force){if(!S.lb.c||LB.busy)return;LB.busy=true;LB.err='';renderBoard();
+ try{const sent=await lbPost();if(force||sent||!LB.rows||Date.now()-LB.at>60000)await lbFetch();teamCheck()}catch(e){LB.err=navigator.onLine===false?'off':'err'}
+ LB.busy=false;renderBoard()}
+/* Team goal: the whole class's XP this week carries one shared cart to Summit Station. It uses the board rows already fetched; nothing new is stored online. */
+const TEAM={PER:200,MIN:1000};
+function teamNow(){const rows=LB.rows||[],tot=rows.reduce((a,x)=>a+(+x.x||0),0),hp=Math.max(TEAM.MIN,rows.length*TEAM.PER);return{tot,hp,pct:Math.max(0,Math.min(100,Math.round(tot/hp*100))),won:rows.length>0&&tot>=hp}}
+function teamCheck(){if(!LB.rows||!S.lb.c)return;lbRoll();const t=teamNow();if(t.won&&S.lb.xp>0&&S.lb.tw!==S.lb.wk){S.lb.tw=S.lb.wk;S.team=(+S.team||0)+1;S.bonus=Math.min(30,(+S.bonus||0)+10);save();toast('Team goal reached! +10 🪙 for your next trip')}}
+function teamHTML(){const t=teamNow(),n=(LB.rows||[]).length;if(!n)return '';const num=x=>Number(x).toLocaleString();
+ return '<div class="team'+(t.won?' won':'')+'"><b>'+(t.won?'✅ Team goal reached: your class made it to Summit Station!':'⛰ Team goal: get the class cart to Summit Station')+'</b><div class="tbar" role="progressbar" aria-label="Class team goal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+t.pct+'"><i style="width:'+t.pct+'%"></i></div><small>Class total: '+num(t.tot)+' of '+num(t.hp)+' XP ('+t.pct+'%). '+(t.won?'Everyone who earned XP this week starts their next trip with 10 extra 🪙.':'Every traveler’s XP counts, not only the top 10.')+(S.team?' Team wins: '+S.team+'.':'')+'</small></div>'}
+function lbShow(n){return (typeof cgBadName==='function'&&cgBadName(n))||!String(n).trim()?'Traveler':String(n).slice(0,16)}
+function lbWeekTxt(){const p=S.lb.wk.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]).toLocaleDateString(undefined,{month:'short',day:'numeric'})}
+function renderBoard(){const el=$('lbBody');if(!el)return;lbRoll();if(LB.teach){$('lbChip').textContent='Instructor';el.innerHTML=teachHTML();$('tRef').onclick=teachLoad;return}const joined=!!(S.lb.c&&S.lb.n);$('lbChip').textContent=joined?(S.lb.xp+' XP this week'):'Join';
+ if(!joined||LB.edit){const c=S.lb.c||lbClassHint(),n=S.lb.n||'';
+  el.innerHTML='<p>See how your XP this week compares with your class. Only your class code, nickname and weekly XP are sent.</p><label for="lbClass">Class code (from your instructor)</label><input id="lbClass" maxlength="12" autocapitalize="none" autocomplete="off" spellcheck="false" value="'+lbEsc(c)+'"><label for="lbName">Nickname (not your full name)</label><div class="lbname"><input id="lbName" maxlength="16" autocomplete="off" value="'+lbEsc(n)+'"><button class="btn lbq" id="lbDice" type="button" aria-label="Pick a nickname for me">🎲</button></div><p class="warn" id="lbMsg" role="alert" style="margin-top:8px"></p><div class="lbrow"><button class="btn dd-btn" id="lbJoin" type="button">'+(joined?'Save':'Join the board')+'</button>'+(joined?'<button class="btn lbq" id="lbCancel" type="button">Cancel</button>':'')+'</div>';
+  $('lbDice').onclick=()=>{$('lbName').value=lbPick()};$('lbJoin').onclick=lbJoin;if(joined)$('lbCancel').onclick=()=>{LB.edit=false;renderBoard()};return}
+ let h='<p>Class <b>'+lbEsc(S.lb.c.toUpperCase())+'</b> · week of '+lbWeekTxt()+' · starts over every Monday</p>';
+ if(LB.err)h+='<p class="warn">'+(LB.err==='off'?'You are offline. Your XP is saved and will post when you are back online.':'The board could not be reached. Your XP is saved; try Refresh in a minute.')+'</p>';
+ if(LB.rows){const rows=LB.rows,mi=rows.findIndex(x=>x.u===LB.me),li=(x,i)=>'<li'+(x.u===LB.me?' class="me"':'')+'><span>'+(i+1)+'.</span><span class="nm">'+lbEsc(lbShow(x.n))+(x.u===LB.me?' (you)':'')+'</span><span class="xp">'+x.x+' XP</span></li>';
+  if(!rows.length)h+='<p>No scores yet this week. Take a trip to be first on the board.</p>';
+  else{h+=teamHTML()+'<ol>'+rows.slice(0,10).map(li).join('')+'</ol>';if(mi>=10)h+='<div class="gap">⋮</div><ol>'+li(rows[mi],mi)+'</ol>';h+='<p style="margin-top:8px">'+rows.length+(rows.length===1?' traveler':' travelers')+' on the board this week.</p>'}}
+ else if(LB.busy)h+='<p>Loading the board…</p>';
+ h+='<div class="lbrow"><button class="btn lbq" id="lbRef" type="button"'+(LB.busy?' disabled':'')+'>↻ Refresh</button><button class="btn lbq" id="lbEdit" type="button">Change name or class</button><button class="btn lbq" id="lbLeave" type="button">Leave the board</button></div>';
+ el.innerHTML=h;$('lbRef').onclick=()=>lbSync(true);$('lbEdit').onclick=()=>{LB.edit=true;renderBoard()};$('lbLeave').onclick=lbLeave}
+function lbJoin(){const c=$('lbClass').value.trim().toLowerCase(),n=$('lbName').value.replace(/\s+/g,' ').trim(),msg=t=>{$('lbMsg').textContent=t};
+ if(!/^[a-z0-9_-]{2,12}$/.test(c))return msg('Type the class code from your instructor: 2 to 12 letters or numbers, no spaces.');
+ if(n.length<2||n.length>16)return msg('Type a nickname with 2 to 16 characters.');
+ if(typeof cgBadName!=='function')return msg('The name check did not load. Check your internet and reload the page.');
+ if(cgBadName(n))return msg('Please pick a different nickname.');
+ const old=S.lb.c;lbRoll();if(old&&old!==c)lbPut(old,null).catch(()=>{});
+ S.lb.c=c;S.lb.n=n;S.lb.sent=-1;LB.edit=false;LB.rows=null;save();lbSync(true)}
+function lbLeave(){const b=$('lbLeave');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to leave';return}
+ const old=S.lb.c;lbPut(old,null).catch(()=>{});S.lb.c='';S.lb.n='';S.lb.sent=-1;LB.rows=null;LB.err='';save();renderBoard();toast('You left the class board.')}
+/* 📋 Instructor view of the class board: ?teach=<class code>. It reads the same board rows the students see, for this week and the three before it, and writes nothing. */
+LB.teach=(()=>{const v=(params.get('teach')||'').toLowerCase();return /^[a-z0-9_-]{2,12}$/.test(v)?v:''})();
+function wkBack(k){const p=weekId().split('-').map(Number);return dstr(new Date(p[0],p[1]-1,p[2]-7*k))}
+async function teachWeek(c,wk){const a=await lbAuth();let d;if(LB.local)d=(lbLoc()[c]||{})[wk]||{};else{const r=await fetch(LB.DB+'/tmboards/'+c+'/'+wk+'.json?auth='+encodeURIComponent(a.tok));if(!r.ok)throw new Error('get '+r.status);d=await r.json()}
+ return{wk,rows:Object.keys(d||{}).map(k=>({n:String((d[k]||{}).n||''),x:+(d[k]||{}).x||0})).sort((p,q)=>q.x-p.x)}}
+async function teachLoad(){if(!LB.teach||LB.tbusy)return;LB.tbusy=true;LB.terr=false;renderBoard();try{await lbAuth();LB.tweeks=await Promise.all([0,1,2,3].map(k=>teachWeek(LB.teach,wkBack(k))))}catch(e){LB.terr=true}LB.tbusy=false;renderBoard()}
+function teachHTML(){const num=x=>Number(x).toLocaleString(),wkTxt=id=>{const p=id.split('-').map(Number);return new Date(p[0],p[1]-1,p[2]).toLocaleDateString(undefined,{month:'short',day:'numeric'})},code=lbEsc(LB.teach),hub='https://itsdrdan.github.io/games/stats.html?inst='+encodeURIComponent(LB.teach)+'&game='+encodeURIComponent(GAME_ID),stu='https://itsdrdan.github.io/trailmixture/?'+(IS1A?'course=1A&':'')+'class='+encodeURIComponent(LB.teach);
+ let h='<div class="tch"><p><b>📋 Instructor view</b> · class <b>'+code.toUpperCase()+'</b>. Anyone with the class code can open this page. It shows nicknames and weekly XP only.</p>';
+ if(LB.terr)h+='<p class="warn">The board could not be reached. Try Refresh in a minute.</p>';
+ if(LB.tweeks){const sum=w=>{const r=w.rows,act=r.filter(x=>x.x>0),tot=r.reduce((a,x)=>a+x.x,0),xs=act.map(x=>x.x).sort((a,b)=>a-b),med=xs.length?(xs.length%2?xs[(xs.length-1)/2]:Math.round((xs[xs.length/2-1]+xs[xs.length/2])/2)):0;return{n:r.length,act:act.length,m1:r.filter(x=>x.x>=100).length,tot,med}},now=LB.tweeks[0],a=sum(now),hp=Math.max(TEAM.MIN,a.n*TEAM.PER),pct=a.n?Math.min(100,Math.round(a.tot/hp*100)):0;
+  h+='<h5>This week (week of '+wkTxt(now.wk)+')</h5><div class="tgrid"><span>Travelers on the board</span><span>'+a.n+'</span><span>Earned XP this week</span><span>'+a.act+'</span><span>Earned 100 XP or more (about one stop)</span><span>'+a.m1+'</span><span>Class total</span><span>'+num(a.tot)+' XP</span><span>Middle traveler (median of those who played)</span><span>'+num(a.med)+' XP</span><span>Team goal</span><span>'+(a.n?pct+'% of '+num(hp)+' XP':'not started')+'</span></div>';
+  h+='<h5>Last four weeks</h5><table><tr><th>Week of</th><th>Travelers</th><th>Played</th><th>Total XP</th></tr>'+LB.tweeks.map(w=>{const b=sum(w);return '<tr><td>'+wkTxt(w.wk)+'</td><td>'+b.n+'</td><td>'+b.act+'</td><td>'+num(b.tot)+'</td></tr>'}).join('')+'</table>';
+  h+='<h5>Everyone on the board this week</h5>'+(now.rows.length?'<ol>'+now.rows.map((x,i)=>'<li><span>'+(i+1)+'.</span><span class="nm">'+lbEsc(lbShow(x.n))+'</span><span class="xp">'+x.x+' XP</span></li>').join('')+'</ol>':'<p>No one has joined yet this week.</p>')}
+ else if(LB.tbusy)h+='<p>Loading the board…</p>';
+ h+='<h5>Which chapters is the class missing?</h5><p>The Professor Hub shows this game’s results by chapter and by question for students who opened the game with your class link: <a href="'+hub+'" target="_blank" rel="noopener">open the Professor Hub for this class</a>.</p><h5>Links for students</h5><p>Game with your class code filled in:</p><code>'+lbEsc(stu)+'</code><p>Add a weekly goal, for example 3 Daily Trails:</p><code>'+lbEsc(stu)+'&amp;goal=daily3</code>';
+ return h+'<div class="lbrow"><button class="btn lbq" id="tRef" type="button"'+(LB.tbusy?' disabled':'')+'>↻ Refresh</button><a class="btn lbq" href="./" style="text-decoration:none;display:inline-flex;align-items:center">Exit instructor view</a></div></div>'}
+/* Proof of practice: this week's tally on this device, and a short code a student can send in. Nothing is sent anywhere.
+   An instructor sets a goal with a link: ?goal=daily3, ?goal=stops5, ?goal=summit1, ?goal=xp500 (or several, comma-separated); ?goal=off clears it. */
+const PF_A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',PF_F=[10,3,6,4,14,9,9,1],PF_GOALS={daily:['Daily Trails','d'],stops:['Stops reached','m'],summit:['Summit Station reached','e'],xp:['XP earned','x']};
+function wkRoll(){const w=weekId();if(!S.wk||S.wk.id!==w)S.wk={id:w,d:0,m:0,e:0,q:0,f:0};return S.wk}
+function pfGoals(str){return String(str||'').toLowerCase().split(',').map(t=>/^(daily|stops|summit|xp)(\d{1,5})$/.exec(t.trim())).filter(Boolean).map(m=>({k:m[1],n:Math.max(1,+m[2])}))}
+function pfStats(){const w=wkRoll();lbRoll();return{d:w.d,m:w.m,e:w.e,q:w.q,f:w.f,x:+S.lb.xp||0}}
+function pfProgress(){const st=pfStats(),g=pfGoals(S.goal).map(o=>({label:PF_GOALS[o.k][0],have:st[PF_GOALS[o.k][1]],need:o.n}));return{rows:g,met:g.length>0&&g.every(o=>o.have>=o.need)}}
+function pfHash(t){let h=2166136261>>>0;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h>>>0}
+const pfNorm=n=>String(n||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function pfWeekIdx(id){const p=id.split('-').map(Number);return Math.max(0,Math.min(1023,Math.round((Date.UTC(p[0],p[1]-1,p[2])-Date.UTC(2026,0,5))/6048e5)))}
+function pfBits(vals){let b='';vals.forEach((v,i)=>{const w=PF_F[i],x=Math.max(0,Math.min(Math.pow(2,w)-1,Math.floor(+v||0)));b+=('0'.repeat(w)+x.toString(2)).slice(-w)});return b}
+function pfCheck(name,b){return ('0'.repeat(19)+(pfHash(pfNorm(name)+'|'+b+'|trailmixture-proof-1')%524288).toString(2)).slice(-19)}
+function pfCode(name){const st=pfStats(),b=pfBits([pfWeekIdx(S.wk.id),st.d,st.m,st.e,st.x,st.q,st.f,pfProgress().met?1:0]),all=b+pfCheck(name,b);let c='';for(let i=0;i<75;i+=5)c+=PF_A[parseInt(all.substr(i,5),2)];return c.slice(0,5)+'-'+c.slice(5,10)+'-'+c.slice(10)}
+function pfRead(name,code){const c=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==15)return null;let all='';for(const ch of c){const i=PF_A.indexOf(ch);if(i<0)return null;all+=('00000'+i.toString(2)).slice(-5)}
+ const b=all.slice(0,56);if(pfCheck(name,b)!==all.slice(56))return null;const v=[];let p=0;PF_F.forEach(w=>{v.push(parseInt(b.substr(p,w),2));p+=w});
+ const d=new Date(Date.UTC(2026,0,5)+v[0]*6048e5);return{week:d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}),d:v[1],m:v[2],e:v[3],x:v[4],q:v[5],f:v[6],met:v[7]}}
+function pfLine(){const g=pfProgress();if(!g.rows.length)return '';return '<div class="pfgoal'+(g.met?' met':'')+'" style="text-align:left;margin-top:10px">'+(g.met?'✅ <b>Instructor goal met.</b> Your code is in the 🧭 Trail Journal under Proof of practice.':'🎯 <b>Instructor goal this week:</b> '+g.rows.map(o=>o.label+' '+Math.min(o.have,o.need)+' of '+o.need).join(' · '))+'</div>'}
+function pfSetCode(){const el=$('pfCode');if(!el)return;const n=$('pfName').value.replace(/\s+/g,' ').trim();const ok=pfNorm(n).length>=2;el.classList.toggle('empty',!ok);el.textContent=ok?pfCode(n):'Type your name above to get your code.';const b=$('pfCopy');if(b)b.disabled=pfNorm(n).length<2}
+function renderProof(){const el=$('proof');if(!el)return;if(document.activeElement&&el.contains(document.activeElement)&&/INPUT/.test(document.activeElement.tagName))return;const st=pfStats(),g=pfProgress(),pc=st.q?Math.round(st.f/st.q*100):0,vOpen=!!(el.querySelector('.pfv')||{}).open;
+ let h='';if(g.rows.length)h+='<div class="pfgoal'+(g.met?' met':'')+'"><b>'+(g.met?'✅ Goal met! Send your code to your instructor.':'🎯 This week’s goal from your instructor')+'</b>'+g.rows.map(o=>'<div>'+(o.have>=o.need?'✅':'⬜')+' '+o.label+': '+Math.min(o.have,o.need)+' of '+o.need+'</div>').join('')+'</div>';
+ h+='<div class="pfcard"><div class="pft">Trail Mixture! · week of '+lbWeekTxt()+'</div><label for="pfName">Your name (stays on this device)</label><input id="pfName" maxlength="30" autocomplete="off" value="'+lbEsc(S.pn||'')+'">'
+  +'<div class="pfgrid"><span>🔥 Daily Trails</span><span>'+st.d+'</span><span>🏁 Stops reached</span><span>'+st.m+'</span><span>⛰ Summit Station reached</span><span>'+st.e+'</span><span>🎯 Questions answered</span><span>'+st.q+'</span><span>✅ Right on the first try</span><span>'+st.f+(st.q?' ('+pc+'%)':'')+'</span><span>⭐ XP earned</span><span>'+st.x+'</span></div>'
+  +'<div class="pfcode" id="pfCode" aria-live="polite"></div></div><div class="lbrow" style="margin-top:8px"><button class="btn lbq" id="pfCopy" type="button">📋 Copy code</button></div><p class="pfnote">Screenshot this card or send the code to your instructor. It counts this week only (starts over every Monday) and nothing here is sent anywhere.</p>'
+  +'<details class="pfv"'+(vOpen?' open':'')+'><summary>Instructor: check a code</summary><label for="pfvName">Student name, exactly as they typed it</label><input id="pfvName" maxlength="30" autocomplete="off"><label for="pfvCode">Code</label><input id="pfvCode" maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false"><div class="lbrow" style="margin-top:8px"><button class="btn lbq" id="pfvGo" type="button">Check</button></div><div class="out" id="pfvOut" role="status"></div></details>';
+ el.innerHTML=h;pfSetCode();$('pfName').oninput=()=>{S.pn=$('pfName').value.slice(0,30);save();pfSetCode()};
+ $('pfCopy').onclick=()=>{const t=$('pfCode').textContent,done=()=>toast('Code copied.'),old=()=>{let ok=false;try{const g=document.createRange();g.selectNodeContents($('pfCode'));const sel=getSelection();sel.removeAllRanges();sel.addRange(g);ok=document.execCommand('copy')}catch(e){}if(ok)done();else toast('The code is selected. Press and hold it, then tap Copy.')};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,old);else old()}catch(e){old()}};
+ $('pfvGo').onclick=()=>{const v=pfRead($('pfvName').value,$('pfvCode').value);$('pfvOut').innerHTML=v?'✅ <b>The code matches this name.</b> Week of '+lbEsc(v.week)+': '+v.d+' Daily Trail'+(v.d===1?'':'s')+', '+v.m+' stop'+(v.m===1?'':'s')+' reached, '+v.e+' Summit arrival'+(v.e===1?'':'s')+', '+v.q+' questions ('+v.f+' right on the first try), '+v.x+' XP.'+(v.met?' Goal met.':' No goal was met (or none was set).'):'❌ <b>No match.</b> Check the spelling of the name and the code.'}}
+{const g=params.get('goal');if(g){if(g.toLowerCase()==='off'){S.goal='';save()}else if(pfGoals(g).length){S.goal=pfGoals(g).map(o=>o.k+o.n).join(',');save()}}}
 /* journal: XP, rank, badges */
-const JK=GAME_KEY+'-journey',jBlank=()=>({xp:0,correct:0,best:0,modes:{},badges:{}});let J=jBlank();try{J=Object.assign(jBlank(),JSON.parse(localStorage.getItem(JK)||'{}'))}catch(e){}
+const JK=GAME_KEY+(IS1A?'-1a':'')+'-journey',jBlank=()=>({xp:0,correct:0,best:0,modes:{},badges:{}});let J=jBlank();try{J=Object.assign(jBlank(),JSON.parse(localStorage.getItem(JK)||'{}'))}catch(e){}
 const RANKS=['Greenhorn','Trail Hand','Scout','Pathfinder','Guide','Trail Boss'];   /* one rank per 300 XP */
 const nStars=()=>STOPS.filter(s=>S.stars[s.ch]>0).length;
 const BADGES=[['first','🌱 First Mile','Answer a question',j=>j.correct>=1],['ten','🔟 Ten Correct','10 on your own',j=>j.correct>=10],['fifty','🏅 Fifty Correct','50 on your own',j=>j.correct>=50],
  ['s5','🔥 Hot Streak','5 in a row',j=>j.best>=5],['s10','⚡ On Fire','10 in a row',j=>j.best>=10],['school','🎒 Trail School','Finish the practice trip',()=>!!S.school],
- ['half','🗺 Halfway There','Reach 7 chapter stops',()=>nStars()>=7],['all','🧭 Every Stop','Reach all 14 chapter stops',()=>nStars()>=14],
+ ['half','🗺 Halfway There','Reach '+Math.ceil(NS/2)+' chapter stops',()=>nStars()>=Math.ceil(NS/2)],['all','🧭 Every Stop','Reach all '+NS+' chapter stops',()=>nStars()>=NS],
  ['river','🛶 River Runner','Float 4 rivers on the first try',()=>S.rivers>=4],['forage','🌿 Forager','10 forage questions right',()=>S.forage>=10],
+ ['d3','☄️ 3-Day Streak','Daily Trail 3 days running',()=>S.daily.best>=3],['d7','📅 7-Day Streak','Daily Trail 7 days running',()=>S.daily.best>=7],['detour','🔭 Scout','Finish a Weak-Spot Detour',()=>S.detours>=1],
  ['summit','⛰ Summit Climber','Finish a Summit Climb',()=>!!S.summit],['arrive','🏁 Trail’s End','Finish the Long Trail',()=>S.arrivals>=1],['fast','❄️ Before the Snow','Finish the Long Trail in 90 days',()=>S.bestDays>0&&S.bestDays<=90]];
 const rankOf=()=>RANKS[Math.min(RANKS.length-1,Math.floor(J.xp/300))];
 /* painted pictures (assets/*.webp); each one falls back to what was there before if it can't load */
-const stopArt=L=>L.ch?'stop-'+L.ch:L.key==='summit'?'stop-summit':'mode-school';
+const stopArt=L=>L.art?L.art:L.ch?'stop-'+L.ch:L.key==='summit'?'stop-summit':'mode-school';
 const artImg=src=>`<img class="art" src="assets/${src}.webp" alt="" width="112" height="112" onerror="this.remove()">`;
 const starStr=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
 function renderJ(){const l=Math.floor(J.xp/100)+1,i=J.xp%100;$('jChip').textContent=`${rankOf()} • ${J.xp} XP`;$('lvl').textContent='Level '+l;$('xpFill').style.width=i+'%';$('xpTxt').textContent=i+' / 100 XP';
  const chs=STOPS.filter(s=>S.cs[s.ch]&&S.cs[s.ch][0]);
  $('report').innerHTML=chs.length?'<div class="rep">'+chs.map(s=>{const c=S.cs[s.ch],p=Math.round(100*c[1]/c[0]);return `<span>Ch ${s.ch}</span><div class="track"><div class="fill" style="width:${p}%"></div></div><span>${p}% first try</span>`}).join('')+'</div>':'<p style="margin:0;font-size:13.5px;font-weight:600">Take a trip to see your first-try score for each chapter.</p>';
+ {const ks=Object.keys(S.sk).filter(k=>S.sk[k][0]>=3&&S.sk[k][1]/S.sk[k][0]<.7).sort((a,b)=>S.sk[a][1]/S.sk[a][0]-S.sk[b][1]/S.sk[b][0]).slice(0,5);
+  $('weak').innerHTML=ks.length?'<ul class="weak">'+ks.map(k=>{const e=SKMAP&&SKMAP[k],a=S.sk[k];return '<li>'+(e?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(skName(k)))+': '+a[1]+' of '+a[0]+' on the first try</li>'}).join('')+'</ul>':'<p style="margin:0;font-size:13.5px;font-weight:600">Nothing yet. Skills you miss more than once show up here, with the game that practices each one.</p>'}
+ renderProof();$('goalLine').innerHTML=pfLine();
  $('badges').innerHTML=BADGES.map(([id,t,d])=>`<div class="bdg ${J.badges[id]?'got':''}"><b>${t}</b>${d}</div>`).join('')}
 function checkBadges(){BADGES.forEach(([id,t,,ok])=>{if(!J.badges[id]&&ok(J)){J.badges[id]=1;toast('Badge earned: '+t)}});try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}renderJ()}
 function award(assisted){const before=rankOf();if(assisted)J.xp+=2;else{J.xp+=10+Math.min(T.streak,5)*2;J.correct++;J.best=Math.max(J.best,T.streak);J.modes[T.kind]=(J.modes[T.kind]||0)+1}
- checkBadges();if(rankOf()!==before)toast('New rank: '+rankOf()+'!')}
+ lbTick();checkBadges();if(rankOf()!==before)toast('New rank: '+rankOf()+'!')}
 
 /* ---------- question bank (same shell as Mole-ky Way!) ---------- */
 const NEEDS_VISUAL=/((in|from|use|using) the (table|graph|figure|diagram|image)\b|schematic graph|the (table|graph|figure|diagram|image) (shows|below|above)|shown (above|below)|\bthe box\b)/i;   /* questions whose home game shows a picture this game does not have */
@@ -342,19 +550,52 @@ const timeout=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))
 const POOLS={};
 /* key = a chapter number, 'summit' (whole course) or 'school' (easy, no calculator) */
 async function pool(key){if(POOLS[key])return POOLS[key];let items=null;const whole=key==='summit'||key==='school';
- try{if(window.QB){const o=whole?{course:COURSE,banks:['final-exam-3a'],types:['mc']}:{course:COURSE,chapters:[COURSE+'-'+key],types:['mc','number','text']};items=await timeout(QB.get(o),25000)}}catch(e){items=null}
+ try{if(window.QB){const o=whole?{course:COURSE,banks:['final-exam-'+COURSE.toLowerCase()],types:['mc']}:{course:COURSE,chapters:[COURSE+'-'+key],types:['mc','number','text']};items=await timeout(QB.get(o),25000)}}catch(e){items=null}
  items=(items||[]).filter(usable);
  if(key==='school'){const easy=items.filter(q=>q.difficulty===1&&q.calc===false);if(easy.length>=8)items=easy}
- let live=true;if(items.length<8){live=false;const snap=(window.BANK_SNAPSHOT&&BANK_SNAPSHOT.items)||[];items=(whole?snap:snap.filter(q=>q.chapters.indexOf(COURSE+'-'+key)>=0)).filter(usable)}
+ let live=true;if(items.length<8){live=false;const snap=IS1A?[]:(window.BANK_SNAPSHOT&&BANK_SNAPSHOT.items)||[];   /* the offline copy holds CHEM 3A only */items=(whole?snap:snap.filter(q=>q.chapters.indexOf(COURSE+'-'+key)>=0)).filter(usable)}
  if(live)POOLS[key]=items;return items}
 /* the next few questions: fresh ones first, spread across skills, at most 3 typed answers out of 8 (they take longer) */
 function choose(items,n,key){const seen=new Set(S.seen[key]||[]);let fresh=items.filter(q=>!seen.has(q.id));if(fresh.length<n){S.seen[key]=[];fresh=items}
  const spread=(list,k)=>{const by={};shuf(list).forEach(q=>(by[q.skill||'x']=by[q.skill||'x']||[]).push(q));const keys=shuf(Object.keys(by)),out=[];let i=0,g=0;while(out.length<k&&g++<2000){const l=by[keys[i++%keys.length]];if(l&&l.length)out.push(l.pop())}return out};
  const mc=fresh.filter(q=>q.type==='mc'),ty=fresh.filter(q=>q.type!=='mc'),nT=Math.min(ty.length,Math.max(Math.min(3,Math.round(n*3/8)),n-mc.length)),out=shuf(spread(mc,n-nT).concat(spread(ty,nT)));
  S.seen[key]=(S.seen[key]||[]).concat(out.map(q=>q.id)).slice(-150);save();return out.map(prep)}
+/* bank skill → Dr. Dan's class method card (games/brand/methods.v1.js), same map as Mole-ky Way!. CHEM 3A only. */
+const METHODS={'dosage.iv':'dose.chain','dosage.setup':'dose.chain','dosage.percent':'dose.percent','dosage.weight':'dose.weight','metric.dose':'dose.chain','metric.iv':'dose.chain',
+ 'metric.area':'meas.cubed','metric.cm3ml':'meas.cubed','metric.volume':'meas.cubed','metric.frombase':'meas.prefix','metric.tobase':'meas.prefix','metric.twoprefix':'meas.chain','metric.prefixtonumber':'meas.prefixes','metric.prefixtosymbol':'meas.prefixes','metric.scientifictoprefix':'meas.prefixes','metric.standardtoprefix':'meas.prefixes','metric.symboltonumber':'meas.prefixes','metric.symboltoprefix':'meas.prefixes',
+ 'sigfig.add-subtract':'meas.addSub','sigfig.count':'meas.sfCount','sigfig.multi-step':'meas.multi','sigfig.multiply-divide':'meas.mulDiv','sigfig.round-decimals':'meas.round','sigfig.round-sigfigs':'meas.round','sigfig.scientific-notation':'meas.sci',
+ 'algebratrainer.as':'meas.rearrange','algebratrainer.md':'meas.rearrange','algebratrainer.mx':'meas.rearrange',
+ 'elements.ions':'atom.ions','elements.nametosymbol':'atom.symbols','elements.symboltoname':'atom.symbols','elements.tricky':'atom.symbols',
+ 'quantum.bohr':'atom.bohr','quantum.config':'econf.config','quantum.light':'atom.light','quantum.orbitals':'econf.orbitalDiagram','quantum.trends':'atom.trends',
+ 'ionicformula.covalent':'name.covalent','ionicformula.polyatomicionic':'name.swapDropPoly','polyatomic.ate-ite-family':'name.oxyFamily',
+ 'lewisstructures.bond-category':'lewis.bondType','lewisstructures.bond-delta-en':'lewis.bondType','lewisstructures.molecular-polarity':'lewis.polarity','lewisstructures.polarity-trends':'lewis.enTrend','lewisstructures.valence-electrons':'lewis.draw','lewisstructures.vsepr-electron-geometry':'lewis.vsepr','lewisstructures.vsepr-electron-groups':'lewis.vsepr','lewisstructures.vsepr-molecular-shape':'lewis.vsepr',
+ 'IMF.bppair':'imf.boiling','IMF.curve':'heat.curve','IMF.disp':'imf.dispersion','IMF.endoexo':'heat.exoEndo','IMF.forces':'imf.identify','IMF.hbond':'imf.hbond','IMF.iondipole':'imf.identify','IMF.liquids':'imf.liquids','IMF.mixing':'imf.mixing','IMF.osmosis':'imf.osmosis','IMF.phasename':'heat.phaseNames','IMF.polar':'lewis.polarity','IMF.simcell':'imf.osmosis','IMF.simcurve':'heat.curve','IMF.simhb':'imf.hbond','IMF.simmix':'imf.mixing','IMF.strongest':'imf.identify','IMF.tonicity':'imf.osmosis','IMF.vapor':'imf.vapor',
+ 'moles.molar':'mole.molarMass','moles.percent':'mole.percent','moles.road':'mole.roadMap','moles.sense':'mole.sense',
+ 'gaslaws.avogadro':'gas.relationship','gaslaws.boyle':'gas.relationship','gaslaws.charles-gay-lussac':'gas.relationship','gaslaws.combined':'gas.combined','gaslaws.gas-over-water':'gas.overWater','gaslaws.ideal':'gas.ideal','gaslaws.kmt':'gas.kmt','gaslaws.molar-mass':'gas.molarMass','gaslaws.partial-pressure':'gas.dalton','gaslaws.stp-molar-volume':'gas.molarVolume','gaslaws.units':'gas.units',
+ 'redox.oxidation-numbers':'redox.oxRules',
+ 'stoichiometry.learn-gg':'stoich.mass','stoichiometry.learn-gmol':'stoich.mass','stoichiometry.learn-limit':'stoich.limiting','stoichiometry.learn-molmol':'stoich.moleRatio','stoichiometry.learn-ratio':'stoich.moleRatio','stoichiometry.learn-recipe':'stoich.recipe','stoichiometry.learn-soln':'stoich.solution','stoichiometry.learn-stp':'stoich.gasSTP',
+ 'acidbase.buffer':'acid.buffer','acidbase.id':'acid.spot','acidbase.pairs':'acid.conj','acidbase.ph':'acid.pH','acidbase.titrate':'acid.titration',
+ 'equilibrium.acid-base-equilibrium':'eq.acidDir','equilibrium.calculating-k':'eq.calcK','equilibrium.dynamic-equilibrium':'eq.dynamic','equilibrium.k-expressions':'eq.expr','equilibrium.le-chatelier-concentration':'eq.shiftConc','equilibrium.le-chatelier-pressure-catalyst':'eq.shiftVolume','equilibrium.le-chatelier-temperature':'eq.shiftTemp','equilibrium.size-of-k':'eq.sizeK','equilibrium.equilibrium-in-real-life':'eq.leChat',
+ 'nuclear.half-life-calculations':'nuc.halfLife','nuclear.half-life-radiocarbon':'nuc.halfLife','nuclear.identifying-decay-type':'nuc.decayTypes','nuclear.types-of-radiation':'nuc.decayTypes','nuclear.isotopes-nuclide-symbols':'atom.isotopes','nuclear.penetrating-power-shielding':'nuc.shielding'};
+const methodCard=q=>{if(IS1A)return'';const id=q&&(q.method||METHODS[q.skill]);return id&&window.ddMethod&&ddMethod.has(id)?ddMethod.html(id):''};
+/* 🔢 New numbers: calculation templates from the shared generator (finalexam/assets/gen.js), by chapter: [template, CHEM 3A method card] */
+const GEN=IS1A?{1:[['1A:density']],3:[['1A:molecules'],['1A:elementmass'],['1A:molarity'],['1A:dilution']],4:[['1A:stoich'],['1A:limiting']],5:[['1A:heat'],['1A:phase']],9:[['1A:idealgas'],['1A:combined']]}:{1:[['1A:density','meas.density']],5:[['1A:molecules','mole.roadMap']],7:[['1A:heat','heat.mcdt'],['1A:phase','heat.phaseChange']],8:[['1A:idealgas','gas.ideal'],['1A:combined','gas.combined']],9:[['1A:molarity','mole.molarity'],['1A:dilution','mole.dilution']],11:[['1A:stoich','stoich.mass'],['1A:limiting','stoich.limiting']]};
+function genQ(ch,key){const L=GEN[ch];if(!L||!window.FBGEN)return null;const t=key?L.find(x=>x[0]===key):L[Math.floor(Math.random()*L.length)];if(!t)return null;
+ let g=null;try{g=FBGEN.make(t[0],1+Math.floor(Math.random()*999983))}catch(e){g=null}if(!g||!g.c||g.c.length!==4)return null;
+ const eqn=(g.f||[]).filter(x=>x&&x.type==='eq').map(x=>'<div class="eqline">'+x.text+'</div>').join(''),name=t[0].split(':')[1];
+ const o=prep({id:'tm-'+g.id,skill:'gen.'+name,chapters:[COURSE+'-'+ch],type:'mc',difficulty:g.d||2,calc:true,prompt:g.q+eqn,choices:g.c,answer:g.c[0],hint:g.h||'',explain:g.w||'',why:(g.x||[]).map(w=>!IS1A&&/8\.314/.test(w)?'This is about 100 times too large. Every unit has to match R = 0.08206 L·atm/(mol·K): atm, L, mol and K.':w)});   /* R = 8.314 is a CHEM 1A value, so that reason is reworded for 3A */
+ o.gen=t[0];o.method=t[1];o.ch=ch;return o}
+/* 🔁 Second chance: after a miss on the trail, the next question is a similar one on the same skill (a generated one gets new numbers) */
+function similar(q){if(!q||q.lab||!R)return null;if(q.gen)return genQ(q.ch,q.gen);const used={};R.qs.forEach(x=>used[x.id]=1);
+ const c=(R.pool||[]).filter(x=>x.skill===q.skill&&!used[x.id]&&x.id!==q.id);if(!c.length)return null;const same=c.filter(x=>x.type===q.type),o=prep(shuf(same.length?same:c)[0]);o.ch=q.ch;return o}
+/* skill names and the game that practices each one come from the shared skill map, loaded at the first stop */
+let SKMAP=null,skAsked=false;
+function loadSkills(){if(skAsked)return;skAsked=true;fetch('https://itsdrdan.github.io/questionbank/skills.json').then(x=>x.json()).then(d=>{const m={};(d.skills||[]).forEach(e=>{if(e.game===GAME_ID||e.game==='finalexam'||!e.url||/no questions of its own/i.test(e.note||''))return;(e.bankSkills||[]).forEach(k=>{if(!m[k]||((e.courses||[]).indexOf(COURSE)>=0&&(m[k].courses||[]).indexOf(COURSE)<0))m[k]=e})});SKMAP=m;renderJ()}).catch(()=>{})}
+const SKNAMES={density:'Density',molecules:'Grams to molecules',limiting:'Limiting reactant',molarity:'Molarity',dilution:'Dilution',heat:'Heat (q = m·c·ΔT)',phase:'Heat for a phase change',idealgas:'Ideal gas law',combined:'Combined gas law',stoich:'Stoichiometry',solutions:'Solutions',reactions:'Chemical reactions',nuclear:'Nuclear chemistry',naming:'Naming compounds',moles:'Moles',matter:'Matter',gases:'Gases',equilibrium:'Equilibrium',electrons:'Electrons',bonding:'Bonding',atoms:'Atoms',acids:'Acids and bases',energy:'Energy',measure:'Measurement'};
+function skName(k){const t=String(k).split('.').pop();if(SKNAMES[t])return SKNAMES[t];const w=String(k).replace(/^[a-z]+\./,'').replace(/[.\-_]/g,' ').trim();return w.charAt(0).toUpperCase()+w.slice(1)}
 /* one bank item → what the game shows. Choices are shuffled; each keeps its own "why it is wrong" and its place in the bank's stored order (for stats). */
 function prep(q){const H=q.html||{},o={id:q.id,type:q.type,skill:q.skill,raw:q,prompt:H.prompt||q.prompt,hint:H.hint||q.hint||'',explain:H.explain||q.explain||'',unit:q.unit||'',calc:q.calc,
-  ch:+(((q.chapters||[]).find(c=>/^3A-\d+$/.test(c))||'').split('-')[1]||0)};
+  ch:+(((q.chapters||[]).find(c=>c.indexOf(COURSE+'-')===0&&/-\d+$/.test(c))||'').split('-')[1]||0)};
  if(q.type==='mc'){o.key=q.choices.indexOf(q.answer);o.opts=shuf(q.choices.map((c,i)=>({stored:i,html:(H.choices&&H.choices[i])||c,why:(H.why&&H.why[i])||(q.why&&q.why[i])||''})))}
  return o}
 function answerHTML(q){if(q.type==='mc')return q.opts.find(o=>o.stored===q.key).html;
@@ -363,43 +604,68 @@ function answerHTML(q){if(q.type==='mc')return q.opts.find(o=>o.stored===q.key).
  return q.raw.answer}
 function qver(stem,choices){let h=2166136261>>>0;const t=String(stem)+'|'+choices.join('|');for(const ch of t){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)}   /* same fingerprint as Daily 5 */
 
+/* 🧪 Lab-skill questions, made here (the bank has none with a picture): read a graduated cylinder, read a buret, or pick the glassware.
+   Used by the depth-gauge river crossing and the supply clerk. They are not sent to the stats. (The Significant Figures game has the full Lab Measurements practice.) */
+function labMC(id,prompt,right,wrongs,hint,explain){const ch=[right].concat(wrongs.map(w=>w[0]));return{id:'tm-lab-'+id,lab:1,type:'mc',skill:'lab.'+id,ch:0,unit:'',prompt,hint,explain,key:0,raw:{prompt,choices:ch,answer:right,chapters:[]},opts:shuf(ch.map((c,i)=>({stored:i,html:c,why:i?wrongs[i-1][1]:''})))}}
+function labSvg(up,lo,hi,step,v){const x0=56,x1=96,top=22,bot=188,y=t=>up?bot-(t-lo)/(hi-lo)*(bot-top):top+(t-lo)/(hi-lo)*(bot-top),ly=y(v),n=Math.round((hi-lo)/step);
+ let s=`<svg viewBox="0 0 160 210" width="160" height="210" role="img" aria-label="${up?'A graduated cylinder':'Part of a buret'} with a liquid level to read" style="display:block;margin:8px auto;background:#fff;border:2px solid #e1ebf3;border-radius:12px"><path d="M${x0} ${bot+8} V${ly-6} Q${(x0+x1)/2} ${ly+6} ${x1} ${ly-6} V${bot+8} Z" fill="${up?'#8fd8c8':'#c9b8ee'}" opacity=".8"/><path d="M${x0} 8 V${bot+8} ${up?'H'+x1:'M'+x1+' '+(bot+8)} V8" fill="none" stroke="#3f94c9" stroke-width="2.5"/>`;
+ for(let i=0;i<=n;i++){const t=lo+i*step,yy=y(t).toFixed(1),big=i%5===0;s+=`<line x1="${x1-(big?16:9)}" y1="${yy}" x2="${x1}" y2="${yy}" stroke="#22313b" stroke-width="${big?2:1.2}"/>`;if(i%10===0||(up&&big))s+=`<text x="${x1+8}" y="${+yy+5}" font-size="14" font-weight="700" fill="#22313b">${up?Math.round(t):Math.round(t)}</text>`}
+ return s+'<text x="'+(x1+8)+'" y="205" font-size="12" font-weight="700" fill="#5c6a75">mL</text></svg>'}
+function labQ(){const k=rnd(0,2);
+ if(k===0){const lo=pick([10,20,30,40]),v=lo+rnd(1,8)+pick([0,.5]),f=x=>x.toFixed(1)+' mL';
+  return labMC('cylinder','The marks on this graduated cylinder are 1 mL apart. What volume should you record?'+labSvg(true,lo,lo+10,1,v),f(v),[[Math.floor(v)+' mL','The marks are 1 mL apart, so you can estimate one more digit: the tenths place.'],[v.toFixed(2)+' mL','That is one digit too many. With marks every 1 mL you can only estimate the tenths place.'],[f(v+.4),'That is the top edge of the curve. Read the bottom of the meniscus at eye level.']],'Read the bottom of the curve (the meniscus), then estimate one digit past the smallest marks.','Read the <b>bottom of the meniscus</b> at eye level. The marks are 1 mL apart, so record to the <b>tenths</b> place: <b>'+f(v)+'</b>.')}
+ if(k===1){const lo=pick([3,12,18,24,31]),n=lo*100+pick([1,2,3,6,7,8])*10+pick([0,5]),v=n/100,f=x=>x.toFixed(2)+' mL';
+  return labMC('buret','This is part of a buret. The numbers get larger going down, and the small marks are 0.1 mL apart. What should you record?'+labSvg(false,lo,lo+1,.1,v),f(v),[[(Math.floor(n/10)/10).toFixed(1)+' mL','The marks are 0.1 mL apart, so you can estimate one more digit: the hundredths place.'],[v.toFixed(3)+' mL','That is one digit too many. With marks every 0.1 mL you can only estimate the hundredths place.'],[f(2*lo+1-v),'A buret is numbered from the top down. Read down from '+lo+', not up from '+(lo+1)+'.']],'A buret reads from the top down. Estimate one digit past the smallest marks.','A buret is numbered <b>from the top down</b>. Read the bottom of the meniscus and record to the <b>hundredths</b> place: <b>'+f(v)+'</b>.')}
+ const G=pick([['You need to deliver exactly 25.00 mL of a solution. Which glassware is the best choice?','25-mL volumetric pipet',[['50-mL beaker','The marks on a beaker are only rough guides, good to about 5%.'],['50-mL graduated cylinder','A graduated cylinder is good to about 0.1 to 0.5 mL, not 0.01 mL.'],['125-mL Erlenmeyer flask','An Erlenmeyer flask is for mixing and swirling. Its marks are rough guides.']],'A volumetric pipet delivers one exact volume.'],
+  ['You need to make exactly 250.0 mL of a solution with a known molarity. Which glassware do you fill to the mark?','250-mL volumetric flask',[['250-mL beaker','The marks on a beaker are only rough guides.'],['250-mL Erlenmeyer flask','Its marks are rough guides. It is for mixing and swirling.'],['250-mL graduated cylinder','It is closer than a beaker, but a volumetric flask is made to hold one exact volume.']],'A volumetric flask holds one exact volume when filled to its mark.'],
+  ['In a titration you add solution a drop at a time and need the exact volume you added. Which glassware delivers it?','Buret',[['Graduated cylinder','You can’t add one drop at a time from a cylinder, and it reads only to the tenths place.'],['Volumetric pipet','A volumetric pipet delivers one fixed volume, not a changing amount.'],['Beaker','A beaker can’t measure a small added volume.']],'A buret has a stopcock, and you subtract the first reading from the last one.'],
+  ['A balance reads 12.340 g. How should you record the mass?','12.340 g',[['12.34 g','The last zero was measured. Dropping it throws away a significant figure.'],['12.3 g','Record every digit the balance shows.'],['12.3400 g','The balance does not show that digit, so you can’t claim it.']],'Record every digit the balance shows, including a zero at the end.'],
+  ['You need about 40 mL of water to rinse a flask. Which is the quickest tool that is still close enough?','50-mL graduated cylinder',[['25-mL volumetric pipet','A volumetric pipet delivers only its one volume, and it is slow.'],['Buret','A buret is for careful additions in a titration. It is slow for this.'],['Watch glass','A watch glass holds a small solid sample or covers a beaker. It does not measure volume.']],'“About 40 mL” does not need high precision.']]);
+ return labMC('glassware',G[0],G[1],G[2],'Think about how exact the job needs to be.',G[3])}
 /* ---------- trip state ---------- */
 let view='home',T=null,R=null,token=0,curEv=null,hikeOpen=false;
 /* T = the trip (plain data; the Long Trail's T is saved as S.trip). R = this leg's loaded questions. */
 const state={q:null,use:'',sel:null,done:true,missed:false,firstPick:null,t0:0,tries:0,sf:null,evOpt:null};
-function newTrip(kind,ch){const t={kind,leg:0,miles:0,day:1,food:100,health:100,parts:2,coins:0,tot:0,first:0,since:0,streak:0,phase:'load',forage:0,fq:0,crossed:{},hung:0,lastEv:'',fin:0,st:0};
- if(kind==='hike'){t.leg=ch-1;t.food=60;t.parts=1}if(kind==='summit'){t.leg=STOPS.length;t.food=70;t.parts=1}if(kind==='school'){t.leg=-1;t.food=60;t.parts=1}return t}
-function leg(){if(T.kind==='school')return{key:'school',name:'Practice Post',title:'Training trip',len:SCHOOL_MI,bio:'meadow',ch:0};
+function newTrip(kind,ch){const t={kind,crew:[100,100,100,100],who:0,leg:0,miles:0,day:1,food:100,health:100,parts:2,coins:0,tot:0,first:0,since:0,streak:0,phase:'load',forage:0,fq:0,crossed:{},hung:0,lastEv:'',fin:0,st:0};
+ if(kind==='hike'){t.leg=ch-1;t.food=60;t.parts=1}if(kind==='summit'){t.leg=STOPS.length;t.food=70;t.parts=1}if(kind==='school'){t.leg=-1;t.food=60;t.parts=1}
+ if(kind==='daily'){t.leg=STOPS.findIndex(s=>s.ch===dailyCh());t.food=60;t.parts=1}if(S.bonus>0&&kind!=='school'){t.coins=S.bonus;S.bonus=0;save()}   /* coins from a class team goal */
+ if(kind==='detour'){t.leg=-2;t.food=60;t.parts=1;t.chs=weakChs()}return t}
+function leg(){if(T.kind==='detour')return{key:'detour',name:'Lookout Point',title:'Your weakest chapters: '+(T.chs||[]).map(c=>'Ch '+c).join(', '),len:DETOUR_MI,bio:'forest',ch:0,art:'mode-hike'};
+ if(T.kind==='daily'){const s=STOPS[T.leg];return{key:s.ch,name:'Today’s Camp',title:s.title,len:DAILY_MI,bio:s.bio,ch:s.ch,art:s.art}}
+ if(T.kind==='school')return{key:'school',name:'Practice Post',title:'Training trip',len:SCHOOL_MI,bio:'meadow',ch:0};
  if(T.leg>=STOPS.length)return{key:'summit',name:SUMMIT.name,title:SUMMIT.title,len:SUMMIT_MI,bio:'peak',ch:0};
- const s=STOPS[T.leg];return{key:s.ch,name:s.name,title:s.title,len:LEG_MI,bio:s.bio,ch:s.ch}}
+ const s=STOPS[T.leg];return{key:s.ch,name:s.name,title:s.title,len:LEG_MI,bio:s.bio,ch:s.ch,art:s.art}}
 const keep=()=>{if(T&&T.kind==='trail'&&!T.fin){S.trip=T}save()};
 const lastLeg=()=>T.kind!=='trail'||T.leg>=STOPS.length;
 
 /* ---------- home ---------- */
 function buildHome(){const fresh=!J.xp&&!J.correct&&!S.school,t=S.trip;
- const tl=t?`Continue: day ${t.day}, next stop ${t.leg>=STOPS.length?SUMMIT.name:STOPS[t.leg].name}`:'All 14 chapters, then the Summit';
- const M=[['Learn',[['school','🎒','Trail School','Short practice trip. Nothing can be lost.','#e7f6e9','#7caf86']]],
-  ['Practice',[['trail','🧭','The Long Trail',tl,'#e6f2ff','#82afd2'],['hike','🥾','Day Hike','One chapter. You pick it.','#fff3d6','#e3c26a']]],
-  ['Test yourself',[['summit','⛰','Summit Climb','Questions from the whole course.','#f1ebfb','#b29bdc']]]];
- $('modes').innerHTML=M.map(([g,ms],gi)=>`<h3 class="dd-group"><i>${gi+1}</i>${g}</h3>`+ms.map(m=>`<button type="button" class="mode${m[0]==='hike'&&hikeOpen?' on':''}" id="m-${m[0]}" data-m="${m[0]}"${m[0]==='hike'?` aria-expanded="${hikeOpen}"`:''} style="--mb:${m[4]};--ma:${m[5]}"><span class="ic art"><img src="assets/mode-${m[0]}.webp" alt="" width="52" height="52" onerror="this.parentNode.classList.remove('art');this.replaceWith(document.createTextNode('${m[1]}'))"></span><b>${m[2]}${fresh&&m[0]==='school'?'<span class="dd-start">Start here</span>':''}</b><small>${esc(m[3])}</small></button>`).join('')).join('');
+ const tl=t?`Continue: day ${t.day}, next stop ${t.leg>=STOPS.length?SUMMIT.name:STOPS[t.leg].name}`:'All '+NS+' chapters, then the Summit';
+ const dS=STOPS.find(s=>s.ch===dailyCh()),wk=weakChs(),st=dStreak();
+ const M=[['Learn',[['school','🎒','Trail School','Short practice trip. Nothing can be lost.','#e7f6e9','#7caf86','mode-school']]],
+  ['Practice',[['daily','📅','Daily Trail',dailyDone()?'Done today. 🔥 '+st+'-day streak. A new chapter comes tomorrow.':'Today: Ch '+dS.ch+' · '+dS.title+(st?' · 🔥 '+st+'-day streak':''),'#ffe9dc','#e9a27c',dS.art||'stop-'+dS.ch],['trail','🧭','The Long Trail',tl,'#e6f2ff','#82afd2','mode-trail'],['hike','🥾','Day Hike','One chapter. You pick it.','#fff3d6','#e3c26a','mode-hike'],
+   ['detour','🔭','Weak-Spot Detour',wk.length?'Your weakest chapters: '+wk.map(c=>'Ch '+c).join(', '):'Take a trip first. This finds the chapters you miss most.','#e4f4ef','#7fbfa8','logo']]],
+  ['Test yourself',[['summit','⛰','Summit Climb','Questions from the whole course.','#f1ebfb','#b29bdc','mode-summit']]]];
+ $('modes').innerHTML=M.map(([g,ms],gi)=>`<h3 class="dd-group"><i>${gi+1}</i>${g}</h3>`+ms.map(m=>`<button type="button" class="mode${m[0]==='hike'&&hikeOpen?' on':''}" id="m-${m[0]}" data-m="${m[0]}"${m[0]==='hike'?` aria-expanded="${hikeOpen}"`:''} style="--mb:${m[4]};--ma:${m[5]}"><span class="ic art"><img src="assets/${m[6]}.webp" alt="" width="52" height="52" onerror="this.parentNode.classList.remove('art');this.replaceWith(document.createTextNode('${m[1]}'))"></span><b>${m[2]}${fresh&&m[0]==='school'?'<span class="dd-start">Start here</span>':''}</b><small>${esc(m[3])}</small></button>`).join('')).join('');
  $('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='hike'){hikeOpen=!hikeOpen;buildHome();if(hikeOpen&&window.ddView)ddView.reveal($('hikeBox'),{block:'start'});return}
-  if(m==='trail')return startTrip('trail',0,!!S.trip);startTrip(m)});
+  if(m==='trail')return startTrip('trail',0,!!S.trip);if(m==='detour'&&!weakChs().length)return toast('Take a trip first. The detour is built from the chapters you miss most.');startTrip(m)});
  $('hikeBox').classList.toggle('hidden',!hikeOpen);
- $('hikeGrid').innerHTML=STOPS.map(s=>`<button type="button" id="h-${s.ch}" data-ch="${s.ch}"><img src="assets/stop-${s.ch}.webp" alt="" width="46" height="46" onerror="this.remove()"><span>Ch ${s.ch} · ${esc(s.name)}</span><span class="st" aria-label="${S.stars[s.ch]||0} of 3 stars">${starStr(S.stars[s.ch]||0)}</span><small>${esc(s.title)}</small></button>`).join('');
+ $('hikeGrid').innerHTML=STOPS.map(s=>`<button type="button" id="h-${s.ch}" data-ch="${s.ch}"><img src="assets/${s.art||'stop-'+s.ch}.webp" alt="" width="46" height="46" onerror="this.remove()"><span>Ch ${s.ch} · ${esc(s.name)}</span><span class="st" aria-label="${S.stars[s.ch]||0} of 3 stars">${starStr(S.stars[s.ch]||0)}</span><small>${esc(s.title)}</small></button>`).join('');
  $('hikeGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>startTrip('hike',+b.dataset.ch));
+ $('courseSwitch').innerHTML=IS1A?'This is the <b>CHEM 1A</b> trail. <a href="./">Switch to CHEM 3A</a>':'Taking CHEM 1A? <a href="?course=1A">Switch to the CHEM 1A trail</a>';
  $('newTrail').classList.toggle('hidden',!S.trip);$('newTrail').textContent='Start the Long Trail over'}
 {let armed=0;$('newTrail').onclick=()=>{const b=$('newTrail');if(!armed){b.textContent='Tap again to start over at Base Camp';armed=setTimeout(()=>{armed=0;b.textContent='Start the Long Trail over'},4000);return}clearTimeout(armed);armed=0;S.trip=null;save();buildHome();toast('The Long Trail is back at Base Camp.')}}
 function showView(v){view=v;$('homeCard').classList.toggle('hidden',v!=='home');$('practice').classList.toggle('hidden',v!=='trail');
- if(v==='trail'){size();if(!raf)raf=requestAnimationFrame(frame)}else{T=null;buildHome();renderJ();video()}}
+ if(v==='trail'){size();if(!raf)raf=requestAnimationFrame(frame)}else{T=null;buildHome();renderJ();video()}MUSIC.sync()}
 /* Scrolling: only through ddView (embed.js), never scrollIntoView, which scrolls the Canvas page around the game */
 function goTop(){if(window.ddView){const el=view==='home'?$('homeCard'):$('practice');/* the whole trip card: title, scene, supplies, then the question */ddView.toQuestion(el,{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion(el,{behavior:'auto'}),250)}}
 function goHome(){token++;showView('home');goTop()}
-function stats(){if(!T)return;[['nDay',T.day],['nFood',T.food],['nHealth',T.health],['nParts',T.parts],['nCoins',T.coins]].forEach(([id,v])=>{const e=$(id);if(e.textContent!==String(v)){e.textContent=v;const p=e.parentElement;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}});
+function stats(){if(!T)return;crewFix();$('crewRow').innerHTML=T.crew.map((v,i)=>`<span class="${v<25&&T.kind!=='school'?'ride':''}" title="${CREW[i]}: ${v} health">${v<25&&T.kind!=='school'?'🛒 ':''}${CREW[i].split(' ')[0]} <b>${v}</b><i><u style="width:${v}%"></u></i></span>`).join('');[['nDay',T.day],['nFood',T.food],['nHealth',T.health],['nParts',T.parts],['nCoins',T.coins]].forEach(([id,v])=>{const e=$(id);if(e.textContent!==String(v)){e.textContent=v;const p=e.parentElement;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}});
  $('nFood').parentElement.classList.toggle('low',T.kind!=='school'&&T.food<15);$('nHealth').parentElement.classList.toggle('low',T.kind!=='school'&&T.health<30);renderMap()}
 function renderMap(){const L=leg(),pct=Math.round(100*T.miles/L.len);let h='';
- if(T.kind==='trail')h+='<div class="dots" role="img" aria-label="Stop '+T.leg+' of 15 reached">'+Array.from({length:STOPS.length+2},(x,i)=>`<i class="${i<=T.leg?'on':''}${i===T.leg+1?' nx':''}"></i>`).join('')+'</div>';
+ if(T.kind==='trail')h+='<div class="dots" role="img" aria-label="Stop '+T.leg+' of '+(NS+1)+' reached">'+Array.from({length:STOPS.length+2},(x,i)=>`<i class="${i<=T.leg?'on':''}${i===T.leg+1?' nx':''}"></i>`).join('')+'</div>';
  h+=`<div class="legbar"><div class="track"><div class="fill" style="width:${pct}%"></div></div><span><b>${T.miles}</b> of ${L.len} miles to <b>${esc(L.name)}</b></span></div>`;$('trailMap').innerHTML=h}
-function title(){const L=leg();$('modeTitle').innerHTML=esc(KIND[T.kind])+'<small>'+(T.kind==='trail'?'Leg '+(T.leg+1)+' of 15 · ':'')+(L.ch?'Ch '+L.ch+' · ':'')+esc(L.title)+'</small>'}
+function title(){const L=leg();$('modeTitle').innerHTML=esc(KIND[T.kind])+'<small>'+(T.kind==='trail'?'Leg '+(T.leg+1)+' of '+(NS+1)+' · ':'')+(L.ch?'Ch '+L.ch+' · ':'')+esc(L.title)+'</small>'}
 function paceUI(){$('paceRow').querySelectorAll('button').forEach(b=>{const on=b.dataset.p===S.pace;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
 $('paceRow').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.pace=b.dataset.p;save();paceUI();toast(PACE[S.pace].note)});
 function fb(k,h){$('fb').className='fb bank '+k;$('fb').innerHTML=h}
@@ -407,15 +673,19 @@ function clearCard(){$('hintBox').className='hintbox';fb('','');$('nextBottom').
 function showNext(label){const nb=$('nextBottom');nb.textContent=label;nb.classList.remove('hidden');const a=document.activeElement;if(!a||a===document.body||a.disabled||!a.isConnected)nb.focus({preventScroll:true});revealFb()}
 
 /* ---------- supplies ---------- */
+function crewFix(){if(!Array.isArray(T.crew)||T.crew.length!==4)T.crew=[T.health,T.health,T.health,T.health]}
+/* change health by d for everyone, or for one crew member (who = 0–3) */
+function hp(d,who){crewFix();if(T.kind==='school'&&d<0)return;T.crew=T.crew.map((v,i)=>who==null||who===i?Math.max(0,Math.min(100,v+d)):v);T.health=Math.round(T.crew.reduce((a,b)=>a+b,0)/4)}
+const riders=()=>!T||T.kind==='school'?0:(T.crew||[]).filter(v=>v<25).length;
 function move(mi){const L=leg(),d=Math.min(mi,L.len-T.miles);T.miles+=d;V.target+=d*PX}
 /* n days go by: the crew eats, and the pace wears them down or heals them (h = health change per day) */
-function passDay(n,h){T.day+=n;if(T.kind==='school')return'';let note='';T.food=Math.max(0,T.food-FOOD_DAY*n);T.health=Math.min(100,T.health+h*n);
- if(T.food<=0){T.health-=10*n;note+='<span class="warnline">🍽 Out of food: the crew loses 10 health a day.</span>'}
- if(T.health<=0){T.health=50;T.day+=3;note+='<span class="warnline">😴 The crew is worn out and camps for 3 days to recover.</span>'}
+function passDay(n,h){T.day+=n;if(T.kind==='school')return'';let note='';T.food=Math.max(0,T.food-FOOD_DAY*n);hp(h*n);
+ if(T.food<=0){hp(-10*n);note+='<span class="warnline">🍽 Out of food: the crew loses 10 health a day.</span>'}
+ if(T.health<=0){T.crew=[50,50,50,50];T.health=50;T.day+=3;note+='<span class="warnline">😴 The crew is worn out and camps for 3 days to recover.</span>'}
  return note}
 function fxApply(fx){if(!fx)return'';const out=[],safe=T.kind==='school';
  const add=(k,ic,max)=>{const v=fx[k];if(!v||(safe&&v<0))return;T[k]=Math.max(0,Math.min(max,T[k]+v));out.push((v>0?'+':'−')+Math.abs(v)+' '+ic)};
- add('food','🥫',FOOD_MAX);add('health','❤️',100);add('parts','🔧',9);add('coins','🪙',999);
+ add('food','🥫',FOOD_MAX);if(fx.health&&!(safe&&fx.health<0)){hp(fx.health,fx.one?T.who||0:null);out.push((fx.health>0?'+':'−')+Math.abs(fx.health)+' ❤️'+(fx.one?' for '+CREW[T.who||0].split(' ')[0]:''))}add('parts','🔧',9);add('coins','🪙',999);
  if(fx.miles){move(fx.miles);out.push('+'+fx.miles+' miles')}
  let note='';if(fx.day){out.push('+'+fx.day+' day'+(fx.day>1?'s':''));note=passDay(fx.day,0)}
  return (out.length?' <b>'+out.join(' · ')+'</b>':'')+note}
@@ -426,21 +696,23 @@ async function startTrip(kind,ch,resume){const my=++token;if(window.ddTour&&ddTo
  showView('trail');goTop();await loadLeg(my,resume)}
 async function loadLeg(my,resume){const L=leg(),wasStop=resume&&T.phase==='stop',sendOff=T.kind==='trail'&&T.leg===0&&T.miles===0&&!wasStop;   /* sendOff: the Long Trail is leaving Base Camp, so its picture stays up a moment */
  loading((sendOff?'<span class="debrief">'+artImg('stop-base')+'</span>':'')+(T.kind==='school'?'Packing the practice cart…':T.miles>0||wasStop?'Finding your place on the trail…':sendOff?'Leaving Base Camp for '+esc(L.name)+'…':'Rolling out toward '+esc(L.name)+'…'));R={pool:null,qs:[],i:0,key:L.key};
- const [items]=await Promise.all([pool(L.key),new Promise(r=>setTimeout(r,sendOff?1600:RM?0:700))]);if(my!==token)return;
+ const [items]=await Promise.all([legPool(L),new Promise(r=>setTimeout(r,sendOff?1600:RM?0:700))]);if(my!==token)return;
  if(!items||items.length<5){T.phase='err';$('qPrompt').innerHTML='<p class="prompt">The question bank can’t be reached right now.</p>';fb('bad','Check your connection, then try again.');return showNext('↩ Back to camp')}
  R.pool=items;if(wasStop)return showStop();
  if(T.kind==='trail'&&RIVERS[T.leg]&&!T.crossed[T.leg]&&T.miles===0)return showEvent(riverEvent(RIVERS[T.leg]));
  nextTurn(true)}
-function draw(){if(R.i>=R.qs.length){R.qs=choose(R.pool,Math.min(8,R.pool.length),R.key);R.i=0}const q=R.qs[R.i++],c=leg().ch;if(c&&(q.raw.chapters||[]).indexOf(COURSE+'-'+c)>=0)q.ch=c;return q}   /* a question filed under two chapters counts for the chapter of this leg */
+function draw(use){if(R.again){const a=R.again;R.again=null;return a}
+ {const c0=leg().ch;if(use==='travel'&&c0&&GEN[c0]&&Math.random()<.22){const g=genQ(c0);if(g)return g}}   /* about 1 in 5 trail questions in a calculation chapter comes with new numbers */
+ if(R.i>=R.qs.length){R.qs=choose(R.pool,Math.min(8,R.pool.length),R.key);R.i=0}const q=R.qs[R.i++],cs=q.raw.chapters||[],c=leg().ch||(T.chs||[]).find(x=>cs.indexOf(COURSE+'-'+x)>=0);if(c&&cs.indexOf(COURSE+'-'+c)>=0)q.ch=c;return q}   /* a question filed under two chapters counts for the chapter of this leg */
 function nextTurn(quiet){const L=leg();T.phase='go';keep();if(T.miles>=L.len)return arrive();
  if(T.kind!=='school'&&T.food<=0&&T.hung!==T.day){T.hung=T.day;return showEvent(EVENTS.hungry,'hungry')}
  if(!quiet){if(T.kind==='school'){if(T.tot===2&&!T.lastEv)return showEvent(EVENTS.berries,'berries')}
   else if(T.since>=2&&Math.random()<.5){const id=pick(RANDOM_EVENTS.filter(e=>e!==T.lastEv));return showEvent(EVENTS[id],id)}}
  askQ('travel')}
 const USE={event:'🧠 Trail challenge · first try wins',river:'🛶 River crossing · first try stays dry',forage:'🌿 Forage question'};
-function askQ(use){const q=draw();Object.assign(state,{q,use,sel:null,done:false,missed:false,firstPick:null,t0:Date.now(),tries:0,sf:null});T.phase=use==='forage'?'stop':'go';title();
+function askQ(use,q0){const q=q0||draw(use);Object.assign(state,{q,use,sel:null,done:false,missed:false,firstPick:null,t0:Date.now(),tries:0,sf:null});T.phase=use==='forage'?'stop':'go';title();
  $('hintBox').className='hintbox';fb('','');$('nextBottom').classList.add('hidden');$('btnRow').classList.remove('hidden');['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=false);
- const chip=use==='forage'?`<span class="chip">${USE.forage} ${T.fq+1} of 3 · first try +8 🥫</span>`:USE[use]?`<span class="chip">${USE[use]}</span>`:'';
+ const chip=q.again?'<span class="chip">🔁 Second chance · same skill, new question · first try +'+AGAIN_MI+' miles</span>':q.lab?`<span class="chip">🧪 Lab skill · first try ${use==='river'?'stays dry':'wins'}</span>`:use==='forage'?`<span class="chip">${USE.forage} ${T.fq+1} of 3 · first try +8 🥫</span>`:USE[use]?`<span class="chip">${USE[use]}</span>`:'';
  const coach=T.kind==='school'&&use==='travel'&&T.tot===0?'<div class="coach">🎒 Tap an answer, then <b>Check Answer</b>. Right on the first try rolls the cart 20 miles.</div>':'';
  $('qPrompt').innerHTML=`${chip}${coach}<div class="prompt bank">${q.prompt}</div>`;
  if(q.type==='mc')$('qArea').innerHTML=`<div class="options">${q.opts.map((o,i)=>`<button type="button" class="opt" aria-pressed="false" data-i="${i}"><span class="L" aria-hidden="true">${i+1}</span><span class="bank">${o.html}</span></button>`).join('')}</div>`;
@@ -449,10 +721,10 @@ function askQ(use){const q=draw();Object.assign(state,{q,use,sel:null,done:false
 function choosePick(i){if(state.done||!state.q)return;const b=$('qArea').querySelector(`.opt[data-i="${i}"]`);if(!b||b.disabled)return;state.sel=i;
  $('qArea').querySelectorAll('.opt').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)})}
 /* Stats (track.js): ONE ddTrack per question, at the first miss or when the question ends. Bank multiple choice sends pick/key in the bank's stored order. */
-function ddLog(ok,slip){try{const q=state.q;if(!q||q.logged)return;q.logged=1;if(!window.ddTrack)return;const s=STOPS.find(x=>x.ch===q.ch);let info;
+function ddLog(ok,slip){try{const q=state.q;if(!q||q.logged||q.lab)return;q.logged=1;if(!window.ddTrack)return;const s=STOPS.find(x=>x.ch===q.ch);let info;
  if(q.type==='mc')info={item:q.id,pick:state.firstPick,key:q.key,ver:qver(q.raw.prompt,q.raw.choices)};else info={item:q.id,pick:slip==='shown'?3:ok?(slip==='sigfigs'?2:0):slip==='sigfigs'?2:1,key:0,ver:'out1'};
  window.ddTrack(Object.assign({game:GAME_ID,course:COURSE,mode:KIND[T.kind],topic:s?'Ch '+s.ch+' '+s.title:KIND[T.kind],correct:!!ok,slip:ok?(slip||''):(slip||'other'),sec:Math.round((Date.now()-state.t0)/1000)},info))}catch(e){}}
-function miss(slip,msg){if(!state.missed){state.missed=true;ddLog(false,slip)}T.streak=0;fb('bad',msg);revealFb()}
+function miss(slip,msg){SFX.bad();if(!state.missed){state.missed=true;ddLog(false,slip)}T.streak=0;fb('bad',msg);revealFb()}
 function check(){if(state.done||!state.q)return;const q=state.q;
  if(q.type==='mc'){if(state.sel==null){fb('bad','Tap an answer first.');return revealFb()}const i=state.sel,o=q.opts[i],ok=o.stored===q.key;if(state.firstPick==null)state.firstPick=o.stored;state.tries++;
   if(!ok){const b=$('qArea').querySelector(`.opt[data-i="${i}"]`);b.classList.remove('sel');b.classList.add('wrong');b.disabled=true;b.setAttribute('aria-pressed','false');state.sel=null;
@@ -469,7 +741,23 @@ function check(){if(state.done||!state.q)return;const q=state.q;
  finish(false)}
 function whyList(q){if(q.type!=='mc')return'';const rows=q.opts.filter(o=>o.stored!==q.key&&o.why).map(o=>`<li><b>${o.html}:</b> ${o.why}${o.stored===state.firstPick?' <i>(your first pick)</i>':''}</li>`).join('');
  return rows?`<details${state.missed?' open':''}><summary>Why the other choices are wrong</summary><ul>${rows}</ul></details>`:''}
-function noteSkill(q,ok){if(!q||!q.ch)return;const c=S.cs[q.ch]=S.cs[q.ch]||[0,0];c[0]++;if(ok)c[1]++}
+function noteSkill(q,ok){if(!q||!q.ch)return;const c=S.cs[q.ch]=S.cs[q.ch]||[0,0];c[0]++;if(ok)c[1]++;if(T.kind!=='school'){const w=wkRoll();w.q++;if(ok)w.f++}
+ if(q.skill){const a=S.sk[q.skill]=S.sk[q.skill]||[0,0];a[0]++;if(ok)a[1]++;T.sk=T.sk||{};const m=T.sk[q.skill]=T.sk[q.skill]||[0,0,q.ch];m[0]++;if(ok)m[1]++}}
+/* at a stop: which skills went well on this leg and which to practice, with the matching study game and the chapter video */
+function tripReport(){if(!T||!T.sk||T.kind==='school')return'';const ks=Object.keys(T.sk);if(!ks.length)return'';
+ const nm=k=>{const e=SKMAP&&SKMAP[k];return e?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(skName(k))},shaky=ks.filter(k=>T.sk[k][1]<T.sk[k][0]).sort((a,b)=>(T.sk[b][0]-T.sk[b][1])-(T.sk[a][0]-T.sk[a][1])).slice(0,4),strong=ks.filter(k=>T.sk[k][1]===T.sk[k][0]).slice(0,4);
+ let h='<div class="mrep"><b class="t">📊 Trail report</b>';if(T.again)h+='<div>🔁 Second chances: '+(T.againOk||0)+' of '+T.again+' right on the first try</div>';
+ if(strong.length)h+='<div>✅ Strong: '+strong.map(nm).join(', ')+'</div>';
+ if(shaky.length){const chs=IS1A?[]:shaky.map(k=>T.sk[k][2]).filter((x,i,a)=>x&&a.indexOf(x)===i).slice(0,2);
+  h+='<div style="margin-top:6px">🔧 Practice next:</div><ul>'+shaky.map(k=>`<li>${nm(k)}: ${T.sk[k][1]} of ${T.sk[k][0]} on the first try</li>`).join('')+'</ul>'+chs.map(c=>`<button type="button" class="linkbtn" data-vid="${c}">🎥 Watch the Chapter ${c} lesson</button>`).join(' ')}
+ else h+='<div style="margin-top:6px">Every skill on the first try. Nothing to fix from this leg.</div>';
+ return h+'</div>'}
+function addReport(){const h=tripReport();if(!h)return;$('qPrompt').insertAdjacentHTML('beforeend',h);$('qPrompt').querySelectorAll('[data-vid]').forEach(b=>b.onclick=()=>openVideo(+b.dataset.vid))}
+/* the chapters with the lowest first-try score (at least 4 answers, under 85%): the Weak-Spot Detour is built from them */
+function weakChs(){return STOPS.map(s=>({ch:s.ch,c:S.cs[s.ch]})).filter(o=>o.c&&o.c[0]>=4&&o.c[1]/o.c[0]<.85).sort((a,b)=>a.c[1]/a.c[0]-b.c[1]/b.c[0]).slice(0,3).map(o=>o.ch)}
+async function legPool(L){if(L.key!=='detour')return pool(L.key);const ps=await Promise.all(T.chs.map(c=>pool(c))),seen={},all=[].concat.apply([],ps).filter(q=>seen[q.id]?false:(seen[q.id]=true));
+ const weak=all.filter(q=>{const a=S.sk[q.skill];return a&&a[1]<a[0]});return weak.length>=10?weak:all}   /* skills you have missed come first when there are enough of them */
+const dailyCh=()=>STOPS[dayNum(today())%NS].ch,dailyDone=()=>S.daily.last===today(),dStreak=()=>daysSince(S.daily.last)<=1?S.daily.streak:0;
 /* a question is over: work out what it did on the trail */
 function finish(revealed){const q=state.q,use=state.use,firstTry=!revealed&&!state.missed,L=leg();state.done=true;['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=true);
  ddLog(firstTry,revealed?'shown':state.sf?'sigfigs':'');
@@ -477,26 +765,28 @@ function finish(revealed){const q=state.q,use=state.use,firstTry=!revealed&&!sta
  noteSkill(q,firstTry);if(use!=='forage'){T.tot++;if(firstTry)T.first++}
  if(revealed)T.streak=0;else T.streak++;
  let trail='',next='Travel on →';
- if(use==='travel'){const P=PACE[S.pace],mi=Math.max(1,Math.round((revealed?MILES.shown:firstTry?MILES.first:MILES.second)*P.m)),c=firstTry?3:revealed?0:1,before=T.miles;T.coins+=c;T.since++;
-  move(mi);const went=T.miles-before;trail=`🛒 The cart rolls <b>${T.miles>=L.len&&went<mi?'the last ':''}${went} mile${went===1?'':'s'}</b>${c?' · <b>+'+c+' 🪙</b>':''}.`+passDay(1,P.h);if(T.miles>=L.len)next='Roll into '+L.name+' →'}
+ if(use==='travel'){const P=PACE[S.pace],rd=riders(),mi=Math.max(1,Math.round((revealed?MILES.shown:firstTry?MILES.first:MILES.second)*P.m*(1-.1*rd))),c=firstTry?3:revealed?0:1,before=T.miles;T.coins+=c;T.since++;
+  let ag='',agMi=0;if(q.again){T.again=(T.again||0)+1;if(firstTry){T.againOk=(T.againOk||0)+1;agMi=AGAIN_MI;ag=' 🔁 Second chance made: <b>+'+AGAIN_MI+' miles</b>.'}}else if(!firstTry){const a=similar(q);if(a){a.again=1;R.again=a;ag='<div>🔁 <b>Second chance:</b> the next question is a similar one. Use what you just read.</div>'}}
+  move(mi);const went=T.miles-before;if(agMi)move(agMi);trail=`🛒 The cart rolls <b>${T.miles>=L.len&&went<mi?'the last ':''}${went} mile${went===1?'':'s'}</b>${c?' · <b>+'+c+' 🪙</b>':''}${rd?' · '+rd+' riding in the cart (10% slower each)':''}.`+ag+passDay(1,P.h);if(T.miles>=L.len)next='Roll into '+L.name+' →'}
  else if(use==='event'||use==='river'){const o=state.evOpt,res=firstTry?o.win:revealed&&o.shown?o.shown:o.lose,c=firstTry?3:0;T.coins+=c;
   if(use==='river'){T.crossed[T.leg]=1;if(firstTry){S.rivers++}}
   trail=(firstTry?'🎉 ':'')+res.m+fxApply(res.fx)+(c?' <b>+3 🪙</b>':'');if(T.miles>=L.len)next='Roll into '+L.name+' →'}
  else if(use==='forage'){T.fq++;const f=firstTry?8:revealed?0:4;T.food=Math.min(FOOD_MAX,T.food+f);if(firstTry)S.forage++;trail=f?`🌿 You gather <b>+${f} 🥫</b>.`:'🌿 Nothing gathered this time.';next=T.fq<3?'Next forage question →':'Back to '+L.name+' →'}
+ const mcard=revealed||state.missed?methodCard(q):'';
  const sfNote=state.sf?`<div><b>⚠️ Fix your sig figs.</b> Your math is right, but this answer needs <b>${q.raw.sigfigs}</b> significant figures: <b>${answerHTML(q)}</b>. On a Skill Check or exam this would lose points.</div>`:'';
- if(revealed)fb('good',`👀 Answer: <b>${answerHTML(q)}</b><div>${trail}</div>${q.explain}${whyList(q)}<br><small>Assisted: no coins this time. <button class="linkbtn" onclick="openVideo()">🎥 Review with Dr. Dan</button></small>`);
- else fb(state.sf?'warn':'good',`${sfNote}✅ ${firstTry?'Correct!':'Got it!'}<div>${trail}</div>${q.explain}${whyList(q)}`);
- award(revealed);if(firstTry)confetti();keep();stats();$('btnRow').classList.add('hidden');showNext(next)}
-function hint(){if(state.done||!state.q)return;$('hintBox').innerHTML='💡 <span class="bank">'+(state.q.hint||'Cross out the choices you know are wrong, then compare what is left.')+'</span> <button class="linkbtn" onclick="openVideo()">🎥 Watch Dr. Dan</button>';$('hintBox').className='hintbox on';if(window.ddView)ddView.reveal($('hintBox'),{keep:$('qPrompt').querySelector('.prompt')||$('practice')})}
+ if(revealed)fb('good',`👀 Answer: <b>${answerHTML(q)}</b><div>${trail}</div>${q.explain}${mcard}${whyList(q)}<br><small>Assisted: no coins this time. <button class="linkbtn" onclick="openVideo()">🎥 Review with Dr. Dan</button></small>`);
+ else fb(state.sf?'warn':'good',`${sfNote}✅ ${firstTry?'Correct!':'Got it!'}<div>${trail}</div>${q.explain}${mcard}${whyList(q)}`);
+ award(revealed);if(firstTry){SFX.good();confetti()}else if(!revealed)SFX.roll();keep();stats();$('btnRow').classList.add('hidden');showNext(next)}
+function hint(){if(state.done||!state.q)return;$('hintBox').innerHTML='💡 <span class="bank">'+(state.q.hint||'Cross out the choices you know are wrong, then compare what is left.')+'</span> <button class="linkbtn" onclick="openVideo()">🎥 Watch Dr. Dan</button>'+methodCard(state.q);$('hintBox').className='hintbox on';if(window.ddView)ddView.reveal($('hintBox'),{keep:$('qPrompt').querySelector('.prompt')||$('practice')})}
 
 /* ---------- events and rivers ---------- */
-function canDo(o){return o.need==='parts'?T.parts>0:o.need==='c5'?T.coins>=5:o.need==='c6'?T.coins>=6:true}
-function showEvent(ev,id){curEv=ev;T.phase='event';state.q=null;state.done=true;state.use='';if(id){T.lastEv=id;T.since=0}if(ev.rain)V.rain=RM?0:6;title();clearCard();
- $('qPrompt').innerHTML=`<div class="event"><span class="ic" aria-hidden="true">${ev.ic}</span><b>${esc(ev.t.replace('{c}',pick(CREW)))}</b></div>`;
- $('qArea').innerHTML='<div class="choices">'+ev.o.map((o,i)=>{const ok=canDo(o),sub=o.solve?'Answer a question. Right on the first try gets the best result.':!ok?(o.need==='parts'?'You have no spare parts.':'You don’t have enough coins.'):o.sub||'';return `<button type="button" class="choice" data-i="${i}"${ok?'':' disabled'}>${o.l}${sub?`<small>${sub}</small>`:''}</button>`}).join('')+'</div>';
+function canDo(o){return o.need==='parts'?T.parts>0:o.need==='c5'?T.coins>=5:o.need==='c6'?T.coins>=6:o.need==='f15'?T.food>=15:true}
+function showEvent(ev,id){curEv=ev;T.phase='event';state.q=null;state.done=true;state.use='';if(id){T.lastEv=id;T.since=0}if(ev.rain)V.rain=RM?0:6;SFX.ev();title();clearCard();
+ $('qPrompt').innerHTML=`<div class="event"><span class="ic" aria-hidden="true">${ev.ic}</span><b>${esc(ev.t.replace('{c}',CREW[T.who=rnd(0,3)]))}</b></div>`;
+ $('qArea').innerHTML='<div class="choices">'+ev.o.map((o,i)=>{const ok=canDo(o),sub=o.lab?'A lab-skill question: read a measurement or pick the glassware. First try gets the best result.':o.solve?'Answer a question. Right on the first try gets the best result.':!ok?(o.need==='parts'?'You have no spare parts.':o.need==='f15'?'You don’t have 15 food to spare.':'You don’t have enough coins.'):o.sub||'';return `<button type="button" class="choice" data-i="${i}"${ok?'':' disabled'}>${o.l}${sub?`<small>${sub}</small>`:''}</button>`}).join('')+'</div>';
  $('qArea').querySelectorAll('.choice').forEach(b=>b.onclick=()=>pickOpt(ev.o[+b.dataset.i]));stats();goTop();const f=$('qArea').querySelector('.choice:not(:disabled)');if(f)f.focus({preventScroll:true})}
 function pickOpt(o){if(T.phase!=='event'||!canDo(o))return;const ev=curEv;
- if(o.solve){state.evOpt=o;return askQ(ev.river?'river':'event')}
+ if(o.solve){state.evOpt=o;return askQ(ev.river?'river':'event',o.lab?labQ():null)}
  const res=o.risk?(Math.random()<o.risk?o.good:o.bad):o;if(ev.river)T.crossed[T.leg]=1;T.phase='go';
  $('qArea').querySelectorAll('.choice').forEach(b=>b.disabled=true);const bad=res.fx&&Object.keys(res.fx).some(k=>res.fx[k]<0&&k!=='coins')||(res.fx&&res.fx.day);
  fb(bad?'warn':'good',res.m+fxApply(res.fx));keep();stats();showNext(T.miles>=leg().len?'Roll into '+leg().name+' →':'Travel on →')}
@@ -504,43 +794,49 @@ function pickOpt(o){if(T.phase!=='event'||!canDo(o))return;const ev=curEv;
 /* ---------- stops ---------- */
 function arrive(){const L=leg(),pct=T.tot?T.first/T.tot:0,st=pct>=.85?3:pct>=.6?2:1;T.phase='stop';T.forage=0;T.fq=0;T.st=st;
  if(L.ch)S.stars[L.ch]=Math.max(S.stars[L.ch]||0,st);if(T.kind==='school')S.school=1;if(L.key==='summit')S.summit=Math.max(S.summit||0,st);
+ if(T.kind!=='school'){const w=wkRoll();w.m++;if(L.key==='summit')w.e++}
+ if(T.kind==='detour')S.detours=(S.detours||0)+1;
+ if(T.kind==='daily'&&!dailyDone()){S.daily.streak=daysSince(S.daily.last)===1?S.daily.streak+1:1;S.daily.best=Math.max(S.daily.best,S.daily.streak);S.daily.last=today();J.xp+=20;wkRoll().d++;T.dailyNew=1}
+ loadSkills();lbDone();SFX.stop();
  if(T.kind==='trail'&&lastLeg()){T.fin=1;S.arrivals++;S.bestDays=S.bestDays?Math.min(S.bestDays,T.day):T.day;S.trip=null}
  keep();checkBadges();if(window.ddParty&&ddParty.big)ddParty.big();confetti();showStop();goTop()}
 function showStop(msg){const L=leg(),end=lastLeg();T.phase='stop';state.q=null;state.done=true;state.use='';title();clearCard();
  const tally=`<div class="tally"><span class="stat s1"><b>${T.first} of ${T.tot}</b><small>✅ First try</small></span><span class="stat s2"><b>${T.day}</b><small>📅 Day</small></span></div>`;
  if(T.kind==='trail'&&T.fin){const ds=T.day<=90?3:T.day<=115?2:1;
-  $('qPrompt').innerHTML=`<div class="debrief">${artImg('stop-summit')}<div class="big" aria-label="${ds} of 3 stars">${starStr(ds)}</div><h3>🏁 You reached Summit Station!</h3><p>Digby and the crew crossed all 14 chapters in <b>${T.day} days</b>. ${ds===3?'You beat the first snow.':ds===2?'Solid trip. Under 90 days earns three stars.':'You made it. Fewer missed answers means fewer days.'}</p><div class="tally"><span class="stat s2"><b>${T.day}</b><small>📅 Days</small></span><span class="stat s3"><b>${T.health}</b><small>❤️ Health</small></span><span class="stat s5"><b>${STOPS.filter(s=>S.stars[s.ch]===3).length}</b><small>★★★ Stops</small></span></div><p>Check the Trail Journal for your first-try score in each chapter.</p></div>`;
-  return showNext('↩ Back to camp')}
- if(end){$('qPrompt').innerHTML=`<div class="debrief">${artImg(stopArt(L))}<div class="big" aria-label="${T.st} of 3 stars">${starStr(T.st)}</div><h3>🏁 You reached ${esc(L.name)}!</h3><p>${T.kind==='school'?'That is how the trail works. Ready for the Long Trail?':L.ch?'Ch '+L.ch+' · '+esc(L.title):'Questions from the whole course'}</p>${tally}<p>${T.st===3?'Three stars: 85% or more on the first try.':'Stars come from first-try answers: 85% earns three.'}</p></div>`;
+  $('qPrompt').innerHTML=`<div class="debrief">${artImg('stop-summit')}<div class="big" aria-label="${ds} of 3 stars">${starStr(ds)}</div><h3>🏁 You reached Summit Station!</h3><p>Digby and the crew crossed all ${NS} chapters in <b>${T.day} days</b>. ${ds===3?'You beat the first snow.':ds===2?'Solid trip. Under 90 days earns three stars.':'You made it. Fewer missed answers means fewer days.'}</p><div class="tally"><span class="stat s2"><b>${T.day}</b><small>📅 Days</small></span><span class="stat s3"><b>${T.health}</b><small>❤️ Health</small></span><span class="stat s5"><b>${STOPS.filter(s=>S.stars[s.ch]===3).length}</b><small>★★★ Stops</small></span></div><p>Check the Trail Journal for your first-try score in each chapter.</p></div>`;
+  addReport();return showNext('↩ Back to camp')}
+ if(end){$('qPrompt').innerHTML=`<div class="debrief">${artImg(stopArt(L))}<div class="big" aria-label="${T.st} of 3 stars">${starStr(T.st)}</div><h3>🏁 You reached ${esc(L.name)}!</h3><p>${T.kind==='daily'?'🔥 <b>'+dStreak()+'-day streak.</b>'+(T.dailyNew?' +20 XP.':'')+' Come back tomorrow for a new chapter.':T.kind==='detour'?esc(L.title)+'. Take it again after more trips: it follows your scores.':T.kind==='school'?'That is how the trail works. Ready for the Long Trail?':L.ch?'Ch '+L.ch+' · '+esc(L.title):'Questions from the whole course'}</p>${tally}<p>${T.st===3?'Three stars: 85% or more on the first try.':'Stars come from first-try answers: 85% earns three.'}</p></div>`;
   $('qArea').innerHTML='<div class="store"><button type="button" class="dd-btn-quiet" id="againBtn">Go again ↻</button>'+(T.kind==='school'?'<button type="button" class="dd-btn-quiet" id="toTrail">🧭 Start the Long Trail</button>':'')+'</div>';
-  $('againBtn').onclick=()=>startTrip(T.kind,L.ch||0);if($('toTrail'))$('toTrail').onclick=()=>startTrip('trail',0,!!S.trip);return showNext('↩ Back to camp')}
+  $('againBtn').onclick=()=>startTrip(T.kind,L.ch||0);if($('toTrail'))$('toTrail').onclick=()=>startTrip('trail',0,!!S.trip);addReport();return showNext('↩ Back to camp')}
  const nx=T.leg+1>=STOPS.length?SUMMIT.name:STOPS[T.leg+1].name;
  $('qPrompt').innerHTML=`<div class="debrief">${artImg(stopArt(L))}<div class="big" aria-label="${T.st} of 3 stars">${starStr(T.st)}</div><h3>🏁 You reached ${esc(L.name)}!</h3><p>Ch ${L.ch} · ${esc(L.title)} · first try <b>${T.first} of ${T.tot}</b></p></div><p class="tip" style="text-align:center">Stock up before you leave. You have <b>${T.coins} 🪙</b>.</p>`;
  $('qArea').innerHTML=`<div class="store"><button type="button" class="choice" id="buyFood"${T.coins>=5?'':' disabled'}>🥫 Buy 20 food<small>5 🪙</small></button><button type="button" class="choice" id="buyPart"${T.coins>=6?'':' disabled'}>🔧 Buy a spare part<small>6 🪙</small></button><button type="button" class="choice" id="restBtn"${T.health<100?'':' disabled'}>😴 Rest a day<small>+20 ❤️ · costs 1 day and 5 🥫</small></button><button type="button" class="choice" id="forageBtn"${T.forage?' disabled':''}>🌿 Forage<small>${T.forage?'Done at this stop.':'3 review questions · +8 🥫 each'}</small></button></div>`;
  $('buyFood').onclick=()=>{T.coins-=5;T.food=Math.min(FOOD_MAX,T.food+20);showStop('🥫 +20 food.')};$('buyPart').onclick=()=>{T.coins-=6;T.parts++;showStop('🔧 +1 spare part.')};
- $('restBtn').onclick=()=>{T.day++;T.food=Math.max(0,T.food-FOOD_DAY);T.health=Math.min(100,T.health+20);showStop('😴 The crew rests for a day. +20 health.')};
+ $('restBtn').onclick=()=>{T.day++;T.food=Math.max(0,T.food-FOOD_DAY);hp(20);showStop('😴 The crew rests for a day. +20 health for everyone.')};
  $('forageBtn').onclick=()=>{T.forage=1;T.fq=0;keep();askQ('forage');goTop()};
- if(msg)fb('good',msg);keep();stats();showNext('Hit the trail to '+nx+' →')}
-function depart(){T.leg++;T.miles=0;T.tot=0;T.first=0;T.since=0;T.forage=0;T.fq=0;T.lastEv='';keep();goTop();loadLeg(++token,false)}
+ addReport();if(msg)fb('good',msg);keep();stats();showNext('Hit the trail to '+nx+' →')}
+function depart(){T.leg++;T.miles=0;T.tot=0;T.first=0;T.sk={};T.again=0;T.againOk=0;T.since=0;T.forage=0;T.fq=0;T.lastEv='';keep();goTop();loadLeg(++token,false)}
 function onNext(){if(!T)return;if(T.phase==='err')return goHome();
  if(T.phase==='stop'){if(state.use==='forage'&&state.q){if(T.fq<3){askQ('forage');return goTop()}showStop();return goTop()}
   if(T.fin||lastLeg())return goHome();return depart()}
  nextTurn();goTop();setTimeout(()=>{const f=$('ansIn')||$('qArea').querySelector('.opt');if(f&&view==='trail')f.focus({preventScroll:true})},300)}
 
 /* matched video: the first lesson of the chapter you are in */
-function video(){const ch=view==='trail'&&T?(state.q&&state.q.ch)||leg().ch:0,v=window.BANK_SNAPSHOT&&BANK_SNAPSHOT.videos&&BANK_SNAPSHOT.videos[ch];
+function video(force){const ch=force||(view==='trail'&&T?(state.q&&state.q.ch)||leg().ch:0),v=!IS1A&&window.BANK_SNAPSHOT&&BANK_SNAPSHOT.videos&&BANK_SNAPSHOT.videos[ch];
  const src=v?`https://www.youtube.com/embed/${v[0]}?rel=0`:`https://www.youtube.com/embed/videoseries?list=${PLAYLIST}&rel=0`;
  $('vidCard').innerHTML=v?`<small>🎯 Chapter ${ch} lesson</small><b>${esc(v[1])}</b>`:'<small>📺 Dr. Dan’s lessons</small>';
  $('player').dataset.want=src;if($('videoPanel').open&&$('player').getAttribute('src')!==src)$('player').src=src}
-function openVideo(){$('videoPanel').open=true;$('player').src=$('player').dataset.want;if(window.ddView)ddView.reveal($('videoPanel'),{block:'start'})}   /* never plain scrollIntoView: in a Canvas frame it scrolls the page around the game */
+function openVideo(c){if(c)video(c);$('videoPanel').open=true;$('player').src=$('player').dataset.want;if(window.ddView)ddView.reveal($('videoPanel'),{block:'start'})}   /* never plain scrollIntoView: in a Canvas frame it scrolls the page around the game */
 $('videoPanel').addEventListener('toggle',()=>{if($('videoPanel').open&&!$('player').getAttribute('src'))$('player').src=$('player').dataset.want});
 $('refBody').innerHTML=REFERENCE.map(([t,d])=>`<div class="refcard"><b>${esc(t)}</b><div>${d}</div></div>`).join('');
 /* After Check / Show answer: bring the feedback AND the Next button into view (keeping the prompt on screen) */
 function revealFb(){if(!window.ddView||!$('fb').innerHTML)return;const nb=$('nextBottom');ddView.reveal(nb.classList.contains('hidden')?$('fb'):nb,{keep:$('qPrompt').querySelector('.prompt')||$('qPrompt').firstElementChild||$('practice')})}
 $('checkBtn').onclick=check;$('hintBtn').onclick=hint;$('showBtn').onclick=()=>{if(!state.done&&state.q)finish(true)};$('nextBottom').onclick=onNext;
 {let armed=0;$('campBtn').onclick=()=>{const b=$('campBtn'),mid=T&&T.kind!=='trail'&&T.phase!=='stop'&&T.phase!=='err'&&T.tot>0;if(mid&&!armed){b.textContent='Tap again to leave';armed=setTimeout(()=>{armed=0;b.textContent='↩ Camp'},3500);return}clearTimeout(armed);armed=0;b.textContent='↩ Camp';goHome()}}
-{let armed=0;$('resetBtn').onclick=()=>{const b=$('resetBtn');if(!armed){b.textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;b.textContent='Reset progress'},4000);return}clearTimeout(armed);armed=0;J=jBlank();S=sBlank();save();try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}b.textContent='Reset progress';if(view==='trail')goHome();else{buildHome();renderJ()}}}
+{let armed=0;$('resetBtn').onclick=()=>{const b=$('resetBtn');if(!armed){b.textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;b.textContent='Reset progress'},4000);return}clearTimeout(armed);armed=0;J=jBlank();S=sBlank();lbRoll();wkRoll();save();renderBoard();sndUI();try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}b.textContent='Reset progress';if(view==='trail')goHome();else{buildHome();renderJ()}}}
 if(!matchMedia('(max-width:1000px)').matches)$('journey').open=true;
+$('journey').addEventListener('toggle',()=>{if($('journey').open)loadSkills()});if($('journey').open)setTimeout(loadSkills,1500);
+$('boardPanel').addEventListener('toggle',()=>{if(!$('boardPanel').open)return;if(LB.teach)teachLoad();else if(S.lb.c)lbSync(false);renderBoard()});
 /* keyboard: 1–5 picks an answer, Enter checks (or goes on once answered) */
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||view!=='trail'||!T)return;const t=e.target.tagName;
  if(t==='INPUT'){if(e.key==='Enter'&&e.target.id==='ansIn'){e.preventDefault();state.done?onNext():check()}return}
@@ -597,9 +893,11 @@ function drawCart(x,y,u,roll,moving){const bob=RM||!moving?0:Math.sin(V.t*14)*u*
  cx.fillStyle='#f2a6a0';cx.beginPath();cx.arc(mx+u*1.36,my-u*.1,u*.15,0,7);cx.fill();cx.fillStyle='#22313b';cx.beginPath();cx.arc(mx+u*1.0,my-u*.26,u*.07,0,7);cx.fill();
  cx.fillStyle='#f7c968';cx.strokeStyle='#d79a1c';cx.lineWidth=Math.max(1,u*.05);cx.beginPath();cx.arc(mx+u*.78,my-u*.42,u*.42,Math.PI*1.02,Math.PI*1.98);cx.closePath();cx.fill();cx.stroke();cx.beginPath();cx.moveTo(mx+u*.3,my-u*.43);cx.lineTo(mx+u*1.32,my-u*.43);cx.stroke();
  cx.fillStyle='#c98a4b';cx.fillRect(mx-u*.55,my-u*.62,u*.16,u*1.1)}
-function drawStop(x,y,u,name){cx.lineJoin='round';cx.fillStyle='#e9c98a';cx.strokeStyle='#8a5a2b';cx.lineWidth=Math.max(1.5,u*.08);cx.fillRect(x-u*1.1,y-u*1.5,u*2.2,u*1.5);cx.strokeRect(x-u*1.1,y-u*1.5,u*2.2,u*1.5);
- cx.fillStyle='#e0675a';cx.beginPath();cx.moveTo(x-u*1.4,y-u*1.5);cx.lineTo(x,y-u*2.5);cx.lineTo(x+u*1.4,y-u*1.5);cx.closePath();cx.fill();cx.stroke();cx.fillStyle='#8a5a2b';cx.fillRect(x-u*.25,y-u*.9,u*.5,u*.9);cx.fillStyle='#bfe6ff';cx.fillRect(x+u*.45,y-u*1.1,u*.4,u*.4);
- cx.font='800 '+Math.max(10,Math.min(13,u*.75))+'px system-ui,-apple-system,sans-serif';const w=cx.measureText(name).width+12,lx=Math.max(4,Math.min(V.w-w-4,x-w/2)),ly=y-u*2.5-22;if(lx+w<0||lx>V.w)return;
+/* painted stop pictures in the scene: loaded once, drawn when ready (the code-drawn hut shows until then) */
+const PICS={};function pic(name){let p=PICS[name];if(!p){p=PICS[name]=new Image();p.src='assets/'+name+'.webp'}return p.complete&&p.naturalWidth?p:null}
+function drawStop(x,y,u,name,art){const im=art&&pic(art),topY=im?y-u*4.35:y-u*2.5;cx.lineJoin='round';if(im)cx.drawImage(im,x-u*2.5,y-u*4.35,u*5,u*5);else{cx.fillStyle='#e9c98a';cx.strokeStyle='#8a5a2b';cx.lineWidth=Math.max(1.5,u*.08);cx.fillRect(x-u*1.1,y-u*1.5,u*2.2,u*1.5);cx.strokeRect(x-u*1.1,y-u*1.5,u*2.2,u*1.5);
+ cx.fillStyle='#e0675a';cx.beginPath();cx.moveTo(x-u*1.4,y-u*1.5);cx.lineTo(x,y-u*2.5);cx.lineTo(x+u*1.4,y-u*1.5);cx.closePath();cx.fill();cx.stroke();cx.fillStyle='#8a5a2b';cx.fillRect(x-u*.25,y-u*.9,u*.5,u*.9);cx.fillStyle='#bfe6ff';cx.fillRect(x+u*.45,y-u*1.1,u*.4,u*.4)}
+ if(!name)return;cx.font='800 '+Math.max(10,Math.min(13,u*.75))+'px system-ui,-apple-system,sans-serif';const w=cx.measureText(name).width+12,lx=Math.max(4,Math.min(V.w-w-4,x-w/2)),ly=Math.max(2,topY-22);if(lx+w<0||lx>V.w)return;
  cx.fillStyle='#fffefa';cx.strokeStyle='#8a5a2b';cx.lineWidth=1.5;rr(lx,ly,w,18,6);cx.fill();cx.stroke();cx.fillStyle='#22313b';cx.textAlign='left';cx.textBaseline='middle';cx.fillText(name,lx+6,ly+9.5)}
 function drawScene(){const w=V.w,h=V.h,L=leg(),B=BIO[L.bio]||BIO.meadow;cx.setTransform(V.dpr,0,0,V.dpr,0,0);
  const g=cx.createLinearGradient(0,0,0,h*.7);g.addColorStop(0,B[0]);g.addColorStop(1,B[1]);cx.fillStyle=g;cx.fillRect(0,0,w,h);
@@ -612,20 +910,23 @@ function drawScene(){const w=V.w,h=V.h,L=leg(),B=BIO[L.bio]||BIO.meadow;cx.setTr
  const ry=h*.76,rh=h*.16;cx.fillStyle=B[5];cx.fillRect(0,ry,w,rh);cx.fillStyle='#00000012';for(let x=-((V.x)%46);x<w;x+=46)cx.fillRect(x,ry+rh*.46,20,3);
  const u=Math.max(10,Math.min(20,h*.108)),cartX=Math.max(u*4,w*.34),road=ry+rh*.72,lag=V.target-V.x,moving=lag>1.5;
  if(T.phase==='event'&&curEv&&curEv.river||state.use==='river'&&!state.done){const rx=cartX+u*3.6,rw=u*5;cx.fillStyle='#6fb7e8';cx.beginPath();cx.moveTo(rx,gy);cx.lineTo(rx+rw,gy);cx.lineTo(rx+rw+u*1.5,h);cx.lineTo(rx-u*1.5,h);cx.fill();cx.strokeStyle='#ffffffaa';cx.lineWidth=2;for(let i=0;i<4;i++){const yy=gy+(h-gy)*(.18+i*.22),ph=RM?0:V.t*2+i;cx.beginPath();cx.moveTo(rx+u*.3+Math.sin(ph)*4,yy);cx.quadraticCurveTo(rx+rw*.5,yy-5,rx+rw-u*.3+Math.sin(ph)*4,yy);cx.stroke()}}
- const sx=cartX+(L.len-T.miles)*PX+lag+u*3.4;if(sx<w+u*3)drawStop(sx,ry+rh*.3,u,L.name);
+ const sx=cartX+(L.len-T.miles)*PX+lag+u*3.4;if(sx<w+u*3)drawStop(sx,ry+rh*.3,u,L.name,stopArt(L));
+ if(T.kind==='trail'){const px=cartX-u*6.5-T.miles*PX+lag;if(px>-u*3)drawStop(px,ry+rh*.3,u,'',T.leg===0?'stop-base':stopArt(STOPS[T.leg-1]))}   /* the place you just left, behind the cart */
  drawCart(cartX,road,u,V.x/(u*.6),moving);
  if(V.rain>0){cx.fillStyle='rgba(60,80,110,'+(.22*Math.min(1,V.rain))+')';cx.fillRect(0,0,w,h);cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=1.5;const r=seeded(Math.floor(V.t*12));cx.beginPath();for(let i=0;i<40;i++){const x=r()*w,y=r()*h;cx.moveTo(x,y);cx.lineTo(x-4,y+11)}cx.stroke()}}
 
-buildHome();renderJ();video();
-/* deep links: ?school=1  ?trail=1  ?ch=6 (Day Hike for that chapter)  ?summit=1 */
-const DEEP=params.get('school')?['school']:params.get('trail')?['trail',0,!!S.trip]:params.get('summit')?['summit']:STOPS.some(s=>s.ch===+params.get('ch'))?['hike',+params.get('ch')]:null;
+if(IS1A){document.title='Trail Mixture! • ItsDrDan • CHEM 1A';document.querySelector('.hero .badge').textContent='🧭 Course review • ItsDrDan • CHEM 1A';document.querySelector('.subtitle').textContent='Lead a lab cart across '+NS+' chapters of CHEM 1A. Every right answer moves you down the trail.';$('videoPanel').classList.add('hidden')}
+lbRoll();lbTick();wkRoll();sndUI();
+buildHome();renderJ();video();renderBoard();if(LB.teach){$('boardPanel').open=true}
+/* deep links: ?school=1  ?daily=1  ?trail=1  ?ch=6 (Day Hike for that chapter)  ?detour=1  ?summit=1   (add course=1A for the CHEM 1A trail) */
+const DEEP=params.get('school')?['school']:params.get('daily')?['daily']:params.get('detour')&&weakChs().length?['detour']:params.get('trail')?['trail',0,!!S.trip]:params.get('summit')?['summit']:STOPS.some(s=>s.ch===+params.get('ch'))?['hike',+params.get('ch')]:null;
 if(DEEP)startTrip(DEEP[0],DEEP[1],DEEP[2]);
 /* First-time tour (tour.v2.js): runs once for a new student, never in a small frame or over a deep link; 🧭 Tour replays it. */
 if(window.ddTour)ddTour.init({id:'trailmixture',button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.xp&&!J.correct&&!S.school&&!DEEP});
 /* 📺 Present to class (present.js): ?present or Shift+P sends multiple-choice questions to the Final Boss Class Game (c[0] is the right answer, x[i] says why c[i] is wrong). */
 function cgpMake(n){const all=[].concat.apply([],Object.keys(POOLS).map(k=>POOLS[k])).concat((window.BANK_SNAPSHOT&&BANK_SNAPSHOT.items)||[]),seen=new Set(),out=[];
  for(const q of shuf(all)){if(out.length>=n)break;if(q.type!=='mc'||q.choices.length<4||seen.has(q.id))continue;seen.add(q.id);const H=q.html||{},ix=q.choices.map((c,i)=>i).filter(i=>q.choices[i]!==q.answer),w3=shuf(ix).slice(0,3),k=q.choices.indexOf(q.answer),C=i=>(H.choices&&H.choices[i])||q.choices[i],W=i=>(H.why&&H.why[i])||(q.why&&q.why[i])||'';
-  out.push({t:'CHEM 3A',q:H.prompt||q.prompt,c:[C(k)].concat(w3.map(C)),x:[''].concat(w3.map(W)),h:H.hint||q.hint||'',w:H.explain||q.explain||''})}return out}
+  out.push({t:'CHEM '+COURSE,q:H.prompt||q.prompt,c:[C(k)].concat(w3.map(C)),x:[''].concat(w3.map(W)),h:H.hint||q.hint||'',w:H.explain||q.explain||''})}return out}
 addEventListener('DOMContentLoaded',()=>{if(window.CGPresent)CGPresent.init({src:GAME_NAME,icon:GAME_ICON,course:COURSE,make:cgpMake,hostIn:'#qArea'})});
 </script>
 </body></html>
