@@ -63,6 +63,7 @@ for (const k of ['school', 'daily', 'trail', 'hike', 'detour', 'summit']) ok(new
 const art = ['logo', 'stop-base', 'stop-summit', 'mode-school', 'mode-trail', 'mode-hike', 'mode-summit'].concat(STOPS.map(s => 'stop-' + s.ch));
 ok(art.length === 21, 'expected 21 pictures, found ' + art.length);
 for (const a of art) ok(fs.existsSync(path.join(ROOT, 'assets', a + '.webp')), 'missing picture assets/' + a + '.webp');
+ok(fs.existsSync(path.join(ROOT, 'assets', 'sprite-cart.webp')) && /pic\('sprite-cart'\)/.test(game), 'missing assets/sprite-cart.webp (painted Digby and cart) or its use in drawCart');
 ok(fs.existsSync(path.join(ROOT, 'assets', 'share.jpg')) && /og:image/.test(html), 'missing assets/share.jpg or its og:image tag');
 for (const k of ['school', 'daily', 'trail', 'hike', 'detour', 'summit']) ok(new RegExp("\\['" + k + "',").test(game), 'trip tile ' + k + ' is missing from the home screen');
 for (const s of ['methods.v1.js', 'gen.js', 'namefilter.js']) ok(html.includes(s), 'shared script not loaded: ' + s);
