@@ -2,8 +2,9 @@
 
 Journey-and-supplies review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/trailmixture/
 
-Current version: 1.20
+Current version: 1.20.1
 
+- v1.20.1: a unit-conversion chain from the question bank keeps each bracketed factor and its power together, so a phone no longer breaks the line before )² (glue() in prep); taller brackets and a little space around × and = in those chains.
 - v1.20: a CHEM 3B trail (`?course=3B`). The trail follows the 15 chapters of the CHEM 3B book; the question bank files 3B items under the 17 old course units, and `UNIT3B` (the same map as games/data/chapters.js) sends each unit to its book chapter (`bankTags`, `bookCh`). New stops, story lines, trail notes and souvenirs; each stop borrows a CHEM 3A painting until 3B pictures are made (ART-BRIEF Set 7). Saved apart from 3A and 1A (`-3b` keys). The offline copy now holds 75 CHEM 3B items and the 3B lesson videos by book chapter. Class method cards and new-numbers questions stay CHEM 3A only.
 - v1.19: the two paintings of a region now join with a crossfade loop (painting 1 → 2 → 1) instead of mirror copies, so no landmark appears twice as a mirror pair. Night camp draws dark pine silhouettes instead of daytime trees. A number answer with no sig-fig count shows the zeros its explanation uses (7.60, not 7.6). Trail School spans its row on wide screens.
 - v1.18: desktop layout (screens wider than 1000 px; phones and tablets are unchanged). The trail picture is 280 px tall and the cart and crew scale up with it (`u` cap 32). Stats, crew and pace share one row. The question, answers and buttons sit in a centered column up to 720 px wide. The Trail Journal is open at camp and folds when a trip starts. Trip tiles are larger, two per row.

@@ -264,6 +264,58 @@ The game works without these. Each one replaces something the game still draws w
 | `bg-granite-2.png` | Kings Canyon: a long granite wall with a thin waterfall, pines along the base |
 | `bg-high-2.png` | High Sierra: a wide snowfield saddle between two rounded peaks, a small frozen tarn |
 
+## Set 7: the CHEM 3B trail (to do)
+
+Since v1.20 there is a CHEM 3B trail (`?course=3B`, organic and biological chemistry) with **15 new stops**. For now each one borrows a CHEM 3A picture. These pictures give the 3B stops their own look. Ask for them in the same chat as the earlier sets, and attach the finished logo and one Set 4 stop badge so the style matches.
+
+Same rules as Set 4: round badge, gold ring, bold outlines, soft pastel colors, **1024 × 1024, transparent corners, no words, letters or numbers** (signs, labels and flags stay blank). Storybook Sierra, no real park signs, no National Park Service arrowhead. **Digby and the cart are not in these pictures.** Each stop keeps the little wooden trail post with a blank coral-red flag beside the trail.
+
+Draw molecules the friendly way the earlier sets did: simple **ball-and-stick** or smooth shapes, a few balls at most, no letters on the atoms. Skip anything gross or scary (no needles, no blood, no dead animals).
+
+### Stops (15)
+
+The trail climbs the same way as the 3A trail: Central Valley (stop 1), foothills (2), Sequoia (3–4), Kings Canyon (5–8), then Yosemite and the High Sierra (9–15).
+
+| File name | Stop | Chapter | Scene | The one object to feature |
+|---|---|---|---|---|
+| `stop-3b-1.png` | Hybrid Orchards | Bonding review | a Valley orchard in bloom, white and pink blossoms, morning light | one **grafted tree**: a single trunk with two kinds of branches, half pink blossoms and half white |
+| `stop-3b-2.png` | Methane Meadows | Alkanes and cycloalkanes | golden foothill meadow with blue oaks, a few distant cattle | a **propane camp-stove canister** (blank, light blue) on a flat rock beside a small blue flame |
+| `stop-3b-3.png` | Benzene Grove | Alkenes, alkynes and aromatic compounds | a sunny clearing in the giant sequoias | **six giant sequoia trunks standing in a perfect ring** around the clearing, seen from a little above so the hexagon shape is clear |
+| `stop-3b-4.png` | Hydroxyl Falls | Alcohols, phenols, ethers and thiols | a waterfall in a shady sequoia forest, ferns | a big **water drop** shape in the spray at the foot of the falls, with a small curious **skunk** (friendly, tail down) on a log nearby |
+| `stop-3b-5.png` | Carbonyl Cave | Aldehydes and ketones | the mouth of a granite cave with a still pool inside | a pair of **crystals reflected** in the still pool so they look like mirror images (left and right hands of the same shape) |
+| `stop-3b-6.png` | Ester Landing | Carboxylic acids and esters | a calm green river, a small wooden landing with a basket | a **basket of strawberries, pears and bananas** on the landing, sweet-smell swirls rising |
+| `stop-3b-7.png` | Amide Ridge | Amines and amides | a pine ridge above Kings Canyon at midday | a small bright **nylon tent** pitched on the ridge, its guy lines tied in a neat chain |
+| `stop-3b-8.png` | Glucose Canyon | Carbohydrates | a deep granite canyon with a green river and sequoias | a large **honeycomb** set in a rock ledge, gold honey dripping |
+| `stop-3b-9.png` | Lipid Lake | Lipids | a clear alpine lake ringed by granite and pines | a **marmot** sunning on a granite rock at the shore, with a thin **rainbow oil film** on the water by the shore |
+| `stop-3b-10.png` | Peptide Pass | Amino acids and proteins | a high rocky pass above the clouds | a sparkling **spider web** strung between two rocks, dew drops on the threads |
+| `stop-3b-11.png` | Lock-and-Key Rock | Enzymes and vitamins | a bare granite slope, wide sky | a round **boulder fitting exactly into a matching notch** in a larger rock, like a key in a lock |
+| `stop-3b-12.png` | Helix Overlook | Nucleic acids and protein synthesis | a granite overlook with a railing, valley far below | a **trail of switchbacks twisting up the cliff like a double helix**, two strands with rungs between them |
+| `stop-3b-13.png` | Glycolysis Glacier | Carbohydrate metabolism | a small blue glacier under a snowy peak, meltwater stream | one big **ice block split cleanly into two equal halves** on the glacier |
+| `stop-3b-14.png` | Krebs Cycle Dome | Metabolism and energy production | sunset, pink light on a great rounded granite dome | a **ring of eight lanterns** in a circle around the camp below the dome, glowing warm gold |
+| `stop-3b-15.png` | Beta-Oxidation Peak | Metabolism of lipids and proteins | the final snowy summit ridge, clear sky | a **trail-mix bag** (blank) open on a rock at the top, nuts and raisins spilling out |
+
+### Souvenirs (15)
+
+One object each, centered, **1024 × 1024, transparent background**, bold outlines, no ground, no shadow box, **no words, letters or numbers**. Each must be readable at 46 pixels. Same look as the Set 3 souvenirs.
+
+| File name | Picture |
+|---|---|
+| `souv-hybrid-orchards.png` | A short grafted twig: one stick, two kinds of leaves, a wrap of tape at the join |
+| `souv-methane-meadows.png` | A small blank light-blue propane canister |
+| `souv-benzene-grove.png` | A ring shaped like a hexagon (a six-sided ring), like jewelry |
+| `souv-hydroxyl-falls.png` | A blank diamond trail sign with a simple skunk silhouette |
+| `souv-carbonyl-cave.png` | A small hand mirror |
+| `souv-ester-landing.png` | A single strawberry |
+| `souv-amide-ridge.png` | A coil of bright tent cord |
+| `souv-glucose-canyon.png` | A honey stick (a thin clear straw filled with honey) |
+| `souv-lipid-lake.png` | A small corked flask of golden olive oil |
+| `souv-peptide-pass.png` | A round spider web with dew drops |
+| `souv-lock-and-key-rock.png` | An old brass key |
+| `souv-helix-overlook.png` | A bead bracelet twisted into a double helix, four bead colors |
+| `souv-glycolysis-glacier.png` | A glacier ice chip, pale blue |
+| `souv-krebs-cycle-dome.png` | A small battery charm with a lightning bolt (no plus or minus signs) |
+| `souv-beta-oxidation-peak.png` | One peanut in its shell |
+
 ## When you're done
 
-Put the PNG files in a folder (for example `Desktop/Trail Mixture art/`) and tell Claude where they are. Claude will crop them, convert them to small `.webp` files, add them to the game and the Study Hub, and check how they look on a phone. A partial set is fine: the game keeps its drawn icons for any picture that is missing. The logo alone is enough to give the game its picture on the Study Hub.
+Put the PNG files in a folder (for example `Desktop/Trail Mixture art/`) and tell Claude where they are. Claude will crop them, convert them to small `.webp` files, add them to the game and the Study Hub, and check how they look on a phone. A partial set is fine: the game keeps its drawn icons for any picture that is missing (and a 3B stop keeps its borrowed 3A picture until its own arrives). The logo alone is enough to give the game its picture on the Study Hub.
