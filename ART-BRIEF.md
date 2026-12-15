@@ -83,7 +83,7 @@ File name: `sprite-cart.png`
 
 The game will use it in place of the simple drawn cart in the moving trail scene.
 
-## Set 2 (optional): event pictures, story pictures and one CHEM 1A stop
+## Set 2 (done, in the game since v1.5): event pictures, story pictures and one CHEM 1A stop
 
 Ask for these in the same chat, so the style stays the same. The game works without them: it shows an emoji for each event and an animated scene for each story moment. Each picture you send replaces one of those.
 

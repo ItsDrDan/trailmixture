@@ -20,7 +20,7 @@ const STOPS = grab('STOPS', ';\\nconst SUMMIT') || [], BIO = grab('BIO', ';\\nco
 /* the CHEM 1A trail (?course=1A): 11 OpenStax chapters, each borrowing a painted stop picture */
 const STOPS1A = grab('STOPS', ';\\nconst SUMMIT', true) || [], RIVERS1A = grab('RIVERS', ';', true) || {};
 ok(STOPS1A.length === 11 && STOPS1A.every((s, i) => s.ch === i + 1), 'CHEM 1A STOPS must list chapters 1 to 11 in order');
-for (const s of STOPS1A) { ok(BIO[s.bio] && BIO[s.bio].length === 7, '1A stop ' + s.name + ': scenery is not in BIO'); ok(/^stop-\d+$/.test(s.art || '') && fs.existsSync(path.join(ROOT, 'assets', s.art + '.webp')), '1A stop ' + s.name + ': art picture is missing'); }
+for (const s of STOPS1A) { ok(BIO[s.bio] && BIO[s.bio].length === 7, '1A stop ' + s.name + ': scenery is not in BIO'); ok(/^stop-(1a-)?\d+$/.test(s.art || '') && fs.existsSync(path.join(ROOT, 'assets', s.art + '.webp')), '1A stop ' + s.name + ': art picture is missing'); }
 ok(Object.keys(RIVERS1A).length === 4 && Object.keys(RIVERS1A).every(k => +k >= 1 && +k <= 10), 'CHEM 1A RIVERS: 4 rivers on legs 1 to 10');
 ok(STOPS.length === 14 && STOPS.every((s, i) => s.ch === i + 1), 'STOPS must list chapters 1 to 14 in order (found ' + STOPS.map(s => s.ch).join(',') + ')');
 ok(new Set(STOPS.map(s => s.name)).size === 14, 'stop names must be different');
@@ -76,5 +76,7 @@ for (const s of ['function drawCut', 'function playCut', 'function easyApply', '
 { const names = (game.match(/const STORY=\{[\s\S]*?\};/) || [''])[0]; for (const C of [false, true]) for (const s of grab('STOPS', ';', C)) ok(names.includes("'" + s.name + "'"), 'no story line for the stop ' + s.name); }
 for (const k of (game.match(/const EVENT_ART=\[([^\]]*)\]/) || ['', ''])[1].split(',').map(x => x.replace(/['\s]/g, '')).filter(Boolean)) ok(fs.existsSync(path.join(ROOT, 'assets', 'event-' + k + '.webp')), 'EVENT_ART lists ' + k + ' but assets/event-' + k + '.webp is missing');
 ok(Object.keys(EVENTS).length >= 23, 'expected 23 or more events');
+{ const ea = (game.match(/const EVENT_ART=\[([^\]]*)\]/) || ['', ''])[1].split(',').map(x => x.replace(/['\s]/g, '')).filter(Boolean); for (const id of Object.keys(EVENTS).concat('river')) ok(ea.includes(id), 'no painted picture listed for event ' + id);
+  for (const k of (game.match(/STORY_ART=\[([^\]]*)\]/) || ['', ''])[1].split(',').map(x => x.replace(/['\s]/g, '')).filter(Boolean)) ok(fs.existsSync(path.join(ROOT, 'assets', 'story-' + k + '.webp')), 'STORY_ART lists ' + k + ' but assets/story-' + k + '.webp is missing'); }
 console.log(bad ? `${bad} problem(s) in ${file}` : `OK · ${file}: 14 stops, ${art.length} pictures, ${Object.keys(EVENTS).length} events, ${snap.items.length} snapshot items, ${Object.keys(snap.videos).length} videos, tour wired`);
 process.exit(bad ? 1 : 0);

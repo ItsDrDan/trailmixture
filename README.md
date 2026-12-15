@@ -2,8 +2,25 @@
 
 Journey-and-supplies review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/trailmixture/
 
-Current version: 1.4
+Current version: 1.5
 
+- v1.5:
+  - **Painted event and story pictures** (ART-BRIEF Set 2): 24 event pictures (`assets/event-<id>.webp`, 192 px), 3 story pictures (`assets/story-start|half|summit.webp`, 960 x 540) and the CHEM 1A Orbital Overlook badge (`assets/stop-1a-8.webp`). `EVENT_ART` and `STORY_ART` list them.
+  - **Professor Hub:** each answer now reports its topic as chapter and skill (`Ch 5 Moles · Molarity`), and a new-numbers question reports its template (`tm-gen.density`) instead of its seed. The hub (games/stats.html) lists Trail Mixture! under Questions to check.
+  - **Review-pass fixes:**
+    - A reload right after leaving a stop no longer skips a chapter (`depart` saves phase `load`).
+    - Support mode still charges prices the student chooses to pay (trader, market, ferry, spare part).
+    - A typed number with its unit (`2.50 mL`, `12.5%`) is read as the number.
+    - The second-chance question waits for the next trail question; events and forage no longer use it up.
+    - Go again after a detour with no weak spots left returns to camp with a message.
+    - Reset progress also turns Support mode off on screen.
+    - A streak counts first-try answers only.
+    - Long Trail star days fit the shorter CHEM 1A trail (72 and 92 days; 3A stays 90 and 115).
+    - The offline copy never asks the same question twice in a set.
+    - Old iPhones (iOS 14 and older): the video box has a height, and music starts.
+    - Star ratings are read correctly by screen readers.
+    - Two wording fixes (Combustion Canyon story line, River Runner badge).
+  - Not changed: a Daily Trail started just before midnight and finished after it counts for the new day.
 - v1.4:
   - **The crew on screen** (`drawCrew`): Bea, Moe, Ty and Al walk behind the cart in the trail scene and the cutscenes. A crew member under 25 health rides in the cart. Drawn in code; no pictures needed.
   - **🎞 Event animations** (`fxStart`, `drawFx`): a 2 to 3 second moment on the trail scene for 21 events and the river crossing (a wheel bouncing away, lightning, bees, raccoon eyes at night, fog, a mudslide, a market stall, shooting stars and so on). Nothing waits on them, and reduced motion or Support mode skips them.

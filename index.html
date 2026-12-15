@@ -128,7 +128,7 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 .fb.warn{border-left:7px solid #f0b400;background:linear-gradient(90deg,#fff3b0,#fffbe6);padding:12px 14px}
 .fb details{margin-top:8px}.fb summary{cursor:pointer;font-weight:800;min-height:32px}.fb ul{margin:4px 0 0;padding-left:20px}
 .linkbtn{border:0;background:none;padding:0;color:#2f7fbf;font-weight:800;cursor:pointer;text-decoration:underline}
-.story{margin:10px 0 4px;background:#f6f1e4;border:2px solid #e6d7b0;border-radius:14px;padding:10px 14px;text-align:left}.story img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:8px}.story b{display:block;font-size:17px;margin-bottom:2px}.story p{margin:6px 0 0;font-size:15.5px;font-weight:600;line-height:1.45}body.big .story p{font-size:19px}
+.story{margin:10px 0 4px;background:#f6f1e4;border:2px solid #e6d7b0;border-radius:14px;padding:10px 14px;text-align:left}.story img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:8px}.story b{display:block;font-size:17px;margin-bottom:2px}.story p{margin:6px 0 0;font-size:15.5px;font-weight:600;line-height:1.45}body.big .story p{font-size:19px}
 .slog{margin-top:10px;font-size:13.5px;font-weight:700}.slog summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.slog .story p{font-size:14px}
 .event img.evpic{width:72px;height:72px;border-radius:14px;object-fit:cover;display:block}
 .debrief{text-align:center;padding:6px 0 2px}.debrief .big{font-size:44px;letter-spacing:.1em;color:#e7a81c;line-height:1.1}.debrief .big i{font-style:normal;color:#d8dce0}
@@ -176,7 +176,7 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 .rep{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:13px;font-weight:700}.rep .track{height:9px}
 .vidcard{background:linear-gradient(120deg,#fff7ef,#fdf0f4);border:1px solid #f1d9cf;border-radius:14px;padding:9px 12px;margin-bottom:10px}
 .vidcard small{display:block;font-size:11.5px;font-weight:900;text-transform:uppercase;color:#c0645a}
-.vwrap{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#222}.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vwrap{position:relative;height:0;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#222}.vwrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#fff8e6;border:3px solid #f0cf86;border-radius:16px;padding:12px 18px;font-weight:800;pointer-events:none;transition:.3s;z-index:50;max-width:92vw}.toast.on{opacity:1;transform:translate(-50%,0)}
 .confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 3s linear forwards;z-index:40;pointer-events:none}@keyframes fall{to{transform:translateY(calc(var(--ddVh,1vh)*105)) rotate(720deg)}}
 @media(max-width:1000px){.main{grid-template-columns:1fr;grid-template-areas:"card" "ref" "jour" "board" "vid"}}
@@ -258,7 +258,7 @@ const STOPS=IS1A?[   /* CHEM 1A: OpenStax Chemistry 2e chapters 1–11. art = th
  {ch:5,name:'Combustion Canyon',title:'Thermochemistry',bio:'volcano',art:'stop-10'},
  {ch:6,name:'Spectrum Springs',title:'Electronic Structure and Periodic Properties',bio:'desert',art:'stop-3'},
  {ch:7,name:'Ionic Junction',title:'Chemical Bonding and Molecular Geometry',bio:'canyon',art:'stop-4'},
- {ch:8,name:'Orbital Overlook',title:'Advanced Theories of Covalent Bonding',bio:'forest',art:'stop-6'},
+ {ch:8,name:'Orbital Overlook',title:'Advanced Theories of Covalent Bonding',bio:'forest',art:'stop-1a-8'},
  {ch:9,name:'Boyle’s Bluff',title:'Gases',bio:'cloud',art:'stop-8'},
  {ch:10,name:'Melting Point',title:'Liquids and Solids',bio:'snow',art:'stop-7'},
  {ch:11,name:'Lake Solute',title:'Solutions and Colloids',bio:'lake',art:'stop-9'}]:[
@@ -361,7 +361,7 @@ const REFERENCE=[
  ['Class board and code','🏆 Class board: join with a class code from your instructor. It shows a nickname and weekly XP only. Your proof-of-practice code is in the 🧭 Trail Journal.'],
  ['Coins','First try: 3 🪙. Second try: 1 🪙. Spend them at stops, traders and ferries.'],
  ['Stops','Each stop ends one chapter. Stars come from first-try answers: 85% = ★★★, 60% = ★★.'],
- ['Long Trail finish','Reach Summit Station in 90 days or fewer for ★★★, 115 or fewer for ★★.'],
+ ['Long Trail finish','Reach Summit Station in '+(IS1A?72:90)+' days or fewer for ★★★, '+(IS1A?92:115)+' or fewer for ★★.'],
  ['Exam Prep Trail','📝 Pick the chapters on your next exam (or all of them for the final). The trail takes the same share of questions from each one.'],
  ['Story scenes','🎬 On the Long Trail a short animated scene plays at Base Camp, at each stop, at the halfway camp and at Summit Station. Tap Skip any time. Read them again in the 🧭 Trail Journal.'],
  ['♿ Support mode','Larger text, a 🔊 Read aloud button on each question, no motion, and a gentle trail: trouble costs days, never food or health.'],
@@ -416,7 +416,7 @@ function sayQ(){const q=state.q,b=$('sayBtn');if(!q||!canSay())return;if(speechS
  let t=strip(q.prompt);t+=/[.?!:]$/.test(t)?' ':'. ';if(q.type==='mc')q.opts.forEach((o,i)=>{t+='Choice '+(i+1)+': '+strip(o.html)+'. '});else t+='Type your answer'+(q.unit?' in '+strip(q.unit):'')+'.';
  try{const u=new SpeechSynthesisUtterance(t);u.rate=.92;u.lang='en-US';u.onend=u.onerror=()=>{const x=$('sayBtn');if(x)x.textContent='🔊 Read aloud'};speechSynthesis.cancel();speechSynthesis.speak(u);if(b)b.textContent='⏹ Stop reading'}catch(e){}}
 const gentle=()=>!!T&&(T.kind==='school'||!!S.easy);   /* trips where trouble costs no food or health */
-function easyApply(){RM=RM0||!!S.easy;document.body.classList.toggle('big',!!S.easy);const a=$('easyBtn'),b=$('easyHome');if(a)a.setAttribute('aria-pressed',!!S.easy);if(b){b.setAttribute('aria-pressed',!!S.easy);b.textContent='♿ Support mode: '+(S.easy?'on':'off')}}
+function easyApply(){RM=RM0||!!S.easy;try{if(CUT&&RM)CUT.t=CUT.c.dur}catch(e){}document.body.classList.toggle('big',!!S.easy);const a=$('easyBtn'),b=$('easyHome');if(a)a.setAttribute('aria-pressed',!!S.easy);if(b){b.setAttribute('aria-pressed',!!S.easy);b.textContent='♿ Support mode: '+(S.easy?'on':'off')}}
 function easyToggle(){S.easy=!S.easy;if(!S.easy)hush();save();easyApply();if(view==='trail'&&T&&state.q&&!state.done){const b=$('sayBtn');if(S.easy&&!b&&canSay()){$('qPrompt').insertAdjacentHTML('afterbegin','<button type="button" class="saybtn" id="sayBtn">🔊 Read aloud</button>');$('sayBtn').onclick=sayQ}else if(!S.easy&&b)b.remove()}
  toast(S.easy?'Support on: larger text, Read aloud, less motion, and trouble on the trail costs no food or health.':'Support off.')}
 function confetti(){if(RM)return;if(window.ddParty&&ddParty.celebrate())return;const c=['#ff7d73','#70b7e8','#8fd8c8','#f7c968','#b9a3e6'];for(let i=0;i<50;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=c[i%5];p.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),3600)}}
@@ -430,7 +430,7 @@ const SFX={good(){tone(660,880,.1,'triangle',.06);tone(880,1320,.16,'triangle',.
 const MUSIC={t:null,step:0,next:0,want(){return !!(S.sound&&view==='trail'&&T&&!document.hidden)},
  sync(){const w=this.want();if(w===!!this.t)return;if(!w){clearInterval(this.t);this.t=null;return}try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){return}this.step=0;this.next=AC.currentTime+.15;this.t=setInterval(()=>this.tick(),80)},
  tick(){if(!this.want()||!AC){clearInterval(this.t);this.t=null;return}if(AC.state!=='running'){this.next=AC.currentTime+.15;return}let g=0;while(this.next<AC.currentTime+.3&&g++<6){this.note(this.step,Math.max(this.next,AC.currentTime+.01));this.step=(this.step+1)%32;this.next+=.3}},
- play(fr,dur,type,vol,t){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(fr,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur+.04)},
+ play(fr,dur,type,vol,t){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(fr,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.04)},
  note(i,t){const f=n=>440*Math.pow(2,(n-69)/12),ch=[[48,52,55],[45,48,52],[41,45,48],[43,47,50]][Math.floor(i/8)],mel=[64,67,69,67,64,62,60,62,64,67,72,69,67,64,62,64,65,69,72,69,65,64,62,60,62,67,71,67,62,59,62,67][i];   /* C, A minor, F, G */
   if(i%8===0)this.play(f(ch[0]),2.2,'sine',.05,t);if(i%2===0)this.play(f(ch[1+(i/2)%2]+12),.28,'triangle',.018,t);if(i%8!==7)this.play(f(mel),.26,'triangle',.028,t)}};
 document.addEventListener('visibilitychange',()=>MUSIC.sync());
@@ -554,12 +554,13 @@ const nStars=()=>STOPS.filter(s=>S.stars[s.ch]>0).length;
 const SOUV={'Metric Meadows':['📏','Meter stick'],'Proton Prairie':['⚛️','Atom model'],'Spectrum Springs':['🌈','Glass prism'],'Ionic Junction':['🧂','Salt crystal'],'Mole Hill':['🫘','Jar of a mole of beans'],'Dipole Divide':['🧲','Trail magnet'],'Orbital Overlook':['🎈','Balloon orbital model'],'Melting Point':['🧊','Ice that holds at 0 °C'],'Boyle’s Bluff':['🫧','Bubble jar'],'Lake Solute':['🧪','Volumetric flask'],'Combustion Canyon':['🕯','Canyon candle'],'Yield Ridge':['⚖️','Pan balance'],'Litmus Landing':['📜','Litmus strip'],'Balance Rock':['🪨','Rocking stone'],'Half-Life Hollow':['🏮','Glow lantern']};
 const souvGot=s=>S.stars[s.ch]===3,souvCount=()=>STOPS.filter(souvGot).length+(S.summit===3?1:0);
 function renderShelf(){const el=$('shelf');if(!el)return;el.innerHTML=STOPS.map(s=>{const v=SOUV[s.name]||['🎁','Souvenir'],g=souvGot(s);return '<div class="'+(g?'got':'')+'"><i aria-hidden="true">'+v[0]+'</i>'+esc(v[1])+'<small>'+(g?esc(s.name):'★★★ at '+esc(s.name))+'</small></div>'}).join('')+'<div class="'+(S.summit===3?'got':'')+'"><i aria-hidden="true">🚩</i>Summit flag<small>'+(S.summit===3?'Summit Station':'★★★ on a Summit Climb')+'</small></div>'}
+const D3=IS1A?72:90,D2=IS1A?92:115;   /* Long Trail days for ★★★ and ★★ (the 1A trail is 300 miles shorter) */
 const BADGES=[['souv','🎒 Collector','Earn every trail souvenir',()=>souvCount()>=NS+1],['exam','📝 Exam Ready','Finish an Exam Prep Trail',()=>S.exams>0],['first','🌱 First Mile','Answer a question',j=>j.correct>=1],['ten','🔟 Ten Correct','10 on your own',j=>j.correct>=10],['fifty','🏅 Fifty Correct','50 on your own',j=>j.correct>=50],
  ['s5','🔥 Hot Streak','5 in a row',j=>j.best>=5],['s10','⚡ On Fire','10 in a row',j=>j.best>=10],['school','🎒 Trail School','Finish the practice trip',()=>!!S.school],
  ['half','🗺 Halfway There','Reach '+Math.ceil(NS/2)+' chapter stops',()=>nStars()>=Math.ceil(NS/2)],['all','🧭 Every Stop','Reach all '+NS+' chapter stops',()=>nStars()>=NS],
- ['river','🛶 River Runner','Float 4 rivers on the first try',()=>S.rivers>=4],['forage','🌿 Forager','10 forage questions right',()=>S.forage>=10],
+ ['river','🛶 River Runner','Cross 4 rivers with a right first answer',()=>S.rivers>=4],['forage','🌿 Forager','10 forage questions right',()=>S.forage>=10],
  ['d3','☄️ 3-Day Streak','Daily Trail 3 days running',()=>S.daily.best>=3],['d7','📅 7-Day Streak','Daily Trail 7 days running',()=>S.daily.best>=7],['detour','🔭 Scout','Finish a Weak-Spot Detour',()=>S.detours>=1],
- ['summit','⛰ Summit Climber','Finish a Summit Climb',()=>!!S.summit],['arrive','🏁 Trail’s End','Finish the Long Trail',()=>S.arrivals>=1],['fast','❄️ Before the Snow','Finish the Long Trail in 90 days',()=>S.bestDays>0&&S.bestDays<=90]];
+ ['summit','⛰ Summit Climber','Finish a Summit Climb',()=>!!S.summit],['arrive','🏁 Trail’s End','Finish the Long Trail',()=>S.arrivals>=1],['fast','❄️ Before the Snow','Finish the Long Trail in '+D3+' days',()=>S.bestDays>0&&S.bestDays<=D3]];
 const rankOf=()=>RANKS[Math.min(RANKS.length-1,Math.floor(J.xp/300))];
 /* painted pictures (assets/*.webp); each one falls back to what was there before if it can't load */
 const stopArt=L=>L.art?L.art:L.ch?'stop-'+L.ch:L.key==='summit'?'stop-summit':'mode-school';
@@ -587,7 +588,7 @@ async function pool(key){if(POOLS[key])return POOLS[key];let items=null;const wh
  try{if(window.QB){const o=whole?{course:COURSE,banks:['final-exam-'+COURSE.toLowerCase()],types:['mc']}:{course:COURSE,chapters:[COURSE+'-'+key],types:['mc','number','text']};items=await timeout(QB.get(o),25000)}}catch(e){items=null}
  items=(items||[]).filter(usable);
  if(key==='school'){const easy=items.filter(q=>q.difficulty===1&&q.calc===false);if(easy.length>=8)items=easy}
- let live=true;if(items.length<8){live=false;const snap=(window.BANK_SNAPSHOT&&BANK_SNAPSHOT[IS1A?'i1a':'items'])||[];   /* the small offline copy: 5 Final Boss items per chapter for each course */items=(whole?snap:snap.filter(q=>q.chapters.indexOf(COURSE+'-'+key)>=0)).filter(usable)}
+ let live=true;if(items.length<8){live=false;const snap=(window.BANK_SNAPSHOT&&BANK_SNAPSHOT[IS1A?'i1a':'items'])||[];   /* the small offline copy: 5 Final Boss items per chapter for each course */items=(whole?snap:snap.filter(q=>q.chapters.indexOf(COURSE+'-'+key)>=0)).filter(usable).filter((q,i,a)=>a.findIndex(x=>x.id===q.id)===i)}
  if(live)POOLS[key]=items;return items}
 /* the next few questions: fresh ones first, spread across skills, at most 3 typed answers out of 8 (they take longer) */
 function choose(items,n,key){const seen=new Set(S.seen[key]||[]);let fresh=items.filter(q=>!seen.has(q.id));if(fresh.length<n){S.seen[key]=[];fresh=items}
@@ -705,7 +706,7 @@ function buildHome(){const fresh=!J.xp&&!J.correct&&!S.school,t=S.trip;
  $('examChs').querySelectorAll('button').forEach(c=>c.onclick=()=>{const ch=+c.dataset.ch,i=S.exam.indexOf(ch);if(i>=0)S.exam.splice(i,1);else S.exam.push(ch);save();c.setAttribute('aria-pressed',i<0)});
  $('examAll').onclick=()=>{S.exam=STOPS.map(s=>s.ch);save();$('examChs').querySelectorAll('button').forEach(c=>c.setAttribute('aria-pressed','true'))};
  $('examGo').onclick=()=>{if(!S.exam.length)return toast('Tap the chapters on your exam first.');examOpen=false;startTrip('exam')};
- $('hikeGrid').innerHTML=STOPS.map(s=>`<button type="button" id="h-${s.ch}" data-ch="${s.ch}"><img src="assets/${s.art||'stop-'+s.ch}.webp" alt="" width="46" height="46" onerror="this.remove()"><span>Ch ${s.ch} · ${esc(s.name)}</span><span class="st" aria-label="${S.stars[s.ch]||0} of 3 stars">${starStr(S.stars[s.ch]||0)}</span><small>${esc(s.title)}</small></button>`).join('');
+ $('hikeGrid').innerHTML=STOPS.map(s=>`<button type="button" id="h-${s.ch}" data-ch="${s.ch}"><img src="assets/${s.art||'stop-'+s.ch}.webp" alt="" width="46" height="46" onerror="this.remove()"><span>Ch ${s.ch} · ${esc(s.name)}</span><span class="st" role="img" aria-label="${S.stars[s.ch]||0} of 3 stars">${starStr(S.stars[s.ch]||0)}</span><small>${esc(s.title)}</small></button>`).join('');
  $('hikeGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>startTrip('hike',+b.dataset.ch));
  $('courseSwitch').innerHTML=IS1A?'This is the <b>CHEM 1A</b> trail. <a href="./">Switch to CHEM 3A</a>':'Taking CHEM 1A? <a href="?course=1A">Switch to the CHEM 1A trail</a>';
  $('newTrail').classList.toggle('hidden',!S.trip);$('newTrail').textContent='Start the Long Trail over'}
@@ -738,7 +739,7 @@ function passDay(n,h){T.day+=n;if(gentle())return'';let note='';T.food=Math.max(
  if(T.food<=0){hp(-10*n);note+='<span class="warnline">🍽 Out of food: the crew loses 10 health a day.</span>'}
  if(T.health<=0){T.crew=[50,50,50,50];T.health=50;T.day+=3;note+='<span class="warnline">😴 The crew is worn out and camps for 3 days to recover.</span>'}
  return note}
-function fxApply(fx){if(!fx)return'';const out=[],safe=gentle();
+function fxApply(fx,paid){if(!fx)return'';const out=[],safe=gentle()&&!paid;   /* paid: a price the student chose (trader, market, ferry, spare part), which the gentle trail still charges */
  const add=(k,ic,max)=>{const v=fx[k];if(!v||(safe&&v<0))return;T[k]=Math.max(0,Math.min(max,T[k]+v));out.push((v>0?'+':'−')+Math.abs(v)+' '+ic)};
  add('food','🥫',FOOD_MAX);if(fx.health&&!(safe&&fx.health<0)){hp(fx.health,fx.one?T.who||0:null);out.push((fx.health>0?'+':'−')+Math.abs(fx.health)+' ❤️'+(fx.one?' for '+CREW[T.who||0].split(' ')[0]:''))}add('parts','🔧',9);add('coins','🪙',999);
  if(fx.miles){move(fx.miles);out.push('+'+fx.miles+' miles')}
@@ -757,7 +758,7 @@ async function loadLeg(my,resume){const L=leg(),wasStop=resume&&T.phase==='stop'
  const go=()=>{if(T.kind==='trail'&&RIVERS[T.leg]&&!T.crossed[T.leg]&&T.miles===0)return showEvent(riverEvent(RIVERS[T.leg]));nextTurn(true)};
  if(T.kind==='trail'&&T.miles===0&&T.tot===0){if(T.leg===0)return playCut('start',go);if(T.leg===HALF)return playCut('half',go)}
  go()}
-function draw(use){if(R.again){const a=R.again;R.again=null;return a}
+function draw(use){if(use==='travel'&&R.again){const a=R.again;R.again=null;return a}
  {const c0=leg().ch;if(use==='travel'&&c0&&GEN[c0]&&Math.random()<.22){const g=genQ(c0);if(g)return g}}   /* about 1 in 5 trail questions in a calculation chapter comes with new numbers */
  if(R.i>=R.qs.length){R.qs=choose(R.pool,Math.min(8,R.pool.length),R.key);R.i=0}const q=R.qs[R.i++],cs=q.raw.chapters||[],c=leg().ch||(T.chs||[]).find(x=>cs.indexOf(COURSE+'-'+x)>=0);if(c&&cs.indexOf(COURSE+'-'+c)>=0)q.ch=c;return q}   /* a question filed under two chapters counts for the chapter of this leg */
 function nextTurn(quiet){const L=leg();T.phase='go';keep();if(T.miles>=L.len)return arrive();
@@ -778,8 +779,9 @@ function choosePick(i){if(state.done||!state.q)return;const b=$('qArea').querySe
  $('qArea').querySelectorAll('.opt').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)})}
 /* Stats (track.js): ONE ddTrack per question, at the first miss or when the question ends. Bank multiple choice sends pick/key in the bank's stored order. */
 function ddLog(ok,slip){try{const q=state.q;if(!q||q.logged||q.lab)return;q.logged=1;if(!window.ddTrack)return;const s=STOPS.find(x=>x.ch===q.ch);let info;
- if(q.type==='mc')info={item:q.id,pick:state.firstPick,key:q.key,ver:qver(q.raw.prompt,q.raw.choices)};else info={item:q.id,pick:slip==='shown'?3:ok?(slip==='sigfigs'?2:0):slip==='sigfigs'?2:1,key:0,ver:'out1'};
- window.ddTrack(Object.assign({game:GAME_ID,course:COURSE,mode:KIND[T.kind],topic:s?'Ch '+s.ch+' '+s.title:KIND[T.kind],correct:!!ok,slip:ok?(slip||''):(slip||'other'),sec:Math.round((Date.now()-state.t0)/1000)},info))}catch(e){}}
+ const sk=q.skill?skName(q.skill):'',item=q.gen?'tm-gen.'+String(q.gen).split(':').pop():q.id;   /* a new-numbers question logs its template, not its seed */
+ if(q.type==='mc')info={item,pick:state.firstPick,key:q.key,ver:qver(q.raw.prompt,q.raw.choices)};else info={item,pick:slip==='shown'?3:ok?(slip==='sigfigs'?2:0):slip==='sigfigs'?2:1,key:0,ver:'out1'};
+ window.ddTrack(Object.assign({game:GAME_ID,course:COURSE,mode:KIND[T.kind],topic:s?'Ch '+s.ch+' '+s.title+(sk?' · '+sk:''):KIND[T.kind],correct:!!ok,slip:ok?(slip||''):(slip||'other'),sec:Math.round((Date.now()-state.t0)/1000)},info))}catch(e){}}
 function miss(slip,msg){SFX.bad();if(!state.missed){state.missed=true;ddLog(false,slip)}T.streak=0;fb('bad',msg);revealFb()}
 function check(){if(state.done||!state.q)return;const q=state.q;
  if(q.type==='mc'){if(state.sel==null){fb('bad','Tap an answer first.');return revealFb()}const i=state.sel,o=q.opts[i],ok=o.stored===q.key;if(state.firstPick==null)state.firstPick=o.stored;state.tries++;
@@ -789,7 +791,7 @@ function check(){if(state.done||!state.q)return;const q=state.q;
  const raw=$('ansIn').value.trim();if(!raw)return fb('bad','Type your answer first.');
  if(q.type==='number'&&/^[+\-−]?(?:\d+,\d{1,2}|0,\d+)(?![\d,])/.test(raw))return fb('bad','Use a period for decimals (2.5), not a comma.');
  if(!window.QB)return fb('bad','The answer checker didn’t load. Check your connection and reload.');
- const resp=q.type==='number'?raw.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g,c=>c==='⁻'?'-':c==='⁺'?'+':String('⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))).replace(/[−–]/g,'-').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/\s*[×x*]\s*10\s*\^?\s*\(?\s*([+-]?\d+)\s*\)?/i,'e$1'):raw;
+ const resp=q.type==='number'?raw.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]/g,c=>c==='⁻'?'-':c==='⁺'?'+':String('⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))).replace(/[−–]/g,'-').replace(/(\d),(?=\d{3}(?!\d))/g,'$1').replace(/\s*[×x*]\s*10\s*\^?\s*\(?\s*([+-]?\d+)\s*\)?/i,'e$1').replace(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s*(?:[a-df-zA-DF-Z%°µ].*|[eE][a-zA-Z].*)$/,'$1'):raw;   /* last step drops a unit typed after the number */
  if(q.type==='number'&&!isFinite(parseFloat(resp)))return fb('bad','Type a number, like 2.45 or 6.02E23.');
  state.tries++;let ok=QB.check(q.raw,resp);if(!ok&&QB.sfOnly&&QB.sfOnly(q.raw,resp)){ok=true;state.sf=raw}
  if(!ok){let msg='🔎 Not quite. ';if(q.type==='number'){const x=parseFloat(resp),a=Number(q.raw.answer);msg+=isFinite(a)&&a!==0&&Math.abs(x-a)<=Math.abs(a)*.05?'You are close. Recheck your rounding and keep extra digits until the last step.':isFinite(a)&&a!==0&&Math.abs(Math.abs(x)-Math.abs(a))<=Math.abs(a)*.01?'Check your sign.':'Check your units and your calculator entry.'}else msg+='Check your spelling, capital letters and charges.';
@@ -820,7 +822,7 @@ function finish(revealed){const q=state.q,use=state.use,firstTry=!revealed&&!sta
  ddLog(firstTry,revealed?'shown':state.sf?'sigfigs':'');
  $('qArea').querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(q.type==='mc'&&q.opts[+b.dataset.i].stored===q.key)b.classList.add('right')});const inp=$('ansIn');if(inp)inp.disabled=true;
  noteSkill(q,firstTry);if(use!=='forage'){T.tot++;if(firstTry)T.first++}
- if(revealed)T.streak=0;else T.streak++;
+ if(revealed||state.missed)T.streak=0;else T.streak++;
  let trail='',next='Travel on →';
  if(use==='travel'){const P=PACE[S.pace],rd=riders(),mi=Math.max(1,Math.round((revealed?MILES.shown:firstTry?MILES.first:MILES.second)*P.m*(1-.1*rd))),c=firstTry?3:revealed?0:1,before=T.miles;T.coins+=c;T.since++;
   let ag='',agMi=0;if(q.again){T.again=(T.again||0)+1;if(firstTry){T.againOk=(T.againOk||0)+1;agMi=AGAIN_MI;ag=' 🔁 Second chance made: <b>+'+AGAIN_MI+' miles</b>.'}}else if(!firstTry){const a=similar(q);if(a){a.again=1;R.again=a;ag='<div>🔁 <b>Second chance:</b> the next question is a similar one. Use what you just read.</div>'}}
@@ -840,7 +842,7 @@ function hint(){if(state.done||!state.q)return;$('hintBox').innerHTML='💡 <spa
 function canDo(o){return o.need==='parts'?T.parts>0:o.need==='c5'?T.coins>=5:o.need==='c6'?T.coins>=6:o.need==='f15'?T.food>=15:true}
 /* Painted pictures: assets/event-<id>.webp for an event (river crossings share event-river) and assets/story-<key>.webp for a cutscene panel.
    A picture is used only when its name is in the list below (see ART-BRIEF.md); until then the emoji and the animated scene stand alone. */
-const EVENT_ART=[],STORY_ART=[];
+const EVENT_ART=['wheel','storm','berries','sick','trader','shortcut','spill','spring','fog','tunnel','raccoon','stew','bridge','blister','mud','stars','flask','market','bees','heat','pack','clerk','hungry','river'],STORY_ART=['start','half','summit'];
 function evIcon(ev,id){const k=ev.river?'river':id||'';return EVENT_ART.indexOf(k)>=0?'<img class="evpic" src="assets/event-'+k+'.webp" alt="" width="72" height="72">':'<span class="ic" aria-hidden="true">'+ev.ic+'</span>'}
 /* 🎞 Event animations: a short moment on the trail scene when an event comes up (V.fx = {id, t}). Nothing waits on them, and reduced motion skips them. */
 const FX_SND={wheel(){tone(180,90,.18,'square',.05)},storm(){tone(70,40,.7,'sawtooth',.06,.25)},bees(){tone(190,230,.5,'sawtooth',.03);tone(205,180,.5,'sawtooth',.03,.2)},spring(){[880,988,1175].forEach((f,i)=>tone(f,f*1.1,.08,'sine',.04,i*.1))},raccoon(){tone(520,300,.12,'square',.03);tone(480,280,.12,'square',.03,.18)},river(){tone(300,220,.35,'sine',.05)},stars(){tone(1320,1760,.25,'sine',.035)},spill(){tone(160,110,.12,'square',.05);tone(140,90,.12,'square',.05,.16)}};
@@ -873,7 +875,7 @@ function pickOpt(o){if(T.phase!=='event'||!canDo(o))return;const ev=curEv;
  if(o.solve){state.evOpt=o;return askQ(ev.river?'river':'event',o.lab?labQ():null)}
  const res=o.risk?(Math.random()<o.risk?o.good:o.bad):o;if(ev.river){T.crossed[T.leg]=1;fxStart('river')}T.phase='go';
  $('qArea').querySelectorAll('.choice').forEach(b=>b.disabled=true);const bad=res.fx&&Object.keys(res.fx).some(k=>res.fx[k]<0&&k!=='coins')||(res.fx&&res.fx.day);
- fb(bad?'warn':'good',res.m+fxApply(res.fx));keep();stats();showNext(T.miles>=leg().len?'Roll into '+leg().name+' →':'Travel on →')}
+ fb(bad?'warn':'good',res.m+fxApply(res.fx,!!o.need&&!o.risk));keep();stats();showNext(T.miles>=leg().len?'Roll into '+leg().name+' →':'Travel on →')}
 
 /* ---------- 🎬 cutscenes ----------
    Short animated scenes on the trail canvas, Long Trail only, each shown once (S.cuts): leaving Base Camp, rolling into each stop,
@@ -889,7 +891,7 @@ const STORY={'Metric Meadows':'The fence posts here stand exactly one meter apar
  'Melting Point':'The snow turns to slush right at the town line. The temperature holds steady until the last of it melts.',
  'Boyle’s Bluff':'Al squeezes a balloon on the bluff. The volume drops, and the pressure climbs.',
  'Lake Solute':'The lake tastes of salt. Moe stirs in one more scoop and works out the molarity before lunch.',
- 'Combustion Canyon':'Soot streaks the canyon walls. Every campfire here is balanced: the same atoms go in and come out.',
+ 'Combustion Canyon':'Soot streaks the canyon walls. Every campfire here is a reaction: fuel and oxygen go in, and heat comes out.',
  'Yield Ridge':'The ridge farmers plan each harvest from a balanced recipe. Whatever runs out first sets the yield.',
  'Litmus Landing':'The dock paint is red on the acid side of the river and blue on the base side. Ty checks the pH before anyone swims.',
  'Balance Rock':'A great stone rocks back and forth and never falls. Push it one way, and it shifts back toward balance.',
@@ -907,7 +909,7 @@ const CUT_SND={start:[[.1,()=>[392,494,587,784].forEach((f,i)=>tone(f,f,.3,'tria
 function cutSnd(C){if(RM||!S.sound)return;const L=CUT_SND[C.key]||(C.c.stop?CUT_SND.stop:null);if(!L)return;C.cue=C.cue||{};L.forEach((x,i)=>{if(!C.cue[i]&&C.t>=x[0]){C.cue[i]=1;try{x[1]()}catch(e){}}})}
 let CUT=null;
 function cutFor(key){if(CUTS[key])return CUTS[key];const s=STOPS.find(x=>'s'+x.ch===key);return s?{dur:6.5,bio:s.bio,stop:s,title:s.name,cap:[[0,'The cart rolls into '+s.name+'.'],[2.6,STORY[s.name]||'Chapter '+s.ch+' is behind you.']]}:null}
-function cutPanel(key,c,n){return '<div class="story" data-cut="'+key+'">'+(STORY_ART.indexOf(key)>=0?'<img src="assets/story-'+key+'.webp" alt="" onerror="this.remove()">':'')+'<b>'+(n==null?'📖 ':'🎬 ')+esc(c.title)+'</b>'+(n==null?c.cap.map(x=>'<p>'+esc(x[1])+'</p>').join('')+(RM?'':'<button type="button" class="replay" data-replay="'+key+'">▶ Replay the scene</button>'):'<div id="cutCap" aria-live="polite"></div>')+'</div>'}
+function cutPanel(key,c,n){return '<div class="story" data-cut="'+key+'">'+(STORY_ART.indexOf(key)>=0?'<img src="assets/story-'+key+'.webp" alt="" width="960" height="540" onerror="this.remove()">':'')+'<b>'+(n==null?'📖 ':'🎬 ')+esc(c.title)+'</b>'+(n==null?c.cap.map(x=>'<p>'+esc(x[1])+'</p>').join('')+(RM?'':'<button type="button" class="replay" data-replay="'+key+'">▶ Replay the scene</button>'):'<div id="cutCap" aria-live="polite"></div>')+'</div>'}
 function playCut(key,cb){const c=cutFor(key);if(!c||S.cuts[key])return cb();S.cuts[key]=1;save();
  CUT={key,c,t:RM?c.dur:0,cb,vx:V.x,vt:V.target,shown:-1,fin:RM?1:0};state.q=null;state.done=true;state.use='';title();clearCard();
  $('qPrompt').innerHTML=cutPanel(key,c,0);cutCaps();showNext(RM?'Continue →':'Skip ▸');renderStory();goTop()}
@@ -971,21 +973,21 @@ function arrive(){const L=leg(),pct=T.tot?T.first/T.tot:0,st=pct>=.85?3:pct>=.6?
  keep();checkBadges();if(window.ddParty&&ddParty.big)ddParty.big();confetti();const fin=()=>{showStop();goTop()};if(T.kind==='trail')return playCut(T.fin?'summit':'s'+L.ch,fin);fin()}
 function showStop(msg){const L=leg(),end=lastLeg();T.phase='stop';state.q=null;state.done=true;state.use='';title();clearCard();
  const tally=`<div class="tally"><span class="stat s1"><b>${T.first} of ${T.tot}</b><small>✅ First try</small></span><span class="stat s2"><b>${T.day}</b><small>📅 Day</small></span></div>`;
- if(T.kind==='trail'&&T.fin){const ds=T.day<=90?3:T.day<=115?2:1;
-  $('qPrompt').innerHTML=`<div class="debrief">${artImg('stop-summit')}<div class="big" aria-label="${ds} of 3 stars">${starStr(ds)}</div><h3>🏁 You reached Summit Station!</h3><p>Digby and the crew crossed all ${NS} chapters in <b>${T.day} days</b>. ${ds===3?'You beat the first snow.':ds===2?'Solid trip. Under 90 days earns three stars.':'You made it. Fewer missed answers means fewer days.'}</p><div class="tally"><span class="stat s2"><b>${T.day}</b><small>📅 Days</small></span><span class="stat s3"><b>${T.health}</b><small>❤️ Health</small></span><span class="stat s5"><b>${STOPS.filter(s=>S.stars[s.ch]===3).length}</b><small>★★★ Stops</small></span></div><p>Check the Trail Journal for your first-try score in each chapter.</p></div>`;
+ if(T.kind==='trail'&&T.fin){const ds=T.day<=D3?3:T.day<=D2?2:1;
+  $('qPrompt').innerHTML=`<div class="debrief">${artImg('stop-summit')}<div class="big" role="img" aria-label="${ds} of 3 stars">${starStr(ds)}</div><h3>🏁 You reached Summit Station!</h3><p>Digby and the crew crossed all ${NS} chapters in <b>${T.day} days</b>. ${ds===3?'You beat the first snow.':ds===2?'Solid trip. ${D3} days or fewer earns three stars.':'You made it. Fewer missed answers means fewer days.'}</p><div class="tally"><span class="stat s2"><b>${T.day}</b><small>📅 Days</small></span><span class="stat s3"><b>${T.health}</b><small>❤️ Health</small></span><span class="stat s5"><b>${STOPS.filter(s=>S.stars[s.ch]===3).length}</b><small>★★★ Stops</small></span></div><p>Check the Trail Journal for your first-try score in each chapter.</p></div>`;
   addReport();return showNext('↩ Back to camp')}
- if(end){$('qPrompt').innerHTML=`<div class="debrief">${artImg(stopArt(L))}<div class="big" aria-label="${T.st} of 3 stars">${starStr(T.st)}</div><h3>🏁 You reached ${esc(L.name)}!</h3><p>${T.kind==='daily'?'🔥 <b>'+dStreak()+'-day streak.</b>'+(T.dailyNew?' +20 XP.':'')+' Come back tomorrow for a new chapter.':T.kind==='exam'?esc(L.title)+'. Go again for a new set of questions from the same chapters.':T.kind==='detour'?esc(L.title)+'. Take it again after more trips: it follows your scores.':T.kind==='school'?'That is how the trail works. Ready for the Long Trail?':L.ch?'Ch '+L.ch+' · '+esc(L.title):'Questions from the whole course'}</p>${tally}<p>${T.st===3?'Three stars: 85% or more on the first try.':'Stars come from first-try answers: 85% earns three.'}</p></div>`;
+ if(end){$('qPrompt').innerHTML=`<div class="debrief">${artImg(stopArt(L))}<div class="big" role="img" aria-label="${T.st} of 3 stars">${starStr(T.st)}</div><h3>🏁 You reached ${esc(L.name)}!</h3><p>${T.kind==='daily'?'🔥 <b>'+dStreak()+'-day streak.</b>'+(T.dailyNew?' +20 XP.':'')+' Come back tomorrow for a new chapter.':T.kind==='exam'?esc(L.title)+'. Go again for a new set of questions from the same chapters.':T.kind==='detour'?esc(L.title)+'. Take it again after more trips: it follows your scores.':T.kind==='school'?'That is how the trail works. Ready for the Long Trail?':L.ch?'Ch '+L.ch+' · '+esc(L.title):'Questions from the whole course'}</p>${tally}<p>${T.st===3?'Three stars: 85% or more on the first try.':'Stars come from first-try answers: 85% earns three.'}</p></div>`;
   $('qArea').innerHTML='<div class="store"><button type="button" class="dd-btn-quiet" id="againBtn">Go again ↻</button>'+(T.kind==='school'?'<button type="button" class="dd-btn-quiet" id="toTrail">🧭 Start the Long Trail</button>':'')+'</div>';
-  $('againBtn').onclick=()=>startTrip(T.kind,L.ch||0);if($('toTrail'))$('toTrail').onclick=()=>startTrip('trail',0,!!S.trip);addReport();return showNext('↩ Back to camp')}
+  $('againBtn').onclick=()=>{if(T.kind==='detour'&&!weakChs().length){toast('No weak spots left. Nice work!');return goHome()}startTrip(T.kind,L.ch||0)};if($('toTrail'))$('toTrail').onclick=()=>startTrip('trail',0,!!S.trip);addReport();return showNext('↩ Back to camp')}
  const nx=T.leg+1>=STOPS.length?SUMMIT.name:STOPS[T.leg+1].name;
- $('qPrompt').innerHTML=`<div class="debrief">${artImg(stopArt(L))}<div class="big" aria-label="${T.st} of 3 stars">${starStr(T.st)}</div><h3>🏁 You reached ${esc(L.name)}!</h3><p>Ch ${L.ch} · ${esc(L.title)} · first try <b>${T.first} of ${T.tot}</b></p></div><p class="tip" style="text-align:center">Stock up before you leave. You have <b>${T.coins} 🪙</b>.</p>`;
+ $('qPrompt').innerHTML=`<div class="debrief">${artImg(stopArt(L))}<div class="big" role="img" aria-label="${T.st} of 3 stars">${starStr(T.st)}</div><h3>🏁 You reached ${esc(L.name)}!</h3><p>Ch ${L.ch} · ${esc(L.title)} · first try <b>${T.first} of ${T.tot}</b></p></div><p class="tip" style="text-align:center">Stock up before you leave. You have <b>${T.coins} 🪙</b>.</p>`;
  $('qArea').innerHTML=`<div class="store"><button type="button" class="choice" id="buyFood"${T.coins>=5?'':' disabled'}>🥫 Buy 20 food<small>5 🪙</small></button><button type="button" class="choice" id="buyPart"${T.coins>=6?'':' disabled'}>🔧 Buy a spare part<small>6 🪙</small></button><button type="button" class="choice" id="restBtn"${T.health<100?'':' disabled'}>😴 Rest a day<small>+20 ❤️ · costs 1 day and 5 🥫</small></button><button type="button" class="choice" id="forageBtn"${T.forage?' disabled':''}>🌿 Forage<small>${T.forage?'Done at this stop.':'3 review questions · +8 🥫 each'}</small></button></div>`;
  $('buyFood').onclick=()=>{T.coins-=5;T.food=Math.min(FOOD_MAX,T.food+20);showStop('🥫 +20 food.')};$('buyPart').onclick=()=>{T.coins-=6;T.parts++;showStop('🔧 +1 spare part.')};
  $('restBtn').onclick=()=>{T.day++;T.food=Math.max(0,T.food-FOOD_DAY);hp(20);showStop('😴 The crew rests for a day. +20 health for everyone.')};
  $('forageBtn').onclick=()=>{T.forage=1;T.fq=0;keep();askQ('forage');goTop()};
  addReport();if(msg)fb('good',msg);keep();stats();showNext('Hit the trail to '+nx+' →')}
-function depart(){T.leg++;T.miles=0;T.tot=0;T.first=0;T.sk={};T.again=0;T.againOk=0;T.since=0;T.forage=0;T.fq=0;T.lastEv='';keep();goTop();loadLeg(++token,false)}
-function onNext(){if(!T)return;if(CUT)return endCut();if(T.phase==='err')return goHome();
+function depart(){T.leg++;T.miles=0;T.tot=0;T.first=0;T.sk={};T.again=0;T.againOk=0;T.since=0;T.forage=0;T.fq=0;T.lastEv='';T.phase='load';keep();goTop();loadLeg(++token,false)}   /* phase 'load' is saved, so a reload here starts this leg instead of showing its stop */
+function onNext(){if(!T)return;if(CUT)return endCut();if(T.phase==='err')return goHome();if(T.phase==='load')return;   /* the leg is still loading */
  if(T.phase==='stop'){if(state.use==='forage'&&state.q){if(T.fq<3){askQ('forage');return goTop()}showStop();return goTop()}
   if(T.fin||lastLeg())return goHome();return depart()}
  nextTurn();goTop();setTimeout(()=>{const f=$('ansIn')||$('qArea').querySelector('.opt');if(f&&view==='trail')f.focus({preventScroll:true})},300)}
@@ -1002,7 +1004,7 @@ $('refBody').innerHTML=REFERENCE.map(([t,d])=>`<div class="refcard"><b>${esc(t)}
 function revealFb(){if(!window.ddView||!$('fb').innerHTML)return;const nb=$('nextBottom');ddView.reveal(nb.classList.contains('hidden')?$('fb'):nb,{keep:$('qPrompt').querySelector('.prompt')||$('qPrompt').firstElementChild||$('practice')})}
 $('checkBtn').onclick=check;$('hintBtn').onclick=hint;$('showBtn').onclick=()=>{if(!state.done&&state.q)finish(true)};$('nextBottom').onclick=onNext;
 {let armed=0;$('campBtn').onclick=()=>{const b=$('campBtn'),mid=T&&T.kind!=='trail'&&T.phase!=='stop'&&T.phase!=='err'&&T.tot>0;if(mid&&!armed){b.textContent='Tap again to leave';armed=setTimeout(()=>{armed=0;b.textContent='↩ Camp'},3500);return}clearTimeout(armed);armed=0;b.textContent='↩ Camp';goHome()}}
-{let armed=0;$('resetBtn').onclick=()=>{const b=$('resetBtn');if(!armed){b.textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;b.textContent='Reset progress'},4000);return}clearTimeout(armed);armed=0;J=jBlank();S=sBlank();lbRoll();wkRoll();save();renderBoard();sndUI();try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}b.textContent='Reset progress';if(view==='trail')goHome();else{buildHome();renderJ()}}}
+{let armed=0;$('resetBtn').onclick=()=>{const b=$('resetBtn');if(!armed){b.textContent='Tap again to confirm';armed=setTimeout(()=>{armed=0;b.textContent='Reset progress'},4000);return}clearTimeout(armed);armed=0;J=jBlank();S=sBlank();lbRoll();wkRoll();save();renderBoard();sndUI();easyApply();try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}b.textContent='Reset progress';if(view==='trail')goHome();else{buildHome();renderJ()}}}
 if(!matchMedia('(max-width:1000px)').matches)$('journey').open=true;
 $('journey').addEventListener('toggle',()=>{if($('journey').open)loadSkills()});if($('journey').open)setTimeout(loadSkills,1500);
 $('boardPanel').addEventListener('toggle',()=>{if(!$('boardPanel').open)return;if(LB.teach)teachLoad();else if(S.lb.c)lbSync(false);renderBoard()});
