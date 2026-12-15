@@ -332,7 +332,7 @@ const EVENTS={
   {l:'🧠 Find the way by compass',solve:1,win:{fx:{},m:'You stay on course.'},lose:{fx:{day:1},m:'You wander for a day.'}},
   {l:'⛺ Wait for it to lift',fx:{day:1},m:'The fog clears by morning.'}]},
  tunnel:{ic:'🕳',t:'Digby the mole sniffs out an old tunnel through the hill.',o:[{l:'🔦 Take the tunnel',fx:{miles:10},m:'You pop out 10 miles ahead.'}]},
- bear:{ic:'🐻',t:'A black bear sniffs around the food crate at night.',o:[{l:'📣 Make noise until it leaves',fx:{food:-8},m:'It gets away with a few snacks. Tomorrow the food goes in the bear box.'}]},
+ bear:{ic:'🐻',t:'A black bear sniffs around the food locker at dusk.',o:[{l:'📣 Make noise until it leaves',fx:{food:-8},m:'It gets away with a few snacks. Tonight the locker gets latched.'}]},
  marmot:{ic:'🦫',t:'Marmots have chewed through a cart strap.',o:[
   {l:'🔧 Use a spare part',need:'parts',fx:{parts:-1},m:'New strap on. Back on the trail.'},
   {l:'🧠 Mend it yourself',solve:1,win:{fx:{},m:'Your knot holds. No part used.'},lose:{fx:{day:1},m:'The mending takes all day.'}}]},
@@ -384,7 +384,7 @@ const REFERENCE=[
  ['Weather','The sun crosses the sky as you cover each leg. The Valley floor starts in tule fog, and some legs have rain or snow. It only changes the view.'],
  ['Crew','Bea, Moe, Ty and Al each have their own health. ❤️ is the average. Under 25, a crew member rides in the cart 🛒 and the cart goes 10% slower. Rest at a stop or travel at 🐢 Easy to heal.'],
  ['Second chance','After a miss or 👀 Show answer, the next trail question is a similar one on the same skill. Right on the first try: <b>+5 miles</b>. The questions you missed come back at the stop: first in 🌿 Forage on the Long Trail, or with 🔁 Try the ones you missed at the end of other trips.'],
- ['Daily Trail and Detour','📅 Daily Trail: 60 miles on a new chapter each day. Finish it every day to build a streak. 🔧 Weak-Spot Detour: 80 miles from the chapters you miss most.'],
+ ['Daily Trail and Detour','📅 Daily Trail: 60 miles on a new chapter each day. It opens with one question you missed on an earlier day. Finish it every day to build a streak. 🔧 Weak-Spot Detour: 80 miles from the chapters you miss most.'],
  ['Lab skills','Some rivers and events ask you to read a graduated cylinder or a buret, or pick the right glassware. Read the bottom of the meniscus and estimate one more digit.'],
  ['Class board and code','🏆 Class board: join with a class code from your instructor. It shows a nickname and weekly XP only. Your proof-of-practice code is in the 🧭 Trail Journal.'],
  ['Coins','First try: 3 🪙. Second try: 1 🪙. Spend them at stops, traders and ferries.'],
@@ -399,7 +399,7 @@ const REFERENCE=[
 const TOUR_STEPS=[
  ['#modes','Pick a trip. They go in learning order, and every right answer moves your cart down the trail. A new student sees three trips first; More trips shows the rest.'],
  ['#m-school','New here? Start with Trail School: a short practice trip where nothing can be lost.'],
- ['#m-daily','Daily Trail: one short leg a day, on a new chapter each day. Come back every day to build a streak.'],
+ ['#m-daily','Daily Trail: one short leg a day, on a new chapter each day. It opens with one question you missed before. Come back every day to build a streak.'],
  ['#m-trail','The Long Trail crosses all '+NS+' CHEM '+COURSE+' chapters, from the Central Valley up to Summit Station. It saves your place, so you can stop any time.'],
  ['#easyHome','♿ Support mode: larger text, a Read aloud button, no motion, and a gentle trail where trouble never costs food or health.'],
  ['#m-hike','Studying one chapter? Day Hike lets you pick it.'],
@@ -801,9 +801,15 @@ async function loadLeg(my,resume){const L=leg(),wasStop=resume&&T.phase==='stop'
  const [items]=await Promise.all([legPool(L),new Promise(r=>setTimeout(r,sendOff?1600:RM?0:700))]);if(my!==token)return;
  if(!items||items.length<5){T.phase='err';$('qPrompt').innerHTML='<p class="prompt">The question bank can’t be reached right now.</p>';fb('bad','Check your connection, then try again.');return showNext('↩ Back to camp')}
  R.pool=items;if(wasStop)return showStop();
+  if(T.kind==='daily'&&T.miles===0&&T.tot===0){const cq=await oweQ();if(my!==token)return;if(cq)R.again=cq}   /* the Daily Trail opens with one question missed on an earlier day */
  const go=()=>{if(T.kind==='trail'&&RIVERS[T.leg]&&!T.crossed[T.leg]&&T.miles===0)return showEvent(riverEvent(RIVERS[T.leg]));nextTurn(true)};
  if(T.kind==='trail'&&T.miles===0&&T.tot===0){if(T.leg===0)return playCut('start',go);if(T.leg===HALF)return playCut('half',go)}
  go()}
+/* 🔁 Questions missed on an earlier day (S.owe: bank id, chapter, date; the newest 12). The Daily Trail opens with one. A first-try answer anywhere clears it. */
+const oweAdd=q=>{if(!q||q.gen||q.lab||!q.id||!q.ch||!T||T.kind==='school')return;S.owe=(S.owe||[]).filter(o=>o.i!==q.id);S.owe.push({i:q.id,c:q.ch,d:today()});S.owe=S.owe.slice(-12)},oweDrop=id=>{if(S.owe&&S.owe.length)S.owe=S.owe.filter(o=>o.i!==id)};
+async function oweQ(){const o=(S.owe||[]).find(x=>x.d!==today());if(!o)return null;let p=null;try{p=await pool(o.c)}catch(e){p=null}const raw=(p||[]).find(x=>x.id===o.i);
+ if(!raw){S.owe=S.owe.filter(x=>x!==o).concat([o]);return null}   /* not in reach today (offline, or retired from the bank): it goes to the back of the line */
+ const q=prep(raw);q.ch=o.c;q.carry=1;return q}
 function draw(use){if(use==='travel'&&R.again){const a=R.again;R.again=null;return a}
  if(use==='forage'&&R.miss&&R.miss.length){const m=R.miss.shift(),q=Object.assign({},m,{again:0,logged:0,redo:1});if(q.type==='mc')q.opts=shuf(q.opts.slice());return q}   /* a question missed on this leg, asked again with its choices in a new order */
  {const c0=leg().ch;if(use==='travel'&&c0&&GEN[c0]&&Math.random()<.22){const g=genQ(c0);if(g)return g}}   /* about 1 in 5 trail questions in a calculation chapter comes with new numbers */
@@ -816,7 +822,7 @@ function nextTurn(quiet){const L=leg();T.phase='go';keep();if(T.miles>=L.len)ret
 const USE={event:'🧠 Trail challenge · first try wins',river:'🛶 River crossing · first try stays dry',forage:'🌿 Forage question'};
 function askQ(use,q0){const q=q0||draw(use);Object.assign(state,{q,use,sel:null,done:false,missed:false,firstPick:null,t0:Date.now(),tries:0,sf:null});T.phase=use==='forage'?'stop':'go';title();
  $('hintBox').className='hintbox';fb('','');$('nextBottom').classList.add('hidden');$('btnRow').classList.remove('hidden');['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=false);
- const chip=q.again?'<span class="chip">🔁 Second chance · same skill, new question · first try +'+AGAIN_MI+' miles</span>':q.lab?`<span class="chip">🧪 Lab skill · first try ${use==='river'?'stays dry':'wins'}</span>`:use==='forage'?`<span class="chip">${lastLeg()?'🔁 One you missed · '+(T.fq+1)+' of '+(T.fqN||3):USE.forage+' '+(T.fq+1)+' of 3 · '+(q.redo?'one you missed · ':'')+'first try +8 🥫'}</span>`:USE[use]?`<span class="chip">${USE[use]}</span>`:'';
+ const chip=q.carry?'<span class="chip">🔁 From an earlier day · you missed this one</span>':q.again?'<span class="chip">🔁 Second chance · same skill, new question · first try +'+AGAIN_MI+' miles</span>':q.lab?`<span class="chip">🧪 Lab skill · first try ${use==='river'?'stays dry':'wins'}</span>`:use==='forage'?`<span class="chip">${lastLeg()?'🔁 One you missed · '+(T.fq+1)+' of '+(T.fqN||3):USE.forage+' '+(T.fq+1)+' of 3 · '+(q.redo?'one you missed · ':'')+'first try +8 🥫'}</span>`:USE[use]?`<span class="chip">${USE[use]}</span>`:'';
  const coach=T.kind==='school'&&use==='travel'&&T.tot===0?'<div class="coach">🎒 Tap an answer, then <b>Check Answer</b>. Right on the first try rolls the cart 20 miles.</div>':'';
  hush();$('qPrompt').innerHTML=`${S.easy&&canSay()?'<button type="button" class="saybtn" id="sayBtn">🔊 Read aloud</button>':''}${chip}${coach}<div class="prompt bank">${q.prompt}</div>`;if($('sayBtn'))$('sayBtn').onclick=sayQ;
  if(q.type==='mc')$('qArea').innerHTML=`<div class="options">${q.opts.map((o,i)=>`<button type="button" class="opt" aria-pressed="false" data-i="${i}"><span class="L" aria-hidden="true">${i+1}</span><span class="bank">${o.html}</span></button>`).join('')}</div>`;
@@ -868,12 +874,12 @@ const dailyCh=()=>STOPS[dayNum(today())%NS].ch,dailyDone=()=>S.daily.last===toda
 function finish(revealed){const q=state.q,use=state.use,firstTry=!revealed&&!state.missed,L=leg();state.done=true;['checkBtn','hintBtn','showBtn'].forEach(id=>$(id).disabled=true);
  ddLog(firstTry,revealed?'shown':state.sf?'sigfigs':'');
  $('qArea').querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(q.type==='mc'&&q.opts[+b.dataset.i].stored===q.key)b.classList.add('right')});const inp=$('ansIn');if(inp)inp.disabled=true;
- noteSkill(q,firstTry);if(use!=='forage'){T.tot++;if(firstTry)T.first++;if(!firstTry&&!q.lab&&R){R.miss=R.miss||[];if(!R.miss.some(x=>x.id===q.id&&x.prompt===q.prompt))R.miss.push(q)}}
+ noteSkill(q,firstTry);if(firstTry)oweDrop(q.id);else oweAdd(q);if(use!=='forage'){T.tot++;if(firstTry)T.first++;if(!firstTry&&!q.lab&&R){R.miss=R.miss||[];if(!R.miss.some(x=>x.id===q.id&&x.prompt===q.prompt))R.miss.push(q)}}
  if(revealed||state.missed)T.streak=0;else T.streak++;
  const cook=use==='travel'&&firstTry&&T.streak>0&&T.streak%3===0&&job(1)?4:0;if(cook)T.food=Math.min(FOOD_MAX,T.food+cook);
  let trail='',next='Travel on →';
  if(use==='travel'){const P=PACE[S.pace],rd=riders(),nav=firstTry&&job(0)?2:0,qm=firstTry&&job(3)?1:0,mi=Math.max(1,Math.round((revealed?MILES.shown:firstTry?MILES.first:MILES.second)*P.m*(1-.1*rd)))+nav,c=(firstTry?3:revealed?0:1)+qm,before=T.miles;T.coins+=c;T.since++;
-  let ag='',agMi=0;if(q.again){T.again=(T.again||0)+1;if(firstTry){T.againOk=(T.againOk||0)+1;agMi=AGAIN_MI;ag=' 🔁 Second chance made: <b>+'+AGAIN_MI+' miles</b>.'}}else if(!firstTry){const a=similar(q);if(a){a.again=1;R.again=a;ag='<div>🔁 <b>Second chance:</b> the next question is a similar one. Use what you just read.</div>'}}
+  let ag=q.carry&&firstTry?' 🔁 <b>Fixed</b> from an earlier day.':'',agMi=0;if(q.again){T.again=(T.again||0)+1;if(firstTry){T.againOk=(T.againOk||0)+1;agMi=AGAIN_MI;ag=' 🔁 Second chance made: <b>+'+AGAIN_MI+' miles</b>.'}}else if(!firstTry){const a=similar(q);if(a){a.again=1;R.again=a;ag='<div>🔁 <b>Second chance:</b> the next question is a similar one. Use what you just read.</div>'}}
   move(mi);const went=T.miles-before;if(agMi)move(agMi);trail=`🛒 The cart rolls <b>${T.miles>=L.len&&went<mi?'the last ':''}${went} mile${went===1?'':'s'}</b>${c?' · <b>+'+c+' 🪙</b>':''}${rd?' · '+rd+' riding in the cart (10% slower each)':''}.`+(nav||qm||cook?'<div class="jobs">'+[nav?'🧭 Bea found a better path: +2 miles':'',qm?'🪙 Al kept the books: +1 coin':'',cook?'🍲 Moe cooked for the streak: +4 food':''].filter(Boolean).join(' · ')+'</div>':'')+ag+passDay(1,P.h);if(T.miles>=L.len)next='Roll into '+L.name+' →'}
  else if(use==='event'||use==='river'){const o=state.evOpt,res=firstTry?o.win:revealed&&o.shown?o.shown:o.lose,c=firstTry?3:0;T.coins+=c;
   if(use==='river'){T.crossed[T.leg]=1;if(firstTry){S.rivers++}}

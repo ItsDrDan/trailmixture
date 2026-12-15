@@ -2,8 +2,11 @@
 
 Journey-and-supplies review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/trailmixture/
 
-Current version: 1.12
+Current version: 1.13
 
+- v1.13:
+  - **Missed questions carry to a later day.** A question missed on any trip except Trail School is remembered (`S.owe`: bank id, chapter, date; the newest 12; new-numbers and lab questions are not kept). The next Daily Trail on a later day opens with one of them (`oweQ`, chip "From an earlier day"). A first-try answer anywhere clears it; another miss keeps it for another day.
+  - The bear event now says dusk and a food locker, to match its picture.
 - v1.12:
   - **Missed questions come back.** Questions missed on a leg are kept (`R.miss`, this leg only, not saved). On the Long Trail, 🌿 Forage at the stop asks them first, with the choices in a new order (`q.redo`). At the end of every other trip a 🔁 Try the ones you missed button (up to 3) appears next to Go again. They do not change the stars.
   - Pictures inside folded sections (souvenir shelf, Day Hike list, story log) load only when they are about to show. Measured on the live site before this change: first paint about 1.1 s, 32 pictures (508 KB) on the first load.
