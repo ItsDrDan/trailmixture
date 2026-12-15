@@ -136,7 +136,7 @@ Same format as the other stop badges (gold ring, 1024 × 1024, no words).
 |---|---|
 | `stop-1a-8.png` | **Orbital Overlook**: a forest lookout platform on a cliff, with soft overlapping cloud shapes below that look like dumbbell-shaped orbital lobes |
 
-## Set 3 (optional): souvenirs and the crew
+## Set 3 (done, in the game since v1.10): souvenirs and the crew
 
 Ask for these in the same chat as Sets 1 and 2, so the style stays the same. The game works without them: souvenirs show an emoji and the crew are simple drawn figures. Each picture you send replaces one.
 
