@@ -2,8 +2,9 @@
 
 Journey-and-supplies review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/trailmixture/
 
-Current version: 1.15
+Current version: 1.16
 
+- v1.16: Set 6 art in (10 pictures): a second far painting for each of the five regions (`bg-*-2.webp`), a night ridge for the night cutscene (`bg-night.webp`) and painted roadside pine, tree, rock and reeds (`prop-*.webp`). The slots from v1.14 are now filled; no other change.
 - v1.15: **New top row.** 🧭 Tour, ❓ How to play and ⚙️ Settings replace the steps strip and More tips (same design as Mole-ky Way!). Settings holds ♿ Support mode and sound and music; the two small buttons on the trail screen still work. The tour points at the two new buttons.
 - v1.14:
   - **Empty art slots** (nothing changes until pictures are added): `BG_ART2` (a second far painting per region, file `bg-<region>-2.webp`; `bg2()` crossfades its left edge into the first painting once, so the tiles run first, first mirrored, second, second mirrored), `night` in `BG_ART` (file `bg-night.webp`, used by the night cutscene), and `PROP_ART` (painted roadside plants `prop-pine|tree|rock|reed.webp`, sizes in `PROP_H`). ART-BRIEF Set 6 lists them.

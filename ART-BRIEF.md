@@ -235,7 +235,7 @@ Each one: **wide, 1536 × 1024, transparent sky** (everything above the skyline 
 
 The game uses each one for these trail regions (`BG_OF` in index.html): valley = orchard; foothills = foothill, meadow; forest = grove, forest, marsh; granite = granite, canyon, lake; high = cloud, snow, alpenglow, peak.
 
-## Set 6 (optional, not made yet): the last drawn scenery
+## Set 6 (done, in the game since v1.16): the last drawn scenery
 
 The game works without these. Each one replaces something the game still draws with plain shapes. Same style as Set 5.
 
