@@ -219,7 +219,7 @@ These events are new in v1.8 and show an emoji until their picture arrives.
 | `story-half.png` | Night camp among giant sequoias. A small campfire, the crew around it, a sky full of stars between the treetops. |
 | `story-summit.png` | Digby plants a red flag on a snowy granite summit. The crew cheers, and the Valley lies far below. |
 
-## Set 5 (optional): trail backgrounds
+## Set 5 (done, in the game since v1.11): trail backgrounds
 
 The far scenery behind the moving cart. The game still draws the sky, sun, clouds, road, roadside trees, weather and the cart itself. Each picture replaces the plain drawn hills for its region.
 

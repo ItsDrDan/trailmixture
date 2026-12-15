@@ -2,8 +2,9 @@
 
 Journey-and-supplies review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/trailmixture/
 
-Current version: 1.10.2
+Current version: 1.11
 
+- v1.11: **painted trail backgrounds** (ART-BRIEF Set 5). Five wide far-scenery pictures (`assets/bg-valley|foothills|forest|granite|high.webp`) replace the drawn hills behind the moving cart and in the daytime cutscenes (`bgPaint`, `BG_ART`, `BG_OF`). All five share one scale, scroll slowly, and every other tile is mirrored so the ends meet. The drawn orchard, oak and sequoia trees are left out where the painting already has them (`BGP`). Night cutscenes keep the drawn hills.
 - v1.10.2:
   - The painted crew are bigger (about as tall as Digby), and the cart sits a little further right so all four fit on a 320 px phone.
   - A tired crew member riding in the cart now shows their painted face.
