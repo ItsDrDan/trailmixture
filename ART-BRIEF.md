@@ -174,9 +174,9 @@ The same four crew members as in the story pictures. Each one **full body, side 
 | `crew-ty.png` | **Ty Tration**, the medic: a first-aid pouch with a plain cross on the belt |
 | `crew-al.png` | **Al Kali**, the quartermaster: a coin pouch on the belt and a small ledger under one arm |
 
-## Set 4: the Central Valley to High Sierra pictures (replaces the old stop pictures)
+## Set 4: the Central Valley to High Sierra pictures (stops and story done, in the game since v1.9.1; the four event pictures are still open)
 
-Since v1.7 the trail runs from the Central Valley orchards near Fresno, up the foothills, through Sequoia and Kings Canyon, and ends in Yosemite. The old stop pictures (Images 2–15 above) still show until these arrive. **Use the same file names**, so each new picture replaces an old one with no code change. Same badge style as before: round badge, bold outlines, **1024 × 1024, transparent corners, no words, letters or numbers**.
+Since v1.7 the trail runs from the Central Valley orchards near Fresno, up the foothills, through Sequoia and Kings Canyon, and ends in Yosemite. **Use the same file names**, so each new picture replaces an old one with no code change. Same badge style as before: round badge, bold outlines, **1024 × 1024, transparent corners, no words, letters or numbers**.
 
 Keep it a storybook Sierra: giant sequoias with cinnamon-red trunks, grey granite domes, golden foothills, pink orchard blossoms. Do not copy a real photo, a park sign, or the National Park Service arrowhead logo.
 
