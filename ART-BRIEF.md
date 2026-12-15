@@ -146,21 +146,21 @@ One object each, centered, **1024 × 1024, transparent background**, bold outlin
 
 | File name | Picture |
 |---|---|
-| `souv-metric-meadows.png` | A wooden meter stick with tick marks (no numbers) |
-| `souv-proton-prairie.png` | A small atom model: a nucleus with three electron rings |
-| `souv-spectrum-springs.png` | A glass prism splitting light into a rainbow |
-| `souv-ionic-junction.png` | A cube-shaped salt crystal |
-| `souv-mole-hill.png` | A glass jar full of beans with a cork lid |
+| `souv-metric-orchards.png` | A wooden meter stick with tick marks (no numbers) |
+| `souv-proton-foothills.png` | A small atom model: a nucleus with three electron rings |
+| `souv-spectrum-falls.png` | A glass prism splitting light into a rainbow |
+| `souv-ionic-crystal-cave.png` | A cluster of clear cave crystals |
+| `souv-mole-grove.png` | A giant sequoia cone |
 | `souv-dipole-divide.png` | A red and blue horseshoe magnet |
 | `souv-orbital-overlook.png` | Two balloons tied together like a dumbbell orbital |
 | `souv-melting-point.png` | An ice cube with one drop of meltwater |
-| `souv-boyle-s-bluff.png` | A corked jar with bubbles inside |
+| `souv-boyle-s-pass.png` | A corked jar with bubbles inside |
 | `souv-lake-solute.png` | A volumetric flask half full of blue solution |
 | `souv-combustion-canyon.png` | A lit candle in a small brass holder |
 | `souv-yield-ridge.png` | A two-pan balance |
 | `souv-litmus-landing.png` | A strip of litmus paper, half red and half blue |
 | `souv-balance-rock.png` | A round stone balanced on a pointed stone |
-| `souv-half-life-hollow.png` | A lantern with a soft green glow |
+| `souv-half-life-dome.png` | A lantern with a soft green glow |
 | `souv-summit.png` | A red summit flag on a short pole |
 
 ### The crew (4)
@@ -173,6 +173,40 @@ The same four crew members as in the story pictures. Each one **full body, side 
 | `crew-moe.png` | **Moe Larity**, the cook: a small cooking pot hanging from the backpack |
 | `crew-ty.png` | **Ty Tration**, the medic: a first-aid pouch with a plain cross on the belt |
 | `crew-al.png` | **Al Kali**, the quartermaster: a coin pouch on the belt and a small ledger under one arm |
+
+## Set 4: the Central Valley to High Sierra pictures (replaces the old stop pictures)
+
+Since v1.7 the trail runs from the Central Valley orchards near Fresno, up the foothills, through Sequoia and Kings Canyon, and ends in Yosemite. The old stop pictures (Images 2–15 above) still show until these arrive. **Use the same file names**, so each new picture replaces an old one with no code change. Same badge style as before: round badge, bold outlines, **1024 × 1024, transparent corners, no words, letters or numbers**.
+
+Keep it a storybook Sierra: giant sequoias with cinnamon-red trunks, grey granite domes, golden foothills, pink orchard blossoms. Do not copy a real photo, a park sign, or the National Park Service arrowhead logo.
+
+| File name | Stop | Chapter idea | Scene | The one object to feature |
+|---|---|---|---|---|
+| `stop-1.png` | Metric Orchards | Measurement | Valley orchard in bloom, pink and white blossoms, low morning fog, blue Sierra far away | a giant wooden **ruler** standing between two straight orchard rows |
+| `stop-2.png` | Proton Foothills | Atomic structure | golden grass hills with round blue oaks | an **atom model** (nucleus and three rings) on a fence post |
+| `stop-3.png` | Spectrum Falls | Light and electrons | a tall waterfall over granite among pines | a **rainbow** in the mist at the foot of the falls |
+| `stop-4.png` | Ionic Crystal Cave | Ionic compounds | the mouth of a marble cave with a small stream | a cluster of clear **crystals** glowing inside the cave |
+| `stop-5.png` | Mole Grove | The mole | a grove of giant sequoias, huge red trunks | a small round **mole door** at the base of the biggest tree |
+| `stop-6.png` | Dipole Divide | Shapes and polarity | a jagged granite ridge, one side in sun and one in shade | a red and blue **horseshoe magnet** on the ridge top |
+| `stop-7.png` | Melting Point | Phase changes | a high snowfield with a small blue creek running out of it | a **thermometer** stuck in the snow beside dripping icicles |
+| `stop-8.png` | Boyle’s Pass | Gases | a high rocky pass above the clouds | a big round **balloon** tied to a trail post |
+| `stop-9.png` | Lake Solute | Solutions | a clear blue alpine lake ringed by granite and pines | a **volumetric flask** on a flat rock at the shore |
+| `stop-10.png` | Combustion Canyon | Chemical reactions | a deep granite canyon with a green river | a stone-ringed **campfire** |
+| `stop-11.png` | Yield Ridge | Stoichiometry | a pine ridge with rows of young seedlings | a **two-pan balance** on a stump |
+| `stop-12.png` | Litmus Landing | Acids and bases | a calm river through a granite valley, a small wooden raft landing | a **test strip**, half red and half blue, on the landing post |
+| `stop-13.png` | Balance Rock | Equilibrium | a bare granite dome top, wide sky | a huge round **boulder** balanced on a small one |
+| `stop-14.png` | Half-Life Dome | Radioactivity | sunset, pink light on a great rounded granite dome with one sheer side | a softly glowing **lantern** in the camp below the dome |
+| `stop-1a-8.png` | Orbital Overlook (CHEM 1A) | Covalent bonding theories | a granite overlook with a railing, valley far below | two **balloons** tied together like a dumbbell |
+| `stop-base.png` | Base Camp | Start | dawn in the Valley, a barn and orchard rows, fog lifting | the **lab cart** packed and ready |
+| `stop-summit.png` | Summit Station | End | a snowy granite summit above every other peak | a small stone **hut** with a red flag |
+
+### The three story pictures (wide, 1920 × 1080, no words)
+
+| File name | Scene |
+|---|---|
+| `story-start.png` | Dawn in the Central Valley. Digby and the four crew members roll the cart out past blooming orchards in thin fog, with the Sierra far ahead. |
+| `story-half.png` | Night camp among giant sequoias. A small campfire, the crew around it, a sky full of stars between the treetops. |
+| `story-summit.png` | Digby plants a red flag on a snowy granite summit. The crew cheers, and the Valley lies far below. |
 
 ## When you're done
 

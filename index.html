@@ -195,7 +195,7 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 <section class="hero"><div>
  <span class="badge">🧭 Course review • ItsDrDan • CHEM 3A</span>
  <h1><span class="a">Trail</span> <span class="b">Mixture!</span></h1>
- <p class="subtitle">Lead a lab cart across 14 chapters of CHEM 3A. Every right answer moves you down the trail.</p>
+ <p class="subtitle">Lead a lab cart from the Central Valley up into the High Sierra, across 14 chapters of CHEM 3A. Every right answer moves you down the trail.</p>
 </div>
 <div class="logo" aria-hidden="true"><img src="assets/logo.webp" alt="" width="104" height="104" onerror="this.hidden=true;this.nextElementSibling.removeAttribute('hidden')"><svg viewBox="0 0 96 96" hidden><circle cx="48" cy="48" r="46" fill="#eaf5fd" stroke="#b8d4ea" stroke-width="3"/><path d="M6 66q20-16 42-8t42-6v20a46 46 0 0 1-84 0z" fill="#bfe3b4"/><path d="M8 72h80" stroke="#d9c7a0" stroke-width="7" stroke-linecap="round"/><path d="M30 34h7v9l7 13H23l7-13z" fill="#fff" stroke="#3f94c9" stroke-width="2.2" stroke-linejoin="round"/><path d="M26.500 51h14l3 5H23z" fill="#8fd8c8"/><rect x="18" y="56" width="34" height="9" rx="2.5" fill="#c98a4b" stroke="#8a5a2b" stroke-width="2"/><circle cx="26" cy="68" r="6" fill="#fff" stroke="#5b4636" stroke-width="2.5"/><circle cx="45" cy="68" r="6" fill="#fff" stroke="#5b4636" stroke-width="2.5"/><path d="M52 60h9" stroke="#5b4636" stroke-width="2"/><ellipse cx="68" cy="65" rx="10" ry="7" fill="#7a6a5d"/><circle cx="77" cy="62" r="5.5" fill="#7a6a5d"/><circle cx="82.500" cy="63" r="2" fill="#f2a6a0"/><circle cx="78" cy="60.500" r="1" fill="#22313b"/><path d="M72 58a6 5 0 0 1 9-2z" fill="#f7c968"/><path d="M19 56V26l10 4-10 4" fill="#e0675a" stroke="#e0675a" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
 </section>
@@ -251,35 +251,36 @@ const GAME_ICON='🧭';
 const GAME_KEY='itsdrdan-trailmixture';
 const COURSE=/^1a$/i.test(new URLSearchParams(location.search).get('course')||'')?'1A':'3A',IS1A=COURSE==='1A';   // ?course=1A = the CHEM 1A trail (OpenStax chapters 1–11). Its progress is saved apart from CHEM 3A.
 const PLAYLIST='PLEaxsqCAZKoAvzESG5KwkzeNLHWl0ElL9'; // fallback playlist (CHEM 3A)
-/* One stop per CHEM 3A chapter (same chapter titles as games/data/chapters.js). bio = the scenery on the way there. */
+/* One stop per CHEM 3A chapter (same chapter titles as games/data/chapters.js). bio = the scenery on the way there.
+   The route (v1.7): Central Valley orchards near Fresno, the foothills, Sequoia, Kings Canyon, then Yosemite. Stop names are chemistry puns set in that country; they are not official place names. */
 const STOPS=IS1A?[   /* CHEM 1A: OpenStax Chemistry 2e chapters 1–11. art = the painted picture each stop borrows from the CHEM 3A set. */
- {ch:1,name:'Metric Meadows',title:'Essential Ideas',bio:'meadow',art:'stop-1'},
- {ch:2,name:'Proton Prairie',title:'Atoms, Molecules, and Ions',bio:'prairie',art:'stop-2'},
- {ch:3,name:'Mole Hill',title:'Composition of Substances and Solutions',bio:'farm',art:'stop-5'},
- {ch:4,name:'Yield Ridge',title:'Stoichiometry of Chemical Reactions',bio:'mesa',art:'stop-11'},
- {ch:5,name:'Combustion Canyon',title:'Thermochemistry',bio:'volcano',art:'stop-10'},
- {ch:6,name:'Spectrum Springs',title:'Electronic Structure and Periodic Properties',bio:'desert',art:'stop-3'},
- {ch:7,name:'Ionic Junction',title:'Chemical Bonding and Molecular Geometry',bio:'canyon',art:'stop-4'},
- {ch:8,name:'Orbital Overlook',title:'Advanced Theories of Covalent Bonding',bio:'forest',art:'stop-1a-8'},
- {ch:9,name:'Boyle’s Bluff',title:'Gases',bio:'cloud',art:'stop-8'},
+ {ch:1,name:'Metric Orchards',title:'Essential Ideas',bio:'orchard',art:'stop-1'},
+ {ch:2,name:'Proton Foothills',title:'Atoms, Molecules, and Ions',bio:'foothill',art:'stop-2'},
+ {ch:3,name:'Mole Grove',title:'Composition of Substances and Solutions',bio:'grove',art:'stop-5'},
+ {ch:4,name:'Yield Ridge',title:'Stoichiometry of Chemical Reactions',bio:'forest',art:'stop-11'},
+ {ch:5,name:'Combustion Canyon',title:'Thermochemistry',bio:'canyon',art:'stop-10'},
+ {ch:6,name:'Spectrum Falls',title:'Electronic Structure and Periodic Properties',bio:'forest',art:'stop-3'},
+ {ch:7,name:'Ionic Crystal Cave',title:'Chemical Bonding and Molecular Geometry',bio:'granite',art:'stop-4'},
+ {ch:8,name:'Orbital Overlook',title:'Advanced Theories of Covalent Bonding',bio:'granite',art:'stop-1a-8'},
+ {ch:9,name:'Boyle’s Pass',title:'Gases',bio:'cloud',art:'stop-8'},
  {ch:10,name:'Melting Point',title:'Liquids and Solids',bio:'snow',art:'stop-7'},
  {ch:11,name:'Lake Solute',title:'Solutions and Colloids',bio:'lake',art:'stop-9'}]:[
- {ch:1,name:'Metric Meadows',title:'Basics of Measurement',bio:'meadow'},
- {ch:2,name:'Proton Prairie',title:'Atomic Structure',bio:'prairie'},
- {ch:3,name:'Spectrum Springs',title:'Light, Electrons, and the Periodic Table',bio:'desert'},
- {ch:4,name:'Ionic Junction',title:'Compounds and Chemical Bonds',bio:'canyon'},
- {ch:5,name:'Mole Hill',title:'The Mole and Chemical Formulas',bio:'farm'},
- {ch:6,name:'Dipole Divide',title:'Lewis Structures, Shapes, and Intermolecular Forces',bio:'forest'},
+ {ch:1,name:'Metric Orchards',title:'Basics of Measurement',bio:'orchard'},
+ {ch:2,name:'Proton Foothills',title:'Atomic Structure',bio:'foothill'},
+ {ch:3,name:'Spectrum Falls',title:'Light, Electrons, and the Periodic Table',bio:'forest'},
+ {ch:4,name:'Ionic Crystal Cave',title:'Compounds and Chemical Bonds',bio:'granite'},
+ {ch:5,name:'Mole Grove',title:'The Mole and Chemical Formulas',bio:'grove'},
+ {ch:6,name:'Dipole Divide',title:'Lewis Structures, Shapes, and Intermolecular Forces',bio:'granite'},
  {ch:7,name:'Melting Point',title:'Solids, Liquids, and Phase Changes',bio:'snow'},
- {ch:8,name:'Boyle’s Bluff',title:'Gases',bio:'cloud'},
+ {ch:8,name:'Boyle’s Pass',title:'Gases',bio:'cloud'},
  {ch:9,name:'Lake Solute',title:'Aqueous Solutions',bio:'lake'},
- {ch:10,name:'Combustion Canyon',title:'Chemical Reactions',bio:'volcano'},
- {ch:11,name:'Yield Ridge',title:'Stoichiometry',bio:'mesa'},
- {ch:12,name:'Litmus Landing',title:'Acids and Bases',bio:'swamp'},
- {ch:13,name:'Balance Rock',title:'Chemical Equilibrium',bio:'marsh'},
- {ch:14,name:'Half-Life Hollow',title:'Radioactivity and Nuclear Chemistry',bio:'glow'}];
+ {ch:10,name:'Combustion Canyon',title:'Chemical Reactions',bio:'canyon'},
+ {ch:11,name:'Yield Ridge',title:'Stoichiometry',bio:'forest'},
+ {ch:12,name:'Litmus Landing',title:'Acids and Bases',bio:'marsh'},
+ {ch:13,name:'Balance Rock',title:'Chemical Equilibrium',bio:'granite'},
+ {ch:14,name:'Half-Life Dome',title:'Radioactivity and Nuclear Chemistry',bio:'alpenglow'}];
 const SUMMIT={name:'Summit Station',title:'All chapters'},NS=STOPS.length;
-const RIVERS=IS1A?{2:'Rainbow River',5:'Meltwater Creek',8:'Precipitate River',10:'Reversible Rapids'}:{3:'Rainbow River',7:'Meltwater Creek',10:'Precipitate River',13:'Reversible Rapids'};   /* crossed at the start of that leg (leg 3 = on the way to stop 4) */
+const RIVERS=IS1A?{2:'Kaweah River',5:'Kings River',8:'Meltwater Creek',10:'Merced River'}:{3:'Kaweah River',7:'Meltwater Creek',10:'Kings River',13:'Merced River'};   /* crossed at the start of that leg (leg 3 = on the way to stop 4) */
 const KIND={school:'Trail School',daily:'Daily Trail',trail:'Long Trail',hike:'Day Hike',exam:'Exam Prep Trail',detour:'Weak-Spot Detour',summit:'Summit Climb'};
 const EXAM_MI=100,LEG_MI=100,SUMMIT_MI=120,SCHOOL_MI=60,DAILY_MI=60,DETOUR_MI=80,AGAIN_MI=5,FOOD_DAY=5,FOOD_MAX=150,PX=6;   /* PX = scene pixels per mile */
 const MILES={first:20,second:12,shown:6};
@@ -360,8 +361,9 @@ const REFERENCE=[
  ['Food','The crew eats 5 food a day. With no food, health drops 10 a day. Buy food at a stop, or forage.'],
  ['Health','At 0 the crew camps for 3 days and comes back at 50. You are never out of the game.'],
  ['Crew jobs','🧭 Bea adds 2 miles to a first-try answer. 🍲 Moe adds 4 food every 3 first tries in a row. 🩹 Ty heals the crew 8 at a ★★★ stop on the Long Trail. 🪙 Al adds 1 coin to a first-try trail answer. Each one helps only while their own health is 50 or more. Tap a crew member to see their job.'],
+ ['The route','The trail starts in the Central Valley orchards near Fresno, climbs the foothills into Sequoia and Kings Canyon, and ends in Yosemite. The stop names are chemistry puns, not real place names.'],
  ['Forks','🔀 At two stops on the Long Trail you choose which of the next two chapters to do first. Both get done either way.'],
- ['Weather','The sun crosses the sky as you cover each leg, and some legs have rain or snow. It only changes the view.'],
+ ['Weather','The sun crosses the sky as you cover each leg. The Valley floor starts in tule fog, and some legs have rain or snow. It only changes the view.'],
  ['Crew','Bea, Moe, Ty and Al each have their own health. ❤️ is the average. Under 25, a crew member rides in the cart 🛒 and the cart goes 10% slower. Rest at a stop or travel at 🐢 Easy to heal.'],
  ['Second chance','After a miss or 👀 Show answer, the next trail question is a similar one on the same skill. Right on the first try: <b>+5 miles</b>.'],
  ['Daily Trail and Detour','📅 Daily Trail: 60 miles on a new chapter each day. Finish it every day to build a streak. 🔧 Weak-Spot Detour: 80 miles from the chapters you miss most.'],
@@ -559,7 +561,7 @@ const JK=GAME_KEY+(IS1A?'-1a':'')+'-journey',jBlank=()=>({xp:0,correct:0,best:0,
 const RANKS=['Greenhorn','Trail Hand','Scout','Pathfinder','Guide','Trail Boss'];   /* one rank per 300 XP */
 const nStars=()=>STOPS.filter(s=>S.stars[s.ch]>0).length;
 /* 🎒 Trail souvenirs: one per stop, earned by reaching that stop with three stars on any trip (S.stars), plus the summit flag. */
-const SOUV={'Metric Meadows':['📏','Meter stick'],'Proton Prairie':['⚛️','Atom model'],'Spectrum Springs':['🌈','Glass prism'],'Ionic Junction':['🧂','Salt crystal'],'Mole Hill':['🫘','Jar of a mole of beans'],'Dipole Divide':['🧲','Trail magnet'],'Orbital Overlook':['🎈','Balloon orbital model'],'Melting Point':['🧊','Ice that holds at 0 °C'],'Boyle’s Bluff':['🫧','Bubble jar'],'Lake Solute':['🧪','Volumetric flask'],'Combustion Canyon':['🕯','Canyon candle'],'Yield Ridge':['⚖️','Pan balance'],'Litmus Landing':['📜','Litmus strip'],'Balance Rock':['🪨','Rocking stone'],'Half-Life Hollow':['🏮','Glow lantern']};
+const SOUV={'Metric Orchards':['📏','Meter stick'],'Proton Foothills':['⚛️','Atom model'],'Spectrum Falls':['🌈','Glass prism'],'Ionic Crystal Cave':['💎','Cave crystal'],'Mole Grove':['🌲','Sequoia cone'],'Dipole Divide':['🧲','Trail magnet'],'Orbital Overlook':['🎈','Balloon orbital model'],'Melting Point':['🧊','Ice that holds at 0 °C'],'Boyle’s Pass':['🫧','Bubble jar'],'Lake Solute':['🧪','Volumetric flask'],'Combustion Canyon':['🕯','Canyon candle'],'Yield Ridge':['⚖️','Pan balance'],'Litmus Landing':['📜','Litmus strip'],'Balance Rock':['🪨','Rocking stone'],'Half-Life Dome':['🏮','Glow lantern']};
 /* painted souvenirs (assets/souv-<slug>.webp; slug = the stop name in lower case with dashes, or 'summit') and crew (assets/crew-bea|moe|ty|al.webp). Add a name when its picture is added. */
 const SOUV_ART=[],CREW_ART=[];const slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const souvPic=(key,emoji)=>SOUV_ART.indexOf(key)>=0?'<img src="assets/souv-'+key+'.webp" alt="" width="46" height="46">':'<i aria-hidden="true">'+emoji+'</i>';
 const souvGot=s=>S.stars[s.ch]===3,souvCount=()=>STOPS.filter(souvGot).length+(S.summit===3?1:0);
@@ -898,25 +900,25 @@ function pickOpt(o){if(T.phase!=='event'||!canDo(o))return;const ev=curEv;
    Short animated scenes on the trail canvas, Long Trail only, each shown once (S.cuts): leaving Base Camp, rolling into each stop,
    the halfway night camp, and Summit Station. The story text shows under the scene and is kept in the Trail Journal.
    With reduced motion or ♿ Support mode the last frame is drawn still and all the text shows at once. Skip is always there. */
-const STORY={'Metric Meadows':'The fence posts here stand exactly one meter apart. Bea measures twice and writes down every unit.',
- 'Proton Prairie':'Every tumbleweed on the prairie has a number. Ty counts the protons to tell one element from the next.',
- 'Spectrum Springs':'The hot springs glow in bands of color. Each element here shines with its own set of lines.',
- 'Ionic Junction':'Two trails meet and trade. Metals hand over electrons, nonmetals take them, and every charge balances.',
- 'Mole Hill':'Digby’s cousins live here, 6.022 × 10²³ of them. They count everything by the mole.',
- 'Dipole Divide':'One side of the ridge pulls on electrons a little harder than the other. Water sticks together here, and so does the crew.',
- 'Orbital Overlook':'From the overlook the clouds overlap into new shapes. Al sketches sp³ in the dirt.',
- 'Melting Point':'The snow turns to slush right at the town line. The temperature holds steady until the last of it melts.',
- 'Boyle’s Bluff':'Al squeezes a balloon on the bluff. The volume drops, and the pressure climbs.',
- 'Lake Solute':'The lake tastes of salt. Moe stirs in one more scoop and works out the molarity before lunch.',
- 'Combustion Canyon':'Soot streaks the canyon walls. Every campfire here is a reaction: fuel and oxygen go in, and heat comes out.',
- 'Yield Ridge':'The ridge farmers plan each harvest from a balanced recipe. Whatever runs out first sets the yield.',
- 'Litmus Landing':'The dock paint is red on the acid side of the river and blue on the base side. Ty checks the pH before anyone swims.',
- 'Balance Rock':'A great stone rocks back and forth and never falls. Push it one way, and it shifts back toward balance.',
- 'Half-Life Hollow':'The lanterns in the hollow glow on their own. After each half-life, half of that glow is gone.'};
+const STORY={'Metric Orchards':'The orchard rows outside Fresno stand exactly one meter apart. Bea measures twice and writes down every unit.',
+ 'Proton Foothills':'Blue oaks dot the golden foothills, and every one has a number. Ty counts the protons to tell one element from the next.',
+ 'Spectrum Falls':'Mist from the falls splits the sunlight into bands of color. Each element shines with its own set of lines.',
+ 'Ionic Crystal Cave':'Deep in the marble cave, crystals grow one ion at a time. Metals hand over electrons, nonmetals take them, and every charge balances.',
+ 'Mole Grove':'Digby’s cousins live among the roots of the giant sequoias, 6.022 × 10²³ of them. They count everything by the mole.',
+ 'Dipole Divide':'One side of the granite divide pulls on electrons a little harder than the other. Water sticks together here, and so does the crew.',
+ 'Orbital Overlook':'From the granite overlook the clouds overlap into new shapes. Al sketches sp³ in the dirt.',
+ 'Melting Point':'The Sierra snowpack turns to slush right at the camp line. The temperature holds steady until the last of it melts, and the meltwater runs down toward the Valley.',
+ 'Boyle’s Pass':'The air is thin at the top of the pass. Al’s balloon swells as the pressure drops.',
+ 'Lake Solute':'The alpine lake is clear and cold. Moe stirs drink mix into a liter of it and works out the molarity before lunch.',
+ 'Combustion Canyon':'Campfire smoke drifts along the canyon walls above the Kings River. Every campfire here is a reaction: fuel and oxygen go in, and heat comes out.',
+ 'Yield Ridge':'The rangers on the ridge plan each tree planting from a balanced recipe. Whatever runs out first sets the yield.',
+ 'Litmus Landing':'At the raft landing on the Merced River, Ty dips a test strip before anyone swims. Red means acid, and blue means base.',
+ 'Balance Rock':'A glacier left this great boulder perched on the granite. It rocks back and forth and never falls. Push it one way, and it shifts back toward balance.',
+ 'Half-Life Dome':'The granite dome glows pink at sunset. Granite holds a trace of uranium, and after each half-life, half of it is gone.'};
 const HALF=Math.floor(NS/2);
-const CUTS={start:{dur:9,bio:'meadow',title:'Leaving Base Camp',cap:[[0,'Dawn at Base Camp. Digby checks the harness one more time.'],[3,'The cart is loaded: flasks, food and two spare parts.'],[6,NS+' chapters lie between here and Summit Station. Roll out!']]},
- half:{dur:9,bio:'night',title:'Halfway camp',cap:[[0,'Halfway there. The crew makes camp under a sky full of stars.'],[3,'Bea counts shooting stars. Moe counts the miles that are left.'],[6,'Digby dreams of the summit. Tomorrow the trail starts to climb.']]},
- summit:{dur:10,bio:'peak',title:'Summit Station',cap:[[0,'The last climb. Snow crunches under the wheels.'],[3.5,'Summit Station! Every chapter is behind you now.'],[6.5,'Digby plants the flag, and the whole crew cheers.']]}};
+const CUTS={start:{dur:9,bio:'orchard',title:'Leaving Base Camp',cap:[[0,'Dawn at Base Camp in the Central Valley. Tule fog hangs over the orchards as Digby checks the harness.'],[3,'The cart is loaded: flasks, food and two spare parts.'],[6,NS+' chapters lie between the Valley floor and Summit Station, high in the Sierra. Roll out!']]},
+ half:{dur:9,bio:'night',title:'Halfway camp',cap:[[0,'Halfway there. The crew makes camp in the high country under a sky full of stars.'],[3,'Bea counts shooting stars. Moe counts the miles that are left.'],[6,'Digby dreams of the summit. Tomorrow the trail starts to climb.']]},
+ summit:{dur:10,bio:'peak',title:'Summit Station',cap:[[0,'The last climb. Snow crunches under the wheels, and granite peaks rise on every side.'],[3.5,'Summit Station! Every chapter is behind you, and the Central Valley lies far below.'],[6.5,'Digby plants the flag, and the whole crew cheers.']]}};
 /* 🔊 Scene sounds (only when sound is on): [seconds, function] cues for each scene, played once as the scene passes that time. */
 const chirp=d=>{tone(2300,2900,.07,'sine',.03,d);tone(2600,2200,.06,'sine',.03,d+.09)},cricket=d=>{for(let i=0;i<3;i++)tone(4100,4100,.03,'square',.012,d+i*.06)},crackle=d=>tone(90+Math.random()*60,50,.05,'square',.025,d),boom=d=>{tone(150,45,.35,'sawtooth',.07,d);[1568,1976,2349].forEach((f,i)=>tone(f,f*.8,.18,'triangle',.03,d+.08+i*.05))};
 const CUT_SND={start:[[.1,()=>[392,494,587,784].forEach((f,i)=>tone(f,f,.3,'triangle',.05,i*.22))],[1.6,()=>chirp(0)],[2.6,()=>chirp(0)],[3.1,()=>SFX.roll()],[4.4,()=>chirp(0)],[6.2,()=>[587,740,880].forEach((f,i)=>tone(f,f,.22,'triangle',.05,i*.14))]],
@@ -1035,7 +1037,9 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||view!
 
 /* ============================ THE TRAIL SCENE (canvas) ============================ */
 /* [sky top, sky bottom, far hills, near hills, ground, road, plant] */
-const BIO={meadow:['#bfe6ff','#f4fbff','#b7dfb0','#8fcf8a','#7cc276','#dccba4','tree'],prairie:['#cdeaff','#fff6e0','#e3d79a','#d3c36f','#c9b660','#e6d7a8','grass'],
+const BIO={orchard:['#cfe9f7','#f7fbff','#b9dba0','#9fcf86','#93c878','#dccba4','blossom'],foothill:['#cdeaff','#fff6e0','#e3d08a','#d6bf68','#cdb85c','#e6d7a8','oak'],grove:['#bfe8e0','#effaf5','#7fb89a','#4f9a78','#6aae7c','#d2c19a','sequoia'],
+ granite:['#c4def5','#f3f8fc','#c5cad2','#aab1bb','#9dbb8f','#d8cfb4','pine'],alpenglow:['#ffc9b0','#fff0e0','#d3a9b4','#b98d9c','#9fb08a','#dccba4','pine'],
+ meadow:['#bfe6ff','#f4fbff','#b7dfb0','#8fcf8a','#7cc276','#dccba4','tree'],prairie:['#cdeaff','#fff6e0','#e3d79a','#d3c36f','#c9b660','#e6d7a8','grass'],
  desert:['#ffe3b8','#fff5e0','#e8b98a','#dfa46c','#e6bf86','#f3dfb8','cactus'],canyon:['#ffd2b0','#ffeede','#d98a6a','#c8704f','#d99a70','#efd0ac','rock'],
  farm:['#c6ecc0','#f6fff0','#a9d68a','#8cc66c','#9fd07a','#dfcd9f','tree'],forest:['#bfe8e0','#effaf5','#7fb89a','#4f9a78','#5fae7e','#d2c19a','pine'],
  snow:['#d8ecff','#ffffff','#cfe0f0','#e6f0f8','#f4f8fc','#dde5ee','pine'],cloud:['#c9d6ea','#f1f4fa','#aab8d0','#93a3c0','#a9c2a6','#d3c9ac','rock'],
@@ -1058,6 +1062,9 @@ function hills(par,base,amp,col,k){cx.fillStyle=col;cx.beginPath();cx.moveTo(0,V
 function plant(kind,x,y,s,r){cx.save();cx.translate(x,y);
  if(kind==='tree'){cx.fillStyle='#8a6a4a';cx.fillRect(-s*.09,-s*.7,s*.18,s*.7);cx.fillStyle=r>.5?'#4fa36a':'#6dbb72';cx.beginPath();cx.arc(0,-s*.95,s*.42,0,7);cx.arc(-s*.28,-s*.72,s*.3,0,7);cx.arc(s*.28,-s*.72,s*.3,0,7);cx.fill()}
  else if(kind==='pine'){cx.fillStyle='#7a5a3e';cx.fillRect(-s*.07,-s*.3,s*.14,s*.3);cx.fillStyle=r>.5?'#3f8a66':'#57a27a';for(let i=0;i<3;i++){const b=-s*.25-i*s*.33,w=s*(.42-i*.09);cx.beginPath();cx.moveTo(-w,b);cx.lineTo(w,b);cx.lineTo(0,b-s*.5);cx.fill()}}
+ else if(kind==='blossom'){cx.fillStyle='#8a6a4a';cx.fillRect(-s*.07,-s*.55,s*.14,s*.55);cx.fillStyle=r>.5?'#f7c6d9':'#fbe3ea';cx.beginPath();cx.arc(0,-s*.78,s*.36,0,7);cx.arc(-s*.26,-s*.6,s*.26,0,7);cx.arc(s*.26,-s*.6,s*.26,0,7);cx.fill()}
+ else if(kind==='oak'){cx.fillStyle='#6f5540';cx.fillRect(-s*.08,-s*.45,s*.16,s*.45);cx.fillStyle=r>.5?'#5f8f5a':'#6f9c62';cx.beginPath();cx.ellipse(0,-s*.62,s*.55,s*.3,0,0,7);cx.fill();cx.beginPath();cx.arc(-s*.25,-s*.75,s*.24,0,7);cx.arc(s*.22,-s*.78,s*.26,0,7);cx.fill()}
+ else if(kind==='sequoia'){const t=s*1.7;cx.fillStyle=r>.5?'#b5623c':'#a85a38';cx.beginPath();cx.moveTo(-s*.2,0);cx.lineTo(-s*.11,-t);cx.lineTo(s*.11,-t);cx.lineTo(s*.2,0);cx.fill();cx.fillStyle=r>.5?'#3f8a66':'#4f9a72';cx.beginPath();cx.arc(0,-t,s*.3,0,7);cx.arc(-s*.2,-t*.86,s*.22,0,7);cx.arc(s*.2,-t*.84,s*.22,0,7);cx.arc(0,-t*1.12,s*.2,0,7);cx.fill()}
  else if(kind==='cactus'){cx.strokeStyle='#5fa878';cx.lineCap='round';cx.lineWidth=s*.2;cx.beginPath();cx.moveTo(0,0);cx.lineTo(0,-s*.95);cx.stroke();cx.lineWidth=s*.13;cx.beginPath();cx.moveTo(0,-s*.45);cx.lineTo(-s*.3,-s*.45);cx.lineTo(-s*.3,-s*.75);cx.moveTo(0,-s*.3);cx.lineTo(s*.3,-s*.3);cx.lineTo(s*.3,-s*.62);cx.stroke()}
  else if(kind==='rock'){cx.fillStyle=r>.5?'#a79a8c':'#b9aea0';cx.beginPath();cx.moveTo(-s*.5,0);cx.lineTo(-s*.32,-s*.42);cx.lineTo(s*.05,-s*.6);cx.lineTo(s*.42,-s*.3);cx.lineTo(s*.52,0);cx.fill();cx.fillStyle='#ffffff55';cx.beginPath();cx.moveTo(-s*.3,-s*.4);cx.lineTo(s*.05,-s*.58);cx.lineTo(0,-s*.3);cx.fill()}
  else if(kind==='reed'){cx.strokeStyle='#5f9a6a';cx.lineWidth=Math.max(1.5,s*.06);cx.lineCap='round';for(let i=-1;i<=1;i++){cx.beginPath();cx.moveTo(i*s*.14,0);cx.quadraticCurveTo(i*s*.2,-s*.5,i*s*.26,-s*.85);cx.stroke();cx.fillStyle='#8a5a3a';cx.beginPath();cx.ellipse(i*s*.26,-s*.85,s*.05,s*.14,0,0,7);cx.fill()}}
@@ -1101,12 +1108,13 @@ function drawStop(x,y,u,name,art){const im=art&&pic(art),topY=im?y-u*4.35:y-u*2.
  if(!name)return;cx.font='800 '+Math.max(10,Math.min(13,u*.75))+'px system-ui,-apple-system,sans-serif';const w=cx.measureText(name).width+12,lx=Math.max(4,Math.min(V.w-w-4,x-w/2)),ly=Math.max(2,topY-22);if(lx+w<0||lx>V.w)return;
  cx.fillStyle='#fffefa';cx.strokeStyle='#8a5a2b';cx.lineWidth=1.5;rr(lx,ly,w,18,6);cx.fill();cx.stroke();cx.fillStyle='#22313b';cx.textAlign='left';cx.textBaseline='middle';cx.fillText(name,lx+6,ly+9.5)}
 /* 🌦 Weather and time of day (looks only, nothing in the game depends on them). Weather is fixed for each leg: snow on the summit climb, light rain on about 1 leg in 5. */
-function wxOf(L){if(L.bio==='peak')return'snow';if(T.kind==='school')return'';return seeded((T.leg+1)*7919+L.len)()<.2?'rain':''}
+function wxOf(L){if(L.bio==='peak')return'snow';if(T.kind==='school')return'';if(L.bio==='orchard')return'fog';   /* tule fog on the Valley floor; it burns off by midday */return seeded((T.leg+1)*7919+L.len)()<.2?'rain':''}
 function drawSky2(tod,L,w,h){const dawn=Math.max(0,1-tod/.18)*.22,dusk=Math.max(0,(tod-.72)/.28);
  if(dawn>0){cx.fillStyle='rgba(255,188,140,'+dawn.toFixed(3)+')';cx.fillRect(0,0,w,h)}
  if(dusk>0){cx.fillStyle='rgba(250,140,90,'+(dusk*.2).toFixed(3)+')';cx.fillRect(0,0,w,h);cx.fillStyle='rgba(70,60,120,'+(Math.max(0,dusk-.5)*.3).toFixed(3)+')';cx.fillRect(0,0,w,h)}
  const wx=wxOf(L),t=RM?0:V.t;if(!wx)return;
- if(wx==='rain'){cx.fillStyle='rgba(70,90,120,.10)';cx.fillRect(0,0,w,h);cx.strokeStyle='rgba(255,255,255,.4)';cx.lineWidth=1.2;cx.beginPath();const r=seeded(77);for(let i=0;i<22;i++){const x=(r()*w+t*-40)%w,y=(r()*h+t*260*(.7+r()*.5))%h,xx=x<0?x+w:x;cx.moveTo(xx,y);cx.lineTo(xx-3,y+9)}cx.stroke()}
+ if(wx==='fog'){const a=Math.max(0,.6*(1-tod/.6));if(a>0){const g=cx.createLinearGradient(0,h*.2,0,h);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.45,'rgba(255,255,255,'+(a*.75).toFixed(3)+')');g.addColorStop(1,'rgba(255,255,255,'+(a*.4).toFixed(3)+')');cx.fillStyle=g;cx.fillRect(0,h*.2,w,h*.8);cx.fillStyle='rgba(255,255,255,'+(a*.5).toFixed(3)+')';for(let i=0;i<4;i++){const x=((i*w*.37+t*9*(1+i*.3)-V.x*.2)%(w*1.4)+w*1.4)%(w*1.4)-w*.2;cx.beginPath();cx.ellipse(x,h*(.5+.09*i),w*.28,h*.07,0,0,7);cx.fill()}}}
+ else if(wx==='rain'){cx.fillStyle='rgba(70,90,120,.10)';cx.fillRect(0,0,w,h);cx.strokeStyle='rgba(255,255,255,.4)';cx.lineWidth=1.2;cx.beginPath();const r=seeded(77);for(let i=0;i<22;i++){const x=(r()*w+t*-40)%w,y=(r()*h+t*260*(.7+r()*.5))%h,xx=x<0?x+w:x;cx.moveTo(xx,y);cx.lineTo(xx-3,y+9)}cx.stroke()}
  else{cx.fillStyle='rgba(255,255,255,.9)';const r=seeded(55);for(let i=0;i<28;i++){const sp=.5+r(),x=((r()*w+Math.sin(t*.8+i)*8-V.x*.15)%w+w)%w,y=(r()*h+t*22*sp)%h;cx.beginPath();cx.arc(x,y,1.2+r()*1.4,0,7);cx.fill()}}}
 function drawScene(){const w=V.w,h=V.h,L=leg(),B=BIO[L.bio]||BIO.meadow;cx.setTransform(V.dpr,0,0,V.dpr,0,0);
  const g=cx.createLinearGradient(0,0,0,h*.7);g.addColorStop(0,B[0]);g.addColorStop(1,B[1]);cx.fillStyle=g;cx.fillRect(0,0,w,h);
@@ -1125,7 +1133,7 @@ function drawScene(){const w=V.w,h=V.h,L=leg(),B=BIO[L.bio]||BIO.meadow;cx.setTr
  drawSky2(tod,L,w,h);drawFx(cartX,road,u,w,h,gy);
  if(V.rain>0){cx.fillStyle='rgba(60,80,110,'+(.22*Math.min(1,V.rain))+')';cx.fillRect(0,0,w,h);cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=1.5;const r=seeded(Math.floor(V.t*12));cx.beginPath();for(let i=0;i<40;i++){const x=r()*w,y=r()*h;cx.moveTo(x,y);cx.lineTo(x-4,y+11)}cx.stroke()}}
 
-if(IS1A){document.title='Trail Mixture! • ItsDrDan • CHEM 1A';document.querySelector('.hero .badge').textContent='🧭 Course review • ItsDrDan • CHEM 1A';document.querySelector('.subtitle').textContent='Lead a lab cart across '+NS+' chapters of CHEM 1A. Every right answer moves you down the trail.';if(!(window.BANK_SNAPSHOT&&BANK_SNAPSHOT.v1a&&Object.keys(BANK_SNAPSHOT.v1a).length))$('videoPanel').classList.add('hidden')}
+if(IS1A){document.title='Trail Mixture! • ItsDrDan • CHEM 1A';document.querySelector('.hero .badge').textContent='🧭 Course review • ItsDrDan • CHEM 1A';document.querySelector('.subtitle').textContent='Lead a lab cart from the Central Valley up into the High Sierra, across '+NS+' chapters of CHEM 1A. Every right answer moves you down the trail.';if(!(window.BANK_SNAPSHOT&&BANK_SNAPSHOT.v1a&&Object.keys(BANK_SNAPSHOT.v1a).length))$('videoPanel').classList.add('hidden')}
 if(params.get('dsps')==='1'&&!S.easy){S.easy=true;save()}easyApply();$('easyBtn').onclick=easyToggle;$('easyHome').onclick=easyToggle;
 $('storyLog').addEventListener('click',e=>{const b=e.target.closest('[data-replay]');if(b)replay(b.dataset.replay,b)});
 $('crewRow').addEventListener('click',e=>{const s=e.target.closest('[data-c]');if(!s||!T)return;const i=+s.dataset.c;toast(JOBS[i][0]+' '+CREW[i]+', '+JOBS[i][1]+': '+JOBS[i][2]+'.'+(job(i)?'':' Too tired to help right now (needs 50 health).'))});

@@ -2,8 +2,9 @@
 
 Journey-and-supplies review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/trailmixture/
 
-Current version: 1.6
+Current version: 1.7
 
+- v1.7: **the trail is now a Central Valley to High Sierra route** (replaces the old trail). Seven stops renamed (Metric Orchards, Proton Foothills, Spectrum Falls, Ionic Crystal Cave, Mole Grove, Boyle’s Pass, Half-Life Dome), all 15 story lines and the three scene captions rewritten, rivers are the Kaweah, Kings and Merced, new drawn scenery (`orchard`, `foothill`, `grove`, `granite`, `alpenglow`; blossom trees, blue oaks, giant sequoias) and tule fog on the Valley floor that burns off by midday. Stop names are chemistry puns, not official place names. The painted stop and story pictures are still the old ones until ART-BRIEF.md Set 4 is drawn (same file names, so they drop in).
 - v1.6:
   - **🧰 Crew jobs** (`JOBS`, `job(i)`): Bea adds 2 miles to a first-try answer, Moe adds 4 food every 3 first tries in a row, Ty heals the crew 8 at a three-star stop on the Long Trail, and Al adds 1 coin to a first-try trail answer. Each helps only while their own health is 50 or more. Tapping a crew member shows the job.
   - **🔀 Route forks** (`FORKS`, `T.ord`, `so(i)`, `forkSwap`): at two stops on the Long Trail (after Ch 5 and Ch 11 in CHEM 3A; after Ch 4 and Ch 8 in CHEM 1A) the student picks which of the next two chapters comes first. Both get done. `so(i)` is the only way to read the stop at a place on the trail.
@@ -55,7 +56,7 @@ Current version: 1.6
 - v1.0: first version. An original game in the trail-journey genre (its own name, story, art and events).
 
 - `index.html`: the whole game (standalone). Built from `Study Games/game-template.html`; loads the shared `chemparse.v2.js`, `tour.v2.js`, `questionbank/qb.js`, `games/track.js`, `present.js`, `icons.js`, `embed.js` (Canvas height + `ddView`) and `party.v1.js`.
-- Story: Digby the mole pulls a lab cart from Base Camp to Summit Station. One stop per chapter (Metric Meadows, Proton Prairie, … Mole Hill, … Half-Life Hollow), then a mixed climb to the Summit.
+- Story: Digby the mole pulls a lab cart from Base Camp to Summit Station. The route runs from the Central Valley near Fresno through Sequoia and Kings Canyon to Yosemite. One stop per chapter (Metric Orchards, Proton Foothills, … Mole Grove, … Half-Life Dome), then a mixed climb to the Summit.
 - Trips, in learning order:
   - 🎒 **Trail School** (Learn, `?school=1`): 60 miles of easy questions. Nothing can be lost.
   - 🧭 **The Long Trail** (Practice, `?trail=1`): 14 legs of 100 miles, one per chapter, then the 120-mile Summit leg. Saved on the device after every step.
