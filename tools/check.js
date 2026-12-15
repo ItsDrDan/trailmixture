@@ -55,7 +55,7 @@ ok(/html\s*\{[^}]*touch-action\s*:\s*manipulation/.test(html), 'CSS has html{tou
 const steps = (html.match(/const TOUR_STEPS=\[([\s\S]*?)\];/) || [])[1] || '';
 const targets = [...steps.matchAll(/\['#([\w-]+)'/g)].map(m => m[1]);
 for (const t of targets) ok(html.includes('id="' + t + '"') || /^m-(school|daily|trail|hike|detour|exam|summit)$/.test(t), 'tour target #' + t + ' is not in the page');
-for (const t of ['m-school', 'm-daily', 'm-trail', 'm-hike', 'm-detour', 'm-exam', 'm-summit', 'easyHome', 'easyBtn', 'statBar', 'crewRow', 'paceRow', 'btnRow', 'sndBtn', 'campBtn', 'journey', 'boardPanel', 'refPanel']) ok(targets.includes(t), 'the tour covers #' + t);
+for (const t of ['m-school', 'm-daily', 'm-trail', 'm-hike', 'm-detour', 'sky','m-exam', 'm-summit', 'easyHome', 'easyBtn', 'statBar', 'crewRow', 'paceRow', 'btnRow', 'sndBtn', 'campBtn', 'journey', 'boardPanel', 'refPanel']) ok(targets.includes(t), 'the tour covers #' + t);
 ok(!/scrollIntoView\s*\(/.test(game), 'never call scrollIntoView (use ddView)');
 ok(!/\(\?<[=!]/.test(game), 'no regex lookbehind (old iOS Safari)');
 ok(/questionbank\/qb\.js/.test(html), 'loads the shared question bank (qb.js)');
@@ -70,7 +70,9 @@ for (const s of ['methods.v1.js', 'gen.js', 'namefilter.js']) ok(html.includes(s
 ok(/tmboards/.test(game) && !/mwboards/.test(game), 'the class board must use its own tmboards path');
 ok(/trailmixture-proof-1/.test(game), 'the proof-of-practice code needs its own check word');
 ok((snap.i1a || []).length === 55 && Object.keys(snap.v1a || {}).length >= 11, 'the offline copy needs 55 CHEM 1A items and a video for each 1A chapter (run tools/build-snapshot.js)');
-for (const s of ['function drawCut', 'function playCut', 'function easyApply', 'function thermSvg', 'function rulerSvg', 'function balSvg', 'id="storyLog"', 'id="examBox"']) ok(html.includes(s), 'missing piece: ' + s);
+for (const s of ['function drawCut', 'function playCut', 'function easyApply', 'function thermSvg', 'function rulerSvg', 'function balSvg', 'id="storyLog"', 'id="examBox"', 'function drawCrew', 'function drawFx', 'function cutSnd', 'function replay(', 'function renderShelf', 'id="shelf"']) ok(html.includes(s), 'missing piece: ' + s);
+// v1.4: every stop (both courses) has a souvenir
+{ const sv = /const SOUV=\{([\s\S]*?)\};/.exec(html); ok(!!sv, 'SOUV table found'); for (const n of new Set(STOPS.concat(STOPS1A).map(s => s.name))) ok(sv && sv[1].includes("'" + n + "':"), 'souvenir for ' + n); }
 { const names = (game.match(/const STORY=\{[\s\S]*?\};/) || [''])[0]; for (const C of [false, true]) for (const s of grab('STOPS', ';', C)) ok(names.includes("'" + s.name + "'"), 'no story line for the stop ' + s.name); }
 for (const k of (game.match(/const EVENT_ART=\[([^\]]*)\]/) || ['', ''])[1].split(',').map(x => x.replace(/['\s]/g, '')).filter(Boolean)) ok(fs.existsSync(path.join(ROOT, 'assets', 'event-' + k + '.webp')), 'EVENT_ART lists ' + k + ' but assets/event-' + k + '.webp is missing');
 ok(Object.keys(EVENTS).length >= 23, 'expected 23 or more events');

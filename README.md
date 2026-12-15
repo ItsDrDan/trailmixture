@@ -2,8 +2,14 @@
 
 Journey-and-supplies review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/trailmixture/
 
-Current version: 1.3
+Current version: 1.4
 
+- v1.4:
+  - **The crew on screen** (`drawCrew`): Bea, Moe, Ty and Al walk behind the cart in the trail scene and the cutscenes. A crew member under 25 health rides in the cart. Drawn in code; no pictures needed.
+  - **🎞 Event animations** (`fxStart`, `drawFx`): a 2 to 3 second moment on the trail scene for 21 events and the river crossing (a wheel bouncing away, lightning, bees, raccoon eyes at night, fog, a mudslide, a market stall, shooting stars and so on). Nothing waits on them, and reduced motion or Support mode skips them.
+  - **🔊 Scene sounds** (`CUT_SND`, `cutSnd`, `FX_SND`): a dawn tune and birds, crickets and a crackling fire at the night camp, firework pops at the summit, and short sounds for eight events. Made in code, and only when sound is on.
+  - **▶ Replay** (`replay`): each scene under 📖 Story so far in the Trail Journal has a Replay button that plays it on a small canvas in place.
+  - **🎒 Trail souvenirs** (`SOUV`, `renderShelf`): one per stop for reaching it with three stars on any trip except Trail School, plus the Summit flag for a three-star Summit Climb. They sit on a shelf in the Trail Journal, and collecting all of them earns the Collector badge. They read `S.stars` and `S.summit`, so stars earned before v1.4 count.
 - v1.3:
   - **🎬 Animated cutscenes** on the Long Trail, drawn in code on the trail canvas (`drawCut`, `CUTS`, `STORY`): leaving Base Camp, rolling into each stop, the halfway night camp, and Summit Station with fireworks. Each plays once (`S.cuts`), can be skipped, and its text is kept under **📖 Story so far** in the Trail Journal. With reduced motion or Support mode the last frame is shown still with all the text.
   - **📝 Exam Prep Trail**: the student picks the chapters on the next exam (or all of them). 100 miles, the same share of questions from each chapter. Link: `?exam=1.2.3`.
