@@ -385,7 +385,7 @@ function buildHome(){const fresh=!J.xp&&!J.correct&&!S.school,t=S.trip;
  $('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='hike'){hikeOpen=!hikeOpen;buildHome();if(hikeOpen&&window.ddView)ddView.reveal($('hikeBox'),{block:'start'});return}
   if(m==='trail')return startTrip('trail',0,!!S.trip);startTrip(m)});
  $('hikeBox').classList.toggle('hidden',!hikeOpen);
- $('hikeGrid').innerHTML=STOPS.map(s=>`<button type="button" id="h-${s.ch}" data-ch="${s.ch}"><img src="assets/stop-${s.ch}.webp" alt="" width="46" height="46" loading="lazy" onerror="this.remove()"><span>Ch ${s.ch} · ${esc(s.name)}</span><span class="st" aria-label="${S.stars[s.ch]||0} of 3 stars">${starStr(S.stars[s.ch]||0)}</span><small>${esc(s.title)}</small></button>`).join('');
+ $('hikeGrid').innerHTML=STOPS.map(s=>`<button type="button" id="h-${s.ch}" data-ch="${s.ch}"><img src="assets/stop-${s.ch}.webp" alt="" width="46" height="46" onerror="this.remove()"><span>Ch ${s.ch} · ${esc(s.name)}</span><span class="st" aria-label="${S.stars[s.ch]||0} of 3 stars">${starStr(S.stars[s.ch]||0)}</span><small>${esc(s.title)}</small></button>`).join('');
  $('hikeGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>startTrip('hike',+b.dataset.ch));
  $('newTrail').classList.toggle('hidden',!S.trip);$('newTrail').textContent='Start the Long Trail over'}
 {let armed=0;$('newTrail').onclick=()=>{const b=$('newTrail');if(!armed){b.textContent='Tap again to start over at Base Camp';armed=setTimeout(()=>{armed=0;b.textContent='Start the Long Trail over'},4000);return}clearTimeout(armed);armed=0;S.trip=null;save();buildHome();toast('The Long Trail is back at Base Camp.')}}
