@@ -36,6 +36,7 @@
 <script src="https://itsdrdan.github.io/games/brand/embed.js" defer></script>
 <script src="https://itsdrdan.github.io/games/brand/party.v1.js" defer></script>
 <script src="https://itsdrdan.github.io/finalexam/assets/namefilter.js" defer></script><!-- shared nickname filter (cgBadName), used by the class board -->
+<script src="https://itsdrdan.github.io/games/brand/richbox.v1.js"></script><!-- shared rich answer box (ddRich): ^ superscript, _ subscript as you type -->
 <script src="https://itsdrdan.github.io/games/brand/methods.v1.js" defer></script><!-- shared "How we solve it in class" method cards (ddMethod), CHEM 3A -->
 <script src="https://itsdrdan.github.io/finalexam/assets/gen.js" defer></script><!-- shared new-numbers calculation templates (FBGEN); needs chemparse above -->
 <style>
@@ -117,6 +118,7 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 .opt.wrong{border-color:#d9776f;background:#fdeeed;opacity:.75}.opt.wrong .L{background:#d9776f;color:#fff}
 .numrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .ansin{flex:1;min-width:180px;min-height:54px;font-size:20px;font-weight:700;border:2px solid #9fb6c8;border-radius:14px;padding:8px 14px}
+.ansin.rich{display:inline-block;flex:1 1 180px;max-width:100%;padding:11px 14px;background:#fff;color:#1d2430;line-height:1.4;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;outline:none;cursor:text;-webkit-user-select:text;user-select:text}.ansin.rich:focus{border-color:#2f7d5c;box-shadow:0 0 0 3px #2f7d5c33}.ansin.rich:empty::before{content:attr(data-ph);color:#8a90a8;font-weight:600}.ansin.rich[contenteditable=false]{background:#f1f2f6;color:#4a5170}.ansin.rich sup,.ansin.rich sub{font-size:.72em;line-height:0}
 .unit{font-size:18px;font-weight:800}
 .tip{font-size:13px;color:var(--muted);margin:4px 2px}
 .btnrow{margin-top:14px}
@@ -212,6 +214,7 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 <section class="card panel" id="howPanel" hidden aria-label="How to play"><div class="phead"><h2>❓ How to play</h2><button type="button" class="dd-btn-quiet" data-close>✕ Close</button></div><ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Pick a trip</span></li><li><i>2</i><span>Answer to <b>move the cart</b></span></li><li><i>3</i><span>Watch <b>food</b> and <b>health</b></span></li></ol><ul class="tips">
  <li>New here? Start with <b>Trail School</b>. Nothing can be lost there.</li>
  <li>Right on the first try moves the cart farthest. There is no timer.</li>
+ <li>Typing an answer? <b>^</b> makes a superscript and <b>_</b> a subscript (10^23, H_2O).</li>
  <li><b>💡 Hint</b> is free. <b>👀 Show answer</b> still moves you a little.</li>
  <li>Nobody is ever out of the game. Trouble only costs days.</li></ul></section>
 <section class="card panel" id="setPanel" hidden aria-label="Settings"><div class="phead"><h2>⚙️ Settings</h2><button type="button" class="dd-btn-quiet" data-close>✕ Close</button></div><div class="srow"><div><b>♿ Support mode</b><small>Larger text, a Read aloud button, no motion, and a gentle trail where trouble never costs food or health.</small></div><button type="button" class="sw" id="easyHome" aria-pressed="false">Off</button></div><div class="srow"><div><b>🔊 Sound and music</b><small>Trail sounds and the camp tune.</small></div><button type="button" class="sw" id="sndSet" aria-pressed="false">Off</button></div></section>
@@ -833,7 +836,8 @@ function askQ(use,q0){const q=q0||draw(use);Object.assign(state,{q,use,sel:null,
  const coach=T.kind==='school'&&use==='travel'&&T.tot===0?'<div class="coach">🎒 Tap an answer, then <b>Check Answer</b>. Right on the first try rolls the cart 20 miles.</div>':'';
  hush();$('qPrompt').innerHTML=`${S.easy&&canSay()?'<button type="button" class="saybtn" id="sayBtn">🔊 Read aloud</button>':''}${chip}${coach}<div class="prompt bank">${q.prompt}</div>`;if($('sayBtn'))$('sayBtn').onclick=sayQ;
  if(q.type==='mc')$('qArea').innerHTML=`<div class="options">${q.opts.map((o,i)=>`<button type="button" class="opt" aria-pressed="false" data-i="${i}"><span class="L" aria-hidden="true">${i+1}</span><span class="bank">${o.html}</span></button>`).join('')}</div>`;
- else $('qArea').innerHTML=`<div class="numrow"><input id="ansIn" class="ansin" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="${q.type==='number'?(q.raw.sigfigs?q.raw.sigfigs+' sig figs, e.g. 2.5E-3':'e.g. 2.5E-3'):'Type your answer'}"><span class="unit bank">${q.unit}</span></div><p class="tip">${q.type==='number'?'Scientific notation: type 6.02E23.':'Type your answer.'}${q.raw.sigfigs?` Use <b>${q.raw.sigfigs} significant figures</b>.`:''}</p>`;
+ else $('qArea').innerHTML=`<div class="numrow"><div id="ansIn" class="ansin rich" contenteditable="true" role="textbox" aria-multiline="false" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer. Type ^ for a superscript and _ for a subscript." data-ph="${q.type==='number'?(q.raw.sigfigs?q.raw.sigfigs+' sig figs, e.g. 2.5E-3':'e.g. 2.5E-3'):'Type your answer'}"></div><span class="unit bank">${q.unit}</span></div><p class="tip"><b>^</b> makes a superscript and <b>_</b> a subscript: 10^23 → 10<sup>23</sup>, H_2O → H<sub>2</sub>O. ${q.type==='number'?'Scientific notation: type 6.02E23.':'Type your answer.'}${q.raw.sigfigs?` Use <b>${q.raw.sigfigs} significant figures</b>.`:''}</p>`;
+ if($('ansIn'))richBox($('ansIn'));
  $('qArea').querySelectorAll('.opt').forEach(b=>b.onclick=()=>choosePick(+b.dataset.i));video();stats()}
 function choosePick(i){if(state.done||!state.q)return;const b=$('qArea').querySelector(`.opt[data-i="${i}"]`);if(!b||b.disabled)return;state.sel=i;
  $('qArea').querySelectorAll('.opt').forEach(x=>{x.classList.toggle('sel',x===b);x.setAttribute('aria-pressed',x===b)})}
@@ -1084,6 +1088,12 @@ function onNext(){if(!T)return;if(CUT)return endCut();if(T.phase==='err')return 
   if(T.fin||lastLeg())return goHome();return depart()}
  nextTurn();goTop();setTimeout(()=>{const f=$('ansIn')||$('qArea').querySelector('.opt');if(f&&view==='trail')f.focus({preventScroll:true})},300)}
 
+/* ✍️ Rich answer box: the shared games/brand/richbox.v1.js (ddRich) turns ^ into a superscript and _ into a subscript as the student types.
+   box.value gives what the checker reads: ^ is kept (10^23, PO4^3-), _ is dropped (H_2O is read as H2O).
+   If the shared file did not load, the box still works as plain text. */
+function richBox(el){if(el.richOn)return;el.richOn=1;if(window.ddRich)return ddRich.box(el);
+ Object.defineProperty(el,'value',{configurable:true,get(){return (el.textContent||'').replace(/[\n\r\u200b]/g,'').replace(/_/g,'')},set(v){el.textContent=v==null?'':String(v)}});
+ Object.defineProperty(el,'disabled',{configurable:true,get(){return el.getAttribute('contenteditable')==='false'},set(v){el.setAttribute('contenteditable',v?'false':'true');if(v)el.blur()}})}
 /* matched video: the first lesson of the chapter you are in */
 function video(force){const ch=force||(view==='trail'&&T?(state.q&&state.q.ch)||leg().ch:0),VID=(window.BANK_SNAPSHOT&&BANK_SNAPSHOT[IS1A?'v1a':'videos'])||{},v=VID[ch]||(IS1A?VID[Object.keys(VID)[0]]:null);
  const src=v?`https://www.youtube.com/embed/${v[0]}?rel=0`:`https://www.youtube.com/embed/videoseries?list=${PLAYLIST}&rel=0`;
@@ -1105,7 +1115,8 @@ $('journey').addEventListener('toggle',()=>{if($('journey').open)loadSkills()});
 $('boardPanel').addEventListener('toggle',()=>{if(!$('boardPanel').open)return;if(LB.teach)teachLoad();else if(S.lb.c)lbSync(false);renderBoard()});
 /* keyboard: 1–5 picks an answer, Enter checks (or goes on once answered) */
 document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||view!=='trail'||!T)return;const t=e.target.tagName;
- if(t==='INPUT'){if(e.key==='Enter'&&e.target.id==='ansIn'){e.preventDefault();state.done?onNext():check()}return}
+ if(e.target.id==='ansIn'){if(e.key==='Enter'){e.preventDefault();state.done?onNext():check()}return}
+ if(t==='INPUT')return;
  if(t==='TEXTAREA'||t==='SELECT'||e.target.isContentEditable)return;
  if(/^[1-9]$/.test(e.key)&&state.q&&!state.done&&state.q.type==='mc'&&e.key<=state.q.opts.length){choosePick(e.key-1);return}
  if(e.key==='Enter'&&!/^(BUTTON|SUMMARY|A)$/.test(t)&&CUT){e.preventDefault();return endCut()}

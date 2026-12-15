@@ -2,8 +2,9 @@
 
 Journey-and-supplies review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/trailmixture/
 
-Current version: 1.16
+Current version: 1.17
 
+- v1.17: **Rich answer box.** Typed answers format as the student types: `^` makes a superscript and `_` a subscript (10^23, H_2O), from the shared file `games/brand/richbox.v1.js` (`ddRich`, the same box as Mole-ky Way!). The checker reads the same text as before (`^` kept, `_` dropped). If the shared file did not load, the box works as plain text.
 - v1.16: Set 6 art in (10 pictures): a second far painting for each of the five regions (`bg-*-2.webp`), a night ridge for the night cutscene (`bg-night.webp`) and painted roadside pine, tree, rock and reeds (`prop-*.webp`). The slots from v1.14 are now filled; no other change.
 - v1.15: **New top row.** 🧭 Tour, ❓ How to play and ⚙️ Settings replace the steps strip and More tips (same design as Mole-ky Way!). Settings holds ♿ Support mode and sound and music; the two small buttons on the trail screen still work. The tour points at the two new buttons.
 - v1.14:
