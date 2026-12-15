@@ -1,0 +1,28 @@
+# Trail Mixture! (CHEM 3A trail-journey review)
+
+Journey-and-supplies review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/trailmixture/
+
+Current version: 1.0
+
+- v1.0: first version. An original game in the trail-journey genre (its own name, story, art and events).
+
+- `index.html`: the whole game (standalone). Built from `Study Games/game-template.html`; loads the shared `chemparse.v2.js`, `tour.v2.js`, `questionbank/qb.js`, `games/track.js`, `present.js`, `icons.js`, `embed.js` (Canvas height + `ddView`) and `party.v1.js`.
+- Story: Digby the mole pulls a lab cart from Base Camp to Summit Station. One stop per chapter (Metric Meadows, Proton Prairie, … Mole Hill, … Half-Life Hollow), then a mixed climb to the Summit.
+- Trips, in learning order:
+  - 🎒 **Trail School** (Learn, `?school=1`): 60 miles of easy questions. Nothing can be lost.
+  - 🧭 **The Long Trail** (Practice, `?trail=1`): 14 legs of 100 miles, one per chapter, then the 120-mile Summit leg. Saved on the device after every step.
+  - 🥾 **Day Hike** (Practice, `?ch=6`): one chapter, picked by the student.
+  - ⛰ **Summit Climb** (Test yourself, `?summit=1`): 120 miles of Final Boss 3A questions from the whole course.
+- Rules (also in the 📜 Trail rules panel):
+  - Each answer is one day. Right on the first try rolls the cart 20 miles, a later try 12, 👀 Show answer 6. First try earns 3 coins, a later try 1.
+  - Pace: Easy (20% fewer miles, +2 health a day), Steady (−1 health a day), Push (25% more miles, −5 health a day).
+  - The crew eats 5 food a day. With no food, health drops 10 a day and a forage question is offered. At 0 health the crew camps 3 days and comes back at 50.
+  - **No timer and no game over.** Trouble costs days, never the game.
+  - Trail events (`EVENTS`): cracked wheel, storm, berry patch, fever, trader, shortcut, spilled crate, spring, fog, tunnel, raccoons, stew. Many offer "answer a question": right on the first try gets the best result.
+  - Rivers (`RIVERS`, Long Trail only, at the start of legs 4, 8, 11 and 14): float (answer a question), ferry (5 coins) or wade (free, 50% risk).
+  - Stops: buy 20 food (5 coins) or a spare part (6 coins), rest a day (+20 health), or forage once (3 review questions, +8 food for each first-try answer). Stars for the chapter come from first-try answers (85% = 3, 60% = 2).
+  - Long Trail finish: 90 days or fewer = 3 stars, 115 or fewer = 2.
+- Questions: none are written here. They come live from the shared question bank (`QB.get` by chapter; Final Boss 3A for Trail School and the Summit), with the bank's hints, explanations and per-choice reasons. The loader (`usable/pool/choose/prep/answerHTML/qver`) is the one from Mole-ky Way!. `BANK_SNAPSHOT` in the page is a small offline copy written by `tools/build-snapshot.js`.
+- Stats (`track.js`): one record per question; modes Trail School, Long Trail, Day Hike, Summit Climb; bank items send their id, first pick and key.
+- Tour: `ddTour.init({id:'trailmixture', …})`. Home steps show on the home screen; trip steps (supplies, pace, answer row) show when 🧭 Tour is tapped during a trip.
+- Check: `~/.local/node/bin/node tools/check.js` (scripts parse, 14 stops, events well formed, snapshot, tour wiring, no scrollIntoView, no regex lookbehind).

@@ -1,0 +1,58 @@
+#!/usr/bin/env node
+/* Trail Mixture! static check (no browser, no network).  Usage: ~/.local/node/bin/node tools/check.js
+   Checks: the page's scripts parse; 14 stops, one per CHEM 3A chapter, in order, each with scenery that exists;
+   every event choice is well formed; the offline snapshot has at least 5 good multiple-choice items and a video for
+   every chapter; the tour is wired the way catalog/tools/check-tours.js wants and every tour target exists;
+   the page never calls scrollIntoView (ddView only) and uses no regex lookbehind (old iOS). */
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..'), file = fs.readdirSync(ROOT).filter(f => /^(index|trail-mixture-game-v\d+)\.html$/.test(f)).sort().pop();
+const html = fs.readFileSync(path.join(ROOT, file), 'utf8'); let bad = 0;
+const ok = (c, m) => { if (!c) { bad++; console.log('FAIL  ' + m); } };
+const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+ok(scripts.length === 2, 'expected 2 inline scripts, found ' + scripts.length);
+scripts.forEach((s, i) => { try { new Function(s); } catch (e) { ok(false, 'script ' + i + ' does not parse: ' + e.message); } });
+const win = {}; try { new Function('window', scripts[0])(win); } catch (e) { ok(false, 'snapshot script throws: ' + e.message); }
+const snap = win.BANK_SNAPSHOT || { items: [], videos: {} };
+const game = scripts[1] || '';
+const grab = (name, end) => { const m = game.match(new RegExp('const ' + name + '=([\\s\\S]*?)' + end)); try { return m ? new Function('return ' + m[1])() : null; } catch (e) { return null; } };
+const STOPS = grab('STOPS', ';\\nconst SUMMIT') || [], BIO = grab('BIO', ';\\nconst sky') || {}, EVENTS = grab('EVENTS', ';\\nconst RANDOM_EVENTS') || {}, RANDOM = grab('RANDOM_EVENTS', ';\\n') || [], RIVERS = grab('RIVERS', ';') || {};
+ok(STOPS.length === 14 && STOPS.every((s, i) => s.ch === i + 1), 'STOPS must list chapters 1 to 14 in order (found ' + STOPS.map(s => s.ch).join(',') + ')');
+ok(new Set(STOPS.map(s => s.name)).size === 14, 'stop names must be different');
+for (const s of STOPS) ok(BIO[s.bio] && BIO[s.bio].length === 7, 'stop ' + s.name + ': scenery "' + s.bio + '" is not in BIO');
+ok(BIO.peak && BIO.meadow, 'BIO needs peak (Summit) and meadow (Trail School)');
+ok(Object.keys(RIVERS).length === 4 && Object.keys(RIVERS).every(k => +k >= 1 && +k <= 13), 'RIVERS: 4 rivers on legs 1 to 13');
+ok(RANDOM.length >= 8 && RANDOM.every(id => EVENTS[id]), 'every RANDOM_EVENTS id is in EVENTS');
+ok(EVENTS.hungry && EVENTS.berries, 'EVENTS needs hungry (empty food crate) and berries (Trail School)');
+const FX = ['food', 'health', 'parts', 'coins', 'miles', 'day'];
+for (const [id, ev] of Object.entries(EVENTS)) {
+  ok(ev.ic && ev.t && Array.isArray(ev.o) && ev.o.length >= 1 && ev.o.length <= 3, 'event ' + id + ': icon, text and 1 to 3 choices');
+  ok(ev.o.some(o => !o.need), 'event ' + id + ': at least one choice must always be possible');
+  for (const o of ev.o || []) {
+    const outs = o.solve ? [o.win, o.lose] : [o];
+    ok(o.l && outs.every(r => r && r.m && r.fx && Object.keys(r.fx).every(k => FX.includes(k) && Number.isFinite(r.fx[k]))), 'event ' + id + ' choice "' + o.l + '": needs a message and known fx keys');
+    if (o.need) ok(['parts', 'c5', 'c6'].includes(o.need), 'event ' + id + ': unknown need ' + o.need);
+  }
+}
+for (let ch = 1; ch <= 14; ch++) {
+  const it = snap.items.filter(q => q.chapters.includes('3A-' + ch));
+  ok(it.length >= 5, 'snapshot: chapter ' + ch + ' has ' + it.length + ' items (need 5)');
+  ok(snap.videos[ch] && /^[\w-]{11}$/.test(snap.videos[ch][0]), 'snapshot: chapter ' + ch + ' has no video');
+}
+for (const q of snap.items) {
+  ok(q.type === 'mc' && q.choices.length === 4 && new Set(q.choices).size === 4 && q.choices.includes(q.answer), q.id + ': choices/answer');
+  ok(q.hint && q.explain && Array.isArray(q.why) && q.why.length === 4 && q.why[q.choices.indexOf(q.answer)] === '' && q.why.filter(Boolean).length === 3, q.id + ': hint, explanation and a reason for each wrong choice');
+  if (q.html && q.html.choices) ok(q.html.choices.length === 4 && q.html.why.length === 4, q.id + ': html choices line up');
+}
+ok(/<script[^>]+src="[^"]*tour\.v2\.js"/.test(html), 'loads tour.v2.js');
+ok(/ddTour\.init\(\s*\{\s*id\s*:\s*'trailmixture'\s*,\s*button\s*:\s*'#tourSlot'\s*,\s*steps\s*:/.test(html) && /id="tourSlot"/.test(html), "ddTour.init({id:'trailmixture', button:'#tourSlot', steps})");
+ok(/html\s*\{[^}]*touch-action\s*:\s*manipulation/.test(html), 'CSS has html{touch-action:manipulation}');
+const steps = (html.match(/const TOUR_STEPS=\[([\s\S]*?)\];/) || [])[1] || '';
+const targets = [...steps.matchAll(/\['#([\w-]+)'/g)].map(m => m[1]);
+for (const t of targets) ok(html.includes('id="' + t + '"') || /^m-(school|trail|hike|summit)$/.test(t), 'tour target #' + t + ' is not in the page');
+for (const t of ['m-school', 'm-trail', 'm-hike', 'm-summit', 'statBar', 'paceRow', 'btnRow', 'campBtn', 'journey', 'refPanel']) ok(targets.includes(t), 'the tour covers #' + t);
+ok(!/scrollIntoView\s*\(/.test(game), 'never call scrollIntoView (use ddView)');
+ok(!/\(\?<[=!]/.test(game), 'no regex lookbehind (old iOS Safari)');
+ok(/questionbank\/qb\.js/.test(html), 'loads the shared question bank (qb.js)');
+for (const k of ['school', 'trail', 'hike', 'summit']) ok(new RegExp(k + ":'[^']+'").test((html.match(/const KIND=\{[^}]+\}/) || [''])[0]), 'trip kind ' + k + ' needs a stats name (KIND)');
+console.log(bad ? `${bad} problem(s) in ${file}` : `OK · ${file}: 14 stops, ${Object.keys(EVENTS).length} events, ${snap.items.length} snapshot items, ${Object.keys(snap.videos).length} videos, tour wired`);
+process.exit(bad ? 1 : 0);
