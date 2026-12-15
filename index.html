@@ -189,6 +189,12 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
  .toprow h2{font-size:21px}.prompt{font-size:18px}.scene{height:118px;margin:8px 0 6px}.pace{margin:6px 0 0}.pace button{font-size:13.5px}.stat b{font-size:18px}.stat small{font-size:10.5px}.event b{font-size:17px}.event .ic{font-size:34px}}
 @media(max-width:380px){.store{grid-template-columns:1fr}.stat small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}.topbar button{min-height:44px}.topbar [aria-expanded=true]{background:#e9ecff;border-color:#9aa5e8}
+@media(max-width:700px){.topbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.topbar #tourSlot{display:flex}.topbar #tourSlot>*{flex:1;margin:0}.topbar button{padding-left:6px;padding-right:6px;font-size:14.5px;white-space:nowrap}}
+.panel{margin-top:10px}.panel[hidden]{display:none}.phead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}.phead h2{margin:0;font-size:21px;font-weight:900}.phead button{min-height:44px}
+.panel .tips{margin:10px 0 0;padding-left:20px}.panel .tips li{margin:5px 0;line-height:1.4}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #e8e6dc}.srow b{display:block;font-weight:800}.srow small{display:block;color:#5b6470;font-size:13.5px;line-height:1.35;margin-top:2px}
+.sw{flex:0 0 auto;min-width:88px;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #cfd3e6;background:#eef0f7;color:#4a5170;font:inherit;font-weight:800;cursor:pointer}.sw[aria-pressed=true]{background:#e3f5e7;border-color:#6fb07f;color:#1f6b35}
 </style>
 <!-- shared brand sheet: colors, fonts and the button + directions standard. Load it AFTER this page's own <style>. -->
 <link rel="stylesheet" href="https://itsdrdan.github.io/games/brand/itsdrdan.css">
@@ -202,12 +208,13 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 </div>
 <div class="logo" aria-hidden="true"><img src="assets/logo.webp" alt="" width="104" height="104" onerror="this.hidden=true;this.nextElementSibling.removeAttribute('hidden')"><svg viewBox="0 0 96 96" hidden><circle cx="48" cy="48" r="46" fill="#eaf5fd" stroke="#b8d4ea" stroke-width="3"/><path d="M6 66q20-16 42-8t42-6v20a46 46 0 0 1-84 0z" fill="#bfe3b4"/><path d="M8 72h80" stroke="#d9c7a0" stroke-width="7" stroke-linecap="round"/><path d="M30 34h7v9l7 13H23l7-13z" fill="#fff" stroke="#3f94c9" stroke-width="2.2" stroke-linejoin="round"/><path d="M26.500 51h14l3 5H23z" fill="#8fd8c8"/><rect x="18" y="56" width="34" height="9" rx="2.5" fill="#c98a4b" stroke="#8a5a2b" stroke-width="2"/><circle cx="26" cy="68" r="6" fill="#fff" stroke="#5b4636" stroke-width="2.5"/><circle cx="45" cy="68" r="6" fill="#fff" stroke="#5b4636" stroke-width="2.5"/><path d="M52 60h9" stroke="#5b4636" stroke-width="2"/><ellipse cx="68" cy="65" rx="10" ry="7" fill="#7a6a5d"/><circle cx="77" cy="62" r="5.5" fill="#7a6a5d"/><circle cx="82.500" cy="63" r="2" fill="#f2a6a0"/><circle cx="78" cy="60.500" r="1" fill="#22313b"/><path d="M72 58a6 5 0 0 1 9-2z" fill="#f7c968"/><path d="M19 56V26l10 4-10 4" fill="#e0675a" stroke="#e0675a" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
 </section>
-<ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Pick a trip</span></li><li><i>2</i><span>Answer to <b>move the cart</b></span></li><li><i>3</i><span>Watch <b>food</b> and <b>health</b></span></li></ol>
-<div class="dd-help"><span id="tourSlot"></span><details class="dd-tips"><summary>More tips</summary><ul>
+<div class="topbar"><span id="tourSlot"></span><button type="button" class="dd-btn-quiet" id="howBtn" aria-expanded="false" aria-controls="howPanel">❓ How to play</button><button type="button" class="dd-btn-quiet" id="setBtn" aria-expanded="false" aria-controls="setPanel">⚙️ Settings</button></div>
+<section class="card panel" id="howPanel" hidden aria-label="How to play"><div class="phead"><h2>❓ How to play</h2><button type="button" class="dd-btn-quiet" data-close>✕ Close</button></div><ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Pick a trip</span></li><li><i>2</i><span>Answer to <b>move the cart</b></span></li><li><i>3</i><span>Watch <b>food</b> and <b>health</b></span></li></ol><ul class="tips">
  <li>New here? Start with <b>Trail School</b>. Nothing can be lost there.</li>
  <li>Right on the first try moves the cart farthest. There is no timer.</li>
  <li><b>💡 Hint</b> is free. <b>👀 Show answer</b> still moves you a little.</li>
- <li>Nobody is ever out of the game. Trouble only costs days.</li></ul></details></div>
+ <li>Nobody is ever out of the game. Trouble only costs days.</li></ul></section>
+<section class="card panel" id="setPanel" hidden aria-label="Settings"><div class="phead"><h2>⚙️ Settings</h2><button type="button" class="dd-btn-quiet" data-close>✕ Close</button></div><div class="srow"><div><b>♿ Support mode</b><small>Larger text, a Read aloud button, no motion, and a gentle trail where trouble never costs food or health.</small></div><button type="button" class="sw" id="easyHome" aria-pressed="false">Off</button></div><div class="srow"><div><b>🔊 Sound and music</b><small>Trail sounds and the camp tune.</small></div><button type="button" class="sw" id="sndSet" aria-pressed="false">Off</button></div></section>
 <div class="main">
 <section id="homeCard">
  <div id="goalLine"></div>
@@ -216,7 +223,6 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
  <div class="card hidden" id="hikeBox"><h3>🥾 Day Hike: pick a chapter</h3><div class="hikes" id="hikeGrid"></div></div>
  <div class="card exbox hidden" id="examBox"><h3>📝 Exam Prep Trail: pick your chapters</h3><p>Which chapters are on your next exam?</p><button type="button" class="dd-btn-quiet" id="examAll">🎓 Final exam: all chapters</button><div class="chs" id="examChs"></div><button type="button" class="dd-btn" id="examGo">Start the trail →</button></div>
  <button type="button" class="dd-btn-quiet hidden" id="newTrail">Start the Long Trail over</button>
- <button type="button" class="dd-btn-quiet" id="easyHome" aria-pressed="false" style="margin-top:12px">♿ Support mode: off</button>
  <p class="tip" id="courseSwitch" style="margin-top:12px"></p>
 </section>
 <section class="card hidden" id="practice">
@@ -401,7 +407,8 @@ const TOUR_STEPS=[
  ['#m-school','New here? Start with Trail School: a short practice trip where nothing can be lost.'],
  ['#m-daily','Daily Trail: one short leg a day, on a new chapter each day. It opens with one question you missed before. Come back every day to build a streak.'],
  ['#m-trail','The Long Trail crosses all '+NS+' CHEM '+COURSE+' chapters, from the Central Valley up to Summit Station. It saves your place, so you can stop any time.'],
- ['#easyHome','♿ Support mode: larger text, a Read aloud button, no motion, and a gentle trail where trouble never costs food or health.'],
+ ['#howBtn','How to play: the three steps and a few tips, any time you need them.'],
+ ['#setBtn','Settings: turn on ♿ Support mode (larger text, a Read aloud button, no motion, and a gentle trail where trouble never costs food or health) and the sound and music.'],
  ['#m-hike','Studying one chapter? Day Hike lets you pick it.'],
  ['#m-detour','Weak-Spot Detour builds a short trip from the chapters you miss most. It opens after you have taken a trip.'],
  ['#m-exam','Exam Prep Trail: pick the chapters on your next exam, and the trail asks only those.'],
@@ -444,7 +451,7 @@ function sayQ(){const q=state.q,b=$('sayBtn');if(!q||!canSay())return;if(speechS
  let t=strip(q.prompt);t+=/[.?!:]$/.test(t)?' ':'. ';if(q.type==='mc')q.opts.forEach((o,i)=>{t+='Choice '+(i+1)+': '+strip(o.html)+'. '});else t+='Type your answer'+(q.unit?' in '+strip(q.unit):'')+'.';
  try{const u=new SpeechSynthesisUtterance(t);u.rate=.92;u.lang='en-US';u.onend=u.onerror=()=>{const x=$('sayBtn');if(x)x.textContent='🔊 Read aloud'};speechSynthesis.cancel();speechSynthesis.speak(u);if(b)b.textContent='⏹ Stop reading'}catch(e){}}
 const gentle=()=>!!T&&(T.kind==='school'||!!S.easy);   /* trips where trouble costs no food or health */
-function easyApply(){RM=RM0||!!S.easy;try{if(CUT&&RM)CUT.t=CUT.c.dur}catch(e){}document.body.classList.toggle('big',!!S.easy);const a=$('easyBtn'),b=$('easyHome');if(a)a.setAttribute('aria-pressed',!!S.easy);if(b){b.setAttribute('aria-pressed',!!S.easy);b.textContent='♿ Support mode: '+(S.easy?'on':'off')}}
+function easyApply(){RM=RM0||!!S.easy;try{if(CUT&&RM)CUT.t=CUT.c.dur}catch(e){}document.body.classList.toggle('big',!!S.easy);const a=$('easyBtn'),b=$('easyHome');if(a)a.setAttribute('aria-pressed',!!S.easy);if(b){b.setAttribute('aria-pressed',!!S.easy);b.textContent=S.easy?'On':'Off';b.setAttribute('aria-label','Support mode: '+(S.easy?'on':'off'))}}
 function easyToggle(){S.easy=!S.easy;if(!S.easy)hush();save();easyApply();if(view==='trail'&&T&&state.q&&!state.done){const b=$('sayBtn');if(S.easy&&!b&&canSay()){$('qPrompt').insertAdjacentHTML('afterbegin','<button type="button" class="saybtn" id="sayBtn">🔊 Read aloud</button>');$('sayBtn').onclick=sayQ}else if(!S.easy&&b)b.remove()}
  toast(S.easy?'Support on: larger text, Read aloud, less motion, and trouble on the trail costs no food or health.':'Support off.')}
 function confetti(){if(RM)return;if(window.ddParty&&ddParty.celebrate())return;const c=['#ff7d73','#70b7e8','#8fd8c8','#f7c968','#b9a3e6'];for(let i=0;i<50;i++){const p=document.createElement('i');p.className='confetti';p.style.left=Math.random()*100+'vw';p.style.background=c[i%5];p.style.animationDelay=Math.random()*.5+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),3600)}}
@@ -462,7 +469,7 @@ const MUSIC={t:null,step:0,next:0,want(){return !!(S.sound&&view==='trail'&&T&&!
  note(i,t){const f=n=>440*Math.pow(2,(n-69)/12),ch=[[48,52,55],[45,48,52],[41,45,48],[43,47,50]][Math.floor(i/8)],mel=[64,67,69,67,64,62,60,62,64,67,72,69,67,64,62,64,65,69,72,69,65,64,62,60,62,67,71,67,62,59,62,67][i];   /* C, A minor, F, G */
   if(i%8===0)this.play(f(ch[0]),2.2,'sine',.05,t);if(i%2===0)this.play(f(ch[1+(i/2)%2]+12),.28,'triangle',.018,t);if(i%8!==7)this.play(f(mel),.26,'triangle',.028,t)}};
 document.addEventListener('visibilitychange',()=>MUSIC.sync());
-function sndUI(){const b=$('sndBtn');b.textContent=S.sound?'🔊':'🔇';b.setAttribute('aria-pressed',!!S.sound);b.title=S.sound?'Sound and music are on':'Sound and music are off'}
+function sndUI(){const b=$('sndBtn');b.textContent=S.sound?'🔊':'🔇';b.setAttribute('aria-pressed',!!S.sound);b.title=S.sound?'Sound and music are on':'Sound and music are off';const c=$('sndSet');if(c){c.textContent=S.sound?'On':'Off';c.setAttribute('aria-pressed',!!S.sound);c.setAttribute('aria-label','Sound and music: '+(S.sound?'on':'off'))}}
 $('sndBtn').onclick=()=>{S.sound=!S.sound;save();sndUI();if(S.sound)SFX.good();MUSIC.sync();toast(S.sound?'Sound and music on.':'Sound and music off.')};
 /* ---------- class board ----------
    Opt-in weekly XP board for one class code (same design as Mole-ky Way!). Sent: class code, nickname, this week's XP. Nothing else.
@@ -1214,7 +1221,12 @@ function drawScene(){const w=V.w,h=V.h,L=leg(),B=BIO[L.bio]||BIO.meadow;cx.setTr
  if(V.rain>0){cx.fillStyle='rgba(60,80,110,'+(.22*Math.min(1,V.rain))+')';cx.fillRect(0,0,w,h);cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=1.5;const r=seeded(Math.floor(V.t*12));cx.beginPath();for(let i=0;i<40;i++){const x=r()*w,y=r()*h;cx.moveTo(x,y);cx.lineTo(x-4,y+11)}cx.stroke()}}
 
 if(IS1A){document.title='Trail Mixture! • ItsDrDan • CHEM 1A';document.querySelector('.hero .badge').textContent='🧭 Course review • ItsDrDan • CHEM 1A';document.querySelector('.subtitle').textContent='Lead a lab cart from the Central Valley up into the High Sierra. Every right answer moves you down the trail.';if(!(window.BANK_SNAPSHOT&&BANK_SNAPSHOT.v1a&&Object.keys(BANK_SNAPSHOT.v1a).length))$('videoPanel').classList.add('hidden')}
-if(params.get('dsps')==='1'&&!S.easy){S.easy=true;save()}easyApply();$('easyBtn').onclick=easyToggle;$('easyHome').onclick=easyToggle;
+if(params.get('dsps')==='1'&&!S.easy){S.easy=true;save()}easyApply();$('easyBtn').onclick=easyToggle;$('easyHome').onclick=easyToggle;$('sndSet').onclick=()=>$('sndBtn').click();
+/* ⚙️ Settings and ❓ How to play open as panels under the top row (same design as Mole-ky Way!) */
+const PAN={howBtn:'howPanel',setBtn:'setPanel'};
+function panel(id){Object.keys(PAN).forEach(b=>{const p=$(PAN[b]),on=b===id&&p.hidden;p.hidden=!on;$(b).setAttribute('aria-expanded',on)})}
+Object.keys(PAN).forEach(b=>{$(b).onclick=()=>panel(b)});[].forEach.call(document.querySelectorAll('[data-close]'),b=>{b.onclick=()=>{const o=Object.keys(PAN).find(k=>!$(PAN[k]).hidden);panel('');if(o)$(o).focus()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&Object.keys(PAN).some(k=>!$(PAN[k]).hidden))panel('')});
 $('storyLog').addEventListener('click',e=>{const b=e.target.closest('[data-replay]');if(b)replay(b.dataset.replay,b)});
 $('crewRow').addEventListener('click',e=>{const s=e.target.closest('[data-c]');if(!s||!T)return;const i=+s.dataset.c;toast(JOBS[i][0]+' '+CREW[i]+', '+JOBS[i][1]+': '+JOBS[i][2]+'.'+(job(i)?'':' Too tired to help right now (needs 50 health).'))});
 lbRoll();lbTick();wkRoll();sndUI();

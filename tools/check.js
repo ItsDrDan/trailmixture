@@ -55,7 +55,7 @@ ok(/html\s*\{[^}]*touch-action\s*:\s*manipulation/.test(html), 'CSS has html{tou
 const steps = (html.match(/const TOUR_STEPS=\[([\s\S]*?)\];/) || [])[1] || '';
 const targets = [...steps.matchAll(/\['#([\w-]+)'/g)].map(m => m[1]);
 for (const t of targets) ok(html.includes('id="' + t + '"') || /^m-(school|daily|trail|hike|detour|exam|summit)$/.test(t), 'tour target #' + t + ' is not in the page');
-for (const t of ['m-school', 'm-daily', 'm-trail', 'm-hike', 'm-detour', 'sky','m-exam', 'm-summit', 'easyHome', 'easyBtn', 'statBar', 'crewRow', 'paceRow', 'btnRow', 'sndBtn', 'campBtn', 'journey', 'boardPanel', 'refPanel']) ok(targets.includes(t), 'the tour covers #' + t);
+for (const t of ['m-school', 'm-daily', 'm-trail', 'm-hike', 'm-detour', 'sky','m-exam', 'm-summit', 'setBtn', 'howBtn', 'easyBtn', 'statBar', 'crewRow', 'paceRow', 'btnRow', 'sndBtn', 'campBtn', 'journey', 'boardPanel', 'refPanel']) ok(targets.includes(t), 'the tour covers #' + t);
 ok(!/scrollIntoView\s*\(/.test(game), 'never call scrollIntoView (use ddView)');
 ok(!/\(\?<[=!]/.test(game), 'no regex lookbehind (old iOS Safari)');
 ok(/questionbank\/qb\.js/.test(html), 'loads the shared question bank (qb.js)');
