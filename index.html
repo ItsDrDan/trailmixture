@@ -173,6 +173,9 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 .story .replay{margin-top:8px;min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid #d8c9a0;background:#fffdf6;font:inherit;font-weight:800;color:#22313b;cursor:pointer}.story canvas{display:block;width:100%;aspect-ratio:2/1;border-radius:10px;margin:8px 0 0;background:#dfeefc}
 .jobs{font-size:13px;font-weight:700;color:#2f6b3a;margin-top:2px}.fork{margin-top:10px;padding:10px 12px;border:2px dashed #d8c9a0;border-radius:14px;background:#fffdf6;font-weight:700}.fork .store{margin-top:8px}
 .shelf div img{display:block;width:46px;height:46px;margin:0 auto 2px;object-fit:contain;filter:grayscale(1);opacity:.35}.shelf div.got img{filter:none;opacity:1}
+.welcome{background:#fffdf6;border:2px solid #e9dcb8;border-radius:16px;padding:12px 14px;margin-bottom:12px;font-weight:700}.welcome .dd-btn{display:block;width:100%;margin-top:10px}
+.certcard{border:3px double #c9a94e;border-radius:14px;background:#fffdf6;padding:18px 14px;text-align:center}.certcard .ct{font-weight:900;color:#2f4bb3}.certcard .cn{font-size:24px;font-weight:900;border-bottom:2px solid #d8c9a0;min-height:34px;margin:10px auto 6px;max-width:320px}.certcard .cl{font-size:18px;font-weight:900}.certcard p{margin:6px 0;font-weight:700}.certcard .cd{color:#5b6770}#cert label{display:block;font-size:13px;font-weight:800;margin:10px 0 4px}#cert input{width:100%;box-sizing:border-box;min-height:44px;border:2px solid #cfd8de;border-radius:10px;padding:6px 10px;font:inherit}#cert .dd-btn-quiet{margin-top:8px}
+@media print{body.pcert *{visibility:hidden!important}body.pcert #cert .certcard,body.pcert #cert .certcard *{visibility:visible!important}body.pcert #cert .certcard{position:fixed;left:5%;top:8%;width:90%;box-sizing:border-box;padding:60px 30px;font-size:20px}body.pcert .certcard .cn{font-size:40px;min-height:56px;max-width:520px}}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:6px}
 .bdg{border:2px dashed #d5dce2;border-radius:12px;padding:7px 9px;font-size:12.5px;opacity:.55;background:#fff}.bdg.got{opacity:1;border:2px solid #f0cf86;background:#fff8e6}.bdg b{display:block;font-size:13.5px}
 .rep{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:13px;font-weight:700}.rep .track{height:9px}
@@ -195,7 +198,7 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 <section class="hero"><div>
  <span class="badge">🧭 Course review • ItsDrDan • CHEM 3A</span>
  <h1><span class="a">Trail</span> <span class="b">Mixture!</span></h1>
- <p class="subtitle">Lead a lab cart from the Central Valley up into the High Sierra, across 14 chapters of CHEM 3A. Every right answer moves you down the trail.</p>
+ <p class="subtitle">Lead a lab cart from the Central Valley up into the High Sierra. Every right answer moves you down the trail.</p>
 </div>
 <div class="logo" aria-hidden="true"><img src="assets/logo.webp" alt="" width="104" height="104" onerror="this.hidden=true;this.nextElementSibling.removeAttribute('hidden')"><svg viewBox="0 0 96 96" hidden><circle cx="48" cy="48" r="46" fill="#eaf5fd" stroke="#b8d4ea" stroke-width="3"/><path d="M6 66q20-16 42-8t42-6v20a46 46 0 0 1-84 0z" fill="#bfe3b4"/><path d="M8 72h80" stroke="#d9c7a0" stroke-width="7" stroke-linecap="round"/><path d="M30 34h7v9l7 13H23l7-13z" fill="#fff" stroke="#3f94c9" stroke-width="2.2" stroke-linejoin="round"/><path d="M26.500 51h14l3 5H23z" fill="#8fd8c8"/><rect x="18" y="56" width="34" height="9" rx="2.5" fill="#c98a4b" stroke="#8a5a2b" stroke-width="2"/><circle cx="26" cy="68" r="6" fill="#fff" stroke="#5b4636" stroke-width="2.5"/><circle cx="45" cy="68" r="6" fill="#fff" stroke="#5b4636" stroke-width="2.5"/><path d="M52 60h9" stroke="#5b4636" stroke-width="2"/><ellipse cx="68" cy="65" rx="10" ry="7" fill="#7a6a5d"/><circle cx="77" cy="62" r="5.5" fill="#7a6a5d"/><circle cx="82.500" cy="63" r="2" fill="#f2a6a0"/><circle cx="78" cy="60.500" r="1" fill="#22313b"/><path d="M72 58a6 5 0 0 1 9-2z" fill="#f7c968"/><path d="M19 56V26l10 4-10 4" fill="#e0675a" stroke="#e0675a" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
 </section>
@@ -208,6 +211,7 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 <div class="main">
 <section id="homeCard">
  <div id="goalLine"></div>
+ <div id="welcome"></div>
  <nav class="modes" id="modes" aria-label="Choose a trip"></nav>
  <div class="card hidden" id="hikeBox"><h3>🥾 Day Hike: pick a chapter</h3><div class="hikes" id="hikeGrid"></div></div>
  <div class="card exbox hidden" id="examBox"><h3>📝 Exam Prep Trail: pick your chapters</h3><p>Which chapters are on your next exam?</p><button type="button" class="dd-btn-quiet" id="examAll">🎓 Final exam: all chapters</button><div class="chs" id="examChs"></div><button type="button" class="dd-btn" id="examGo">Start the trail →</button></div>
@@ -233,6 +237,7 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 <details class="card side" id="journey"><summary>🧭 Trail Journal <span class="badge" id="jChip" style="margin-left:auto;margin-right:6px">Greenhorn</span></summary><div class="body">
  <div class="xprow"><span id="lvl">Level 1</span><div class="track"><div class="fill" id="xpFill"></div></div><span id="xpTxt">0 / 100 XP</span></div>
  <h4>📊 Chapter report</h4><div id="report"></div><h4>🔧 Skills to practice</h4><div id="weak"></div><details class="slog" id="storyLog"></details><details class="slog"><summary>🎒 Trail souvenirs</summary><div class="shelf" id="shelf"></div></details><details class="slog"><summary>🏅 Badges</summary><div class="badges" id="badges"></div></details>
+ <details class="slog hidden" id="certBox"><summary>🏔 Trail certificate</summary><div id="cert"></div></details>
  <details class="slog" id="proofBox"><summary>📋 Proof of practice</summary><div id="proof" class="lb"></div></details>
  <button class="btn" id="resetBtn" style="margin-top:10px;font-size:14px;min-height:44px;background:#fff;border:2px solid #d5dce2">Reset progress</button></div></details>
 <details class="card side" id="boardPanel"><summary>🏆 Class board <span class="badge" id="lbChip" style="margin-left:auto;margin-right:6px">Join</span></summary><div class="body lb" id="lbBody"></div></details>
@@ -392,7 +397,7 @@ const REFERENCE=[
  ['Typed answers','Scientific notation: type 6.02E23. Sig figs count when the question asks for them.']];
 /* First-time tour: [CSS selector, text]. Hidden targets are skipped, so the trip steps show when 🧭 Tour is tapped during a trip. */
 const TOUR_STEPS=[
- ['#modes','Pick a trip. They go in learning order, and every right answer moves your cart down the trail.'],
+ ['#modes','Pick a trip. They go in learning order, and every right answer moves your cart down the trail. A new student sees three trips first; More trips shows the rest.'],
  ['#m-school','New here? Start with Trail School: a short practice trip where nothing can be lost.'],
  ['#m-daily','Daily Trail: one short leg a day, on a new chapter each day. Come back every day to build a streak.'],
  ['#m-trail','The Long Trail crosses all '+NS+' CHEM '+COURSE+' chapters, from the Central Valley up to Summit Station. It saves your place, so you can stop any time.'],
@@ -562,7 +567,7 @@ function renderProof(){const el=$('proof');if(!el)return;if(document.activeEleme
  let h='';if(g.rows.length)h+='<div class="pfgoal'+(g.met?' met':'')+'"><b>'+(g.met?'✅ Goal met! Send your code to your instructor.':'🎯 This week’s goal from your instructor')+'</b>'+g.rows.map(o=>'<div>'+(o.have>=o.need?'✅':'⬜')+' '+o.label+': '+Math.min(o.have,o.need)+' of '+o.need+'</div>').join('')+'</div>';
  h+='<div class="pfcard"><div class="pft">Trail Mixture! · week of '+lbWeekTxt()+'</div><label for="pfName">Your name (stays on this device)</label><input id="pfName" maxlength="30" autocomplete="off" value="'+lbEsc(S.pn||'')+'">'
   +'<div class="pfgrid"><span>🔥 Daily Trails</span><span>'+st.d+'</span><span>🏁 Stops reached</span><span>'+st.m+'</span><span>⛰ Summit Station reached</span><span>'+st.e+'</span><span>🎯 Questions answered</span><span>'+st.q+'</span><span>✅ Right on the first try</span><span>'+st.f+(st.q?' ('+pc+'%)':'')+'</span><span>⭐ XP earned</span><span>'+st.x+'</span></div>'
-  +'<div class="pfcode" id="pfCode" aria-live="polite"></div></div><div class="lbrow" style="margin-top:8px"><button class="btn lbq" id="pfCopy" type="button">📋 Copy code</button></div><p class="pfnote">Screenshot this card or send the code to your instructor. It counts this week only (starts over every Monday) and nothing here is sent anywhere.</p>'
+  +'<div class="pfcode" id="pfCode" aria-live="polite"></div></div><div class="lbrow" style="margin-top:8px"><button class="btn lbq" id="pfCopy" type="button">📋 Copy code</button></div><p class="pfnote">Screenshot this card or send the code to your instructor. It counts this week only, and nothing here is sent anywhere.</p>'
   +'<details class="pfv"'+(vOpen?' open':'')+'><summary>Instructor: check a code</summary><label for="pfvName">Student name, exactly as they typed it</label><input id="pfvName" maxlength="30" autocomplete="off"><label for="pfvCode">Code</label><input id="pfvCode" maxlength="20" autocapitalize="characters" autocomplete="off" spellcheck="false"><div class="lbrow" style="margin-top:8px"><button class="btn lbq" id="pfvGo" type="button">Check</button></div><div class="out" id="pfvOut" role="status"></div></details>';
  el.innerHTML=h;pfSetCode();$('pfName').oninput=()=>{S.pn=$('pfName').value.slice(0,30);save();pfSetCode()};
  $('pfCopy').onclick=()=>{const t=$('pfCode').textContent,done=()=>toast('Code copied.'),old=()=>{let ok=false;try{const g=document.createRange();g.selectNodeContents($('pfCode'));const sel=getSelection();sel.removeAllRanges();sel.addRange(g);ok=document.execCommand('copy')}catch(e){}if(ok)done();else toast('The code is selected. Press and hold it, then tap Copy.')};
@@ -591,12 +596,19 @@ const rankOf=()=>RANKS[Math.min(RANKS.length-1,Math.floor(J.xp/300))];
 const stopArt=L=>L.art?L.art:L.ch?'stop-'+L.ch:L.key==='summit'?'stop-summit':'mode-school';
 const artImg=src=>`<img class="art" src="assets/${src}.webp" alt="" width="112" height="112" onerror="this.remove()">`;
 const starStr=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
+/* 🏔 Trail certificate: shows in the Trail Journal after the Long Trail is finished once. The name stays on this device. Print uses the page's own print button, so it also works inside Canvas. */
+function renderCert(){const box=$('certBox'),el=$('cert');if(!box||!el)return;const done=S.arrivals>=1;box.classList.toggle('hidden',!done);if(!done)return;if(document.activeElement&&document.activeElement.id==='certName')return;
+ const stars=STOPS.reduce((a,x)=>a+(S.stars[x.ch]||0),0),d=S.finDate||today(),p=d.split('-').map(Number),when=new Date(p[0],p[1]-1,p[2]).toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'});
+ el.innerHTML='<div class="certcard"><div class="ct">Trail Mixture! · CHEM '+COURSE+'</div><div class="cn" id="certShow">'+(lbEsc(S.pn||'')||'&nbsp;')+'</div><div class="cl">finished the Long Trail</div><p>'+NS+' chapters, from the Central Valley to Summit Station</p><p><b>'+(S.bestDays||'?')+' days</b> on the trail · <b>'+stars+' of '+(NS*3)+'</b> stars'+(S.summit?' · Summit '+'★'.repeat(S.summit):'')+'</p><p class="cd">'+when+'</p></div>'
+  +'<div class="noprint"><label for="certName">Name on the certificate (stays on this device)</label><input id="certName" maxlength="30" autocomplete="off" value="'+lbEsc(S.pn||'')+'"><button type="button" class="dd-btn-quiet" id="certPrint">🖨 Print or save as PDF</button></div>';
+ $('certName').oninput=e=>{S.pn=e.target.value.slice(0,30);save();$('certShow').textContent=S.pn||'\u00a0'};$('certName').onblur=()=>renderProof();
+ $('certPrint').onclick=()=>{document.body.classList.add('pcert');const off=()=>{document.body.classList.remove('pcert');window.removeEventListener('afterprint',off)};window.addEventListener('afterprint',off);setTimeout(off,60000);try{window.print()}catch(e){off()}}}
 function renderJ(){const l=Math.floor(J.xp/100)+1,i=J.xp%100;$('jChip').textContent=`${rankOf()} • ${J.xp} XP`;$('lvl').textContent='Level '+l;$('xpFill').style.width=i+'%';$('xpTxt').textContent=i+' / 100 XP';
  const chs=STOPS.filter(s=>S.cs[s.ch]&&S.cs[s.ch][0]);
  $('report').innerHTML=chs.length?'<div class="rep">'+chs.map(s=>{const c=S.cs[s.ch],p=Math.round(100*c[1]/c[0]);return `<span>Ch ${s.ch}</span><div class="track"><div class="fill" style="width:${p}%"></div></div><span>${p}% first try</span>`}).join('')+'</div>':'<p style="margin:0;font-size:13.5px;font-weight:600">Take a trip to see your first-try score for each chapter.</p>';
  {const ks=Object.keys(S.sk).filter(k=>S.sk[k][0]>=3&&S.sk[k][1]/S.sk[k][0]<.7).sort((a,b)=>S.sk[a][1]/S.sk[a][0]-S.sk[b][1]/S.sk[b][0]).slice(0,5);
   $('weak').innerHTML=ks.length?'<ul class="weak">'+ks.map(k=>{const e=SKMAP&&SKMAP[k],a=S.sk[k];return '<li>'+(e?`<a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a>`:esc(skName(k)))+': '+a[1]+' of '+a[0]+' on the first try</li>'}).join('')+'</ul>':'<p style="margin:0;font-size:13.5px;font-weight:600">Nothing yet. Skills you miss more than once show up here, with the game that practices each one.</p>'}
- renderProof();renderStory();renderShelf();$('goalLine').innerHTML=pfLine();
+ renderProof();renderStory();renderShelf();renderCert();$('goalLine').innerHTML=pfLine();
  $('badges').innerHTML=BADGES.map(([id,t,d])=>`<div class="bdg ${J.badges[id]?'got':''}"><b>${t}</b>${d}</div>`).join('')}
 function checkBadges(){BADGES.forEach(([id,t,,ok])=>{if(!J.badges[id]&&ok(J)){J.badges[id]=1;toast('Badge earned: '+t)}});try{localStorage.setItem(JK,JSON.stringify(J))}catch(e){}renderJ()}
 function award(assisted){const before=rankOf();if(assisted)J.xp+=2;else{J.xp+=10+Math.min(T.streak,5)*2;J.correct++;J.best=Math.max(J.best,T.streak);J.modes[T.kind]=(J.modes[T.kind]||0)+1}
@@ -697,7 +709,7 @@ function labQ(){const k=rnd(0,5);
   ['You need about 40 mL of water to rinse a flask. Which is the quickest tool that is still close enough?','50-mL graduated cylinder',[['25-mL volumetric pipet','A volumetric pipet delivers only its one volume, and it is slow.'],['Buret','A buret is for careful additions in a titration. It is slow for this.'],['Watch glass','A watch glass holds a small solid sample or covers a beaker. It does not measure volume.']],'“About 40 mL” does not need high precision.']]);
  return labMC('glassware',G[0],G[1],G[2],'Think about how exact the job needs to be.',G[3])}
 /* ---------- trip state ---------- */
-let view='home',T=null,R=null,token=0,curEv=null,hikeOpen=false,examOpen=false;
+let view='home',T=null,R=null,token=0,curEv=null,hikeOpen=false,examOpen=false,moreOpen=false,DEEPQ=/[?&](school|exam|daily|detour|trail|summit|ch)=/.test(location.search);   /* DEEPQ: the link opens a trip directly. moreOpen: a new student tapped More trips (or opened the tour) */
 /* T = the trip (plain data; the Long Trail's T is saved as S.trip). R = this leg's loaded questions. */
 const state={q:null,use:'',sel:null,done:true,missed:false,firstPick:null,t0:0,tries:0,sf:null,evOpt:null};
 function newTrip(kind,ch){const t={kind,dday:today(),crew:[100,100,100,100],who:0,leg:0,miles:0,day:1,food:100,health:100,parts:2,coins:0,tot:0,first:0,since:0,streak:0,phase:'load',forage:0,fq:0,crossed:{},hung:0,lastEv:'',fin:0,st:0};
@@ -722,13 +734,16 @@ const lastLeg=()=>T.kind!=='trail'||T.leg>=STOPS.length;
 
 /* ---------- home ---------- */
 function buildHome(){const fresh=!J.xp&&!J.correct&&!S.school,t=S.trip;
- const tl=t?`Continue: day ${t.day}, next stop ${t.leg>=STOPS.length?SUMMIT.name:STOPS[t.leg].name}`:'All '+NS+' chapters, then the Summit';
+ const tl=t?`Continue: day ${t.day}, next stop ${t.leg>=STOPS.length?SUMMIT.name:STOPS[t.ord&&t.ord[t.leg]!=null?t.ord[t.leg]:t.leg].name}`:'All '+NS+' chapters, then the Summit';
+ const few=fresh&&!moreOpen&&!t&&!DEEPQ,FIRST={school:1,daily:1,trail:1};   /* a brand-new student sees three trips; the other four are one tap away */
  const dS=STOPS.find(s=>s.ch===dailyCh()),wk=weakChs(),st=dStreak();
  const M=[['Learn',[['school','🎒','Trail School','Short practice trip. Nothing can be lost.','#e7f6e9','#7caf86','mode-school']]],
   ['Practice',[['daily','📅','Daily Trail',dailyDone()?'Done today. 🔥 '+st+'-day streak. A new chapter comes tomorrow.':'Today: Ch '+dS.ch+' · '+dS.title+(st?' · 🔥 '+st+'-day streak':''),'#ffe9dc','#e9a27c',dS.art||'stop-'+dS.ch],['trail','🧭','The Long Trail',tl,'#e6f2ff','#82afd2','mode-trail'],['hike','🥾','Day Hike','One chapter. You pick it.','#fff3d6','#e3c26a','mode-hike'],
    ['detour','🔭','Weak-Spot Detour',wk.length?'Your weakest chapters: '+wk.map(c=>'Ch '+c).join(', '):'Take a trip first. This finds the chapters you miss most.','#e4f4ef','#7fbfa8','logo']]],
   ['Test yourself',[['exam','📝','Exam Prep Trail',S.exam.length?(S.exam.length>=NS?'Final exam: all '+NS+' chapters':'Your exam: '+S.exam.slice().sort((a,b)=>a-b).map(c=>'Ch '+c).join(', '))+'. Tap to change or start.':'Pick the chapters on your next exam.','#fdecea','#dd9a8f','stop-summit'],['summit','⛰','Summit Climb','Questions from the whole course.','#f1ebfb','#b29bdc','mode-summit']]]];
- $('modes').innerHTML=M.map(([g,ms],gi)=>`<h3 class="dd-group"><i>${gi+1}</i>${g}</h3>`+ms.map(m=>`<button type="button" class="mode${m[0]==='hike'&&hikeOpen||m[0]==='exam'&&examOpen?' on':''}" id="m-${m[0]}" data-m="${m[0]}"${m[0]==='hike'?` aria-expanded="${hikeOpen}"`:m[0]==='exam'?` aria-expanded="${examOpen}"`:''} style="--mb:${m[4]};--ma:${m[5]}"><span class="ic art"><img src="assets/${m[6]}.webp" alt="" width="52" height="52" onerror="this.parentNode.classList.remove('art');this.replaceWith(document.createTextNode('${m[1]}'))"></span><b>${m[2]}${fresh&&m[0]==='school'?'<span class="dd-start">Start here</span>':''}</b><small>${esc(m[3])}</small></button>`).join('')).join('');
+ $('welcome').innerHTML=fresh&&!t&&!DEEPQ?'<div class="welcome"><b>👋 New here?</b> Start with Trail School. It takes about 5 minutes, and nothing can be lost.<button type="button" class="dd-btn" id="wGo">Start Trail School →</button></div>':'';if($('wGo'))$('wGo').onclick=()=>startTrip('school');
+ $('modes').innerHTML=M.map(([g,ms])=>[g,few?ms.filter(m=>FIRST[m[0]]):ms]).filter(x=>x[1].length).map(([g,ms],gi)=>`<h3 class="dd-group"><i>${gi+1}</i>${g}</h3>`+ms.map(m=>`<button type="button" class="mode${m[0]==='hike'&&hikeOpen||m[0]==='exam'&&examOpen?' on':''}" id="m-${m[0]}" data-m="${m[0]}"${m[0]==='hike'?` aria-expanded="${hikeOpen}"`:m[0]==='exam'?` aria-expanded="${examOpen}"`:''} style="--mb:${m[4]};--ma:${m[5]}"><span class="ic art"><img src="assets/${m[6]}.webp" alt="" width="52" height="52" onerror="this.parentNode.classList.remove('art');this.replaceWith(document.createTextNode('${m[1]}'))"></span><b>${m[2]}${fresh&&m[0]==='school'?'<span class="dd-start">Start here</span>':''}</b><small>${esc(m[3])}</small></button>`).join('')).join('')+(few?'<button type="button" class="dd-btn-quiet" id="moreTrips" style="margin-top:10px">More trips (4) ▾</button>':'');
+ if($('moreTrips'))$('moreTrips').onclick=()=>{moreOpen=true;buildHome()};
  $('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='exam'){examOpen=!examOpen;hikeOpen=false;buildHome();if(examOpen&&window.ddView)ddView.reveal($('examBox'),{block:'start'});return}
   if(m==='hike'){hikeOpen=!hikeOpen;examOpen=false;buildHome();if(hikeOpen&&window.ddView)ddView.reveal($('hikeBox'),{block:'start'});return}
   if(m==='trail')return startTrip('trail',0,!!S.trip);if(m==='detour'&&!weakChs().length)return toast('Take a trip first. The detour is built from the chapters you miss most.');startTrip(m)});
@@ -964,7 +979,7 @@ function playCut(key,cb){const c=cutFor(key);if(!c||S.cuts[key])return cb();S.cu
 function cutCaps(){const el=$('cutCap');if(!CUT||!el)return;let n=-1;CUT.c.cap.forEach((x,i)=>{if(CUT.t>=x[0])n=i});if(n===CUT.shown)return;CUT.shown=n;el.innerHTML=CUT.c.cap.slice(0,n+1).map(x=>'<p>'+esc(x[1])+'</p>').join('');if(n>0&&!RM)tone(520+n*90,700+n*90,.12,'triangle',.04)}
 function endCut(){const c=CUT;if(!c)return;CUT=null;V.x=c.vx;V.target=c.vt;V.rain=0;c.cb()}
 function renderStory(){const el=$('storyLog');if(!el)return;if(RP)return;   /* a scene is replaying here: leave it alone */const keys=['start'].concat(STOPS.slice(0,HALF).map(s=>'s'+s.ch),['half'],STOPS.slice(HALF).map(s=>'s'+s.ch),['summit']).filter(k=>S.cuts[k]);
- el.innerHTML='<summary>📖 Story so far ('+keys.length+' of '+(NS+3)+')</summary>'+(keys.length?keys.map(k=>cutPanel(k,cutFor(k))).join(''):'<p style="margin:0;font-size:13.5px;font-weight:600">Start the Long Trail to see the story. You can replay each scene here. A short scene plays at Base Camp, at each stop, at the halfway camp and at Summit Station.</p>')}
+ el.innerHTML='<summary>📖 Story so far ('+keys.length+' of '+(NS+3)+')</summary>'+(keys.length?keys.map(k=>cutPanel(k,cutFor(k))).join(''):'<p style="margin:0;font-size:13.5px;font-weight:600">Start the Long Trail to see the story. You can replay each scene here.</p>')}
 /* ▶ Replay: the same scene on a small canvas inside its story panel. It borrows the drawing code by swapping cx, V and CUT for one frame at a time. */
 let RP=null;
 function replayStop(){if(!RP)return;cancelAnimationFrame(RP.raf);const cv=RP.cv,b=RP.btn;RP=null;if(cv&&cv.parentNode)cv.remove();if(b&&b.isConnected)b.textContent='▶ Replay the scene'}
@@ -1018,7 +1033,7 @@ function arrive(){const L=leg(),pct=T.tot?T.first/T.tot:0,st=pct>=.85?3:pct>=.6?
  const dd=T.dday||today();   /* the day this trip was started: a Daily Trail finished after midnight still counts for its own day, and the new day's trail stays open */
  if(T.kind==='daily'&&S.daily.last!==dd){S.daily.streak=S.daily.last&&dayNum(dd)-dayNum(S.daily.last)===1?S.daily.streak+1:1;S.daily.best=Math.max(S.daily.best,S.daily.streak);S.daily.last=dd;J.xp+=20;wkRoll().d++;T.dailyNew=1}
  loadSkills();lbDone();SFX.stop();
- if(T.kind==='trail'&&lastLeg()){T.fin=1;S.arrivals++;S.bestDays=S.bestDays?Math.min(S.bestDays,T.day):T.day;S.trip=null}
+ if(T.kind==='trail'&&lastLeg()){T.fin=1;S.arrivals++;S.finDate=S.finDate||today();S.bestDays=S.bestDays?Math.min(S.bestDays,T.day):T.day;S.trip=null}
  keep();checkBadges();if(window.ddParty&&ddParty.big)ddParty.big();confetti();const fin=()=>{showStop();goTop()};if(T.kind==='trail')return playCut(T.fin?'summit':'s'+L.ch,fin);fin()}
 function showStop(msg){const L=leg(),end=lastLeg();T.phase='stop';state.q=null;state.done=true;state.use='';title();clearCard();
  const tally=`<div class="tally"><span class="stat s1"><b>${T.first} of ${T.tot}</b><small>✅ First try</small></span><span class="stat s2"><b>${T.day}</b><small>📅 Day</small></span></div>`;
@@ -1175,7 +1190,7 @@ function drawScene(){const w=V.w,h=V.h,L=leg(),B=BIO[L.bio]||BIO.meadow;cx.setTr
  drawSky2(tod,L,w,h);drawFx(cartX,road,u,w,h,gy);drawTag(w,h);
  if(V.rain>0){cx.fillStyle='rgba(60,80,110,'+(.22*Math.min(1,V.rain))+')';cx.fillRect(0,0,w,h);cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=1.5;const r=seeded(Math.floor(V.t*12));cx.beginPath();for(let i=0;i<40;i++){const x=r()*w,y=r()*h;cx.moveTo(x,y);cx.lineTo(x-4,y+11)}cx.stroke()}}
 
-if(IS1A){document.title='Trail Mixture! • ItsDrDan • CHEM 1A';document.querySelector('.hero .badge').textContent='🧭 Course review • ItsDrDan • CHEM 1A';document.querySelector('.subtitle').textContent='Lead a lab cart from the Central Valley up into the High Sierra, across '+NS+' chapters of CHEM 1A. Every right answer moves you down the trail.';if(!(window.BANK_SNAPSHOT&&BANK_SNAPSHOT.v1a&&Object.keys(BANK_SNAPSHOT.v1a).length))$('videoPanel').classList.add('hidden')}
+if(IS1A){document.title='Trail Mixture! • ItsDrDan • CHEM 1A';document.querySelector('.hero .badge').textContent='🧭 Course review • ItsDrDan • CHEM 1A';document.querySelector('.subtitle').textContent='Lead a lab cart from the Central Valley up into the High Sierra. Every right answer moves you down the trail.';if(!(window.BANK_SNAPSHOT&&BANK_SNAPSHOT.v1a&&Object.keys(BANK_SNAPSHOT.v1a).length))$('videoPanel').classList.add('hidden')}
 if(params.get('dsps')==='1'&&!S.easy){S.easy=true;save()}easyApply();$('easyBtn').onclick=easyToggle;$('easyHome').onclick=easyToggle;
 $('storyLog').addEventListener('click',e=>{const b=e.target.closest('[data-replay]');if(b)replay(b.dataset.replay,b)});
 $('crewRow').addEventListener('click',e=>{const s=e.target.closest('[data-c]');if(!s||!T)return;const i=+s.dataset.c;toast(JOBS[i][0]+' '+CREW[i]+', '+JOBS[i][1]+': '+JOBS[i][2]+'.'+(job(i)?'':' Too tired to help right now (needs 50 health).'))});
@@ -1186,6 +1201,8 @@ buildHome();renderJ();video();renderBoard();if(LB.teach){$('boardPanel').open=tr
 const DEEP=params.get('school')?['school']:params.get('exam')&&S.exam.length?['exam']:params.get('daily')?['daily']:params.get('detour')&&weakChs().length?['detour']:params.get('trail')?['trail',0,!!S.trip]:params.get('summit')?['summit']:STOPS.some(s=>s.ch===+params.get('ch'))?['hike',+params.get('ch')]:null;
 if(DEEP)startTrip(DEEP[0],DEEP[1],DEEP[2]);
 /* First-time tour (tour.v2.js): runs once for a new student, never in a small frame or over a deep link; 🧭 Tour replays it. */
+/* the tour walks through every trip, so it opens the full list for a new student */
+let tourMore=false;setInterval(()=>{const on=!!(window.ddTour&&ddTour.active&&ddTour.active());if(on&&!moreOpen&&view==='home'&&$('moreTrips')){moreOpen=true;tourMore=true;buildHome()}else if(!on&&tourMore){tourMore=false;moreOpen=false;if(view==='home')buildHome()}},300);   /* and folds it again when the tour closes */
 if(window.ddTour)ddTour.init({id:'trailmixture',button:'#tourSlot',steps:TOUR_STEPS,isNew:()=>!J.xp&&!J.correct&&!S.school&&!DEEP});
 /* 📺 Present to class (present.js): ?present or Shift+P sends multiple-choice questions to the Final Boss Class Game (c[0] is the right answer, x[i] says why c[i] is wrong). */
 function cgpMake(n){const all=[].concat.apply([],Object.keys(POOLS).map(k=>POOLS[k])).concat((window.BANK_SNAPSHOT&&BANK_SNAPSHOT.items)||[]),seen=new Set(),out=[];

@@ -2,8 +2,14 @@
 
 Journey-and-supplies review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/trailmixture/
 
-Current version: 1.8
+Current version: 1.9
 
+- v1.9:
+  - **Shorter home for a new student:** three trips (Trail School, Daily Trail, Long Trail), a welcome card with one Start button, and a More trips button for the other four. After the first trip all seven show. The tour opens the full list while it runs and folds it again when it closes (`moreOpen`, `tourMore`).
+  - **🏔 Trail certificate** (`renderCert`): in the Trail Journal after the Long Trail is finished once. Name stays on the device; Print uses a print-only style (`body.pcert`).
+  - Fix: the Continue line on the home screen now names the right next stop after a fork swap.
+  - Wording trimmed on the subtitle and three notes.
+  - Handouts (kept outside the repo, in the Desktop folder): Student Guide, Instructor Guide, and a printable Trail Map for each course.
 - v1.8:
   - **Sierra events:** ten events reworded for the route, the raccoon event is now a black bear (`bear`), and three are new (`marmot`, `flowers`, `ranger`). An event with no painted picture shows its emoji; `EVENT_ART` lists only the ones that have a picture.
   - **Where you are** (`PLACE`, `placeNow`, `drawTag`): a small tag on the trail scene shows the region and the elevation in feet. Each course has its own list in trail order, so CHEM 1A also climbs from the Valley to Yosemite.
