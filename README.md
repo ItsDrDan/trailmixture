@@ -2,8 +2,11 @@
 
 Journey-and-supplies review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/trailmixture/
 
-Current version: 1.11
+Current version: 1.12
 
+- v1.12:
+  - **Missed questions come back.** Questions missed on a leg are kept (`R.miss`, this leg only, not saved). On the Long Trail, 🌿 Forage at the stop asks them first, with the choices in a new order (`q.redo`). At the end of every other trip a 🔁 Try the ones you missed button (up to 3) appears next to Go again. They do not change the stars.
+  - Pictures inside folded sections (souvenir shelf, Day Hike list, story log) load only when they are about to show. Measured on the live site before this change: first paint about 1.1 s, 32 pictures (508 KB) on the first load.
 - v1.11: **painted trail backgrounds** (ART-BRIEF Set 5). Five wide far-scenery pictures (`assets/bg-valley|foothills|forest|granite|high.webp`) replace the drawn hills behind the moving cart and in the daytime cutscenes (`bgPaint`, `BG_ART`, `BG_OF`). All five share one scale, scroll slowly, and every other tile is mirrored so the ends meet. The drawn orchard, oak and sequoia trees are left out where the painting already has them (`BGP`). Night cutscenes keep the drawn hills.
 - v1.10.2:
   - The painted crew are bigger (about as tall as Digby), and the cart sits a little further right so all four fit on a 320 px phone.
