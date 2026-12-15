@@ -235,6 +235,35 @@ Each one: **wide, 1536 × 1024, transparent sky** (everything above the skyline 
 
 The game uses each one for these trail regions (`BG_OF` in index.html): valley = orchard; foothills = foothill, meadow; forest = grove, forest, marsh; granite = granite, canyon, lake; high = cloud, snow, alpenglow, peak.
 
+## Set 6 (optional, not made yet): the last drawn scenery
+
+The game works without these. Each one replaces something the game still draws with plain shapes. Same style as Set 5.
+
+**Roadside plants** (each: square 1024 × 1024, transparent background, one object standing on the bottom edge, centered, no ground, no shadow):
+
+| File name | Picture |
+|---|---|
+| `prop-pine.png` | One Sierra pine tree, full height |
+| `prop-tree.png` | One round leafy meadow tree |
+| `prop-rock.png` | One gray granite boulder, wider than tall |
+| `prop-reed.png` | A clump of lakeside cattail reeds |
+
+**Night background** (wide, 1536 × 1024, transparent sky, same rules as Set 5):
+
+| File name | Picture |
+|---|---|
+| `bg-night.png` | A dark blue Sierra ridge line at night with pine silhouettes, no moon, no stars (the game draws those) |
+
+**Second painting per region** (wide, 1536 × 1024, transparent sky, same rules as Set 5; a different view of the same region so wide screens do not repeat one landmark):
+
+| File name | Picture |
+|---|---|
+| `bg-valley-2.png` | Central Valley: vineyard rows and a water tower, low blue mountains behind, no barn |
+| `bg-foothills-2.png` | Foothills: golden hills with a split-rail fence and a few gray boulders, fewer oaks |
+| `bg-forest-2.png` | Sequoia: a sunlit fern meadow ringed by firs, one fallen giant log, no standing giant trunks in front |
+| `bg-granite-2.png` | Kings Canyon: a long granite wall with a thin waterfall, pines along the base |
+| `bg-high-2.png` | High Sierra: a wide snowfield saddle between two rounded peaks, a small frozen tarn |
+
 ## When you're done
 
 Put the PNG files in a folder (for example `Desktop/Trail Mixture art/`) and tell Claude where they are. Claude will crop them, convert them to small `.webp` files, add them to the game and the Study Hub, and check how they look on a phone. A partial set is fine: the game keeps its drawn icons for any picture that is missing. The logo alone is enough to give the game its picture on the Study Hub.

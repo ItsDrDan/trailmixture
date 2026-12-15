@@ -2,8 +2,13 @@
 
 Journey-and-supplies review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/trailmixture/
 
-Current version: 1.13
+Current version: 1.14
 
+- v1.14:
+  - **Empty art slots** (nothing changes until pictures are added): `BG_ART2` (a second far painting per region, file `bg-<region>-2.webp`; `bg2()` crossfades its left edge into the first painting once, so the tiles run first, first mirrored, second, second mirrored), `night` in `BG_ART` (file `bg-night.webp`, used by the night cutscene), and `PROP_ART` (painted roadside plants `prop-pine|tree|rock|reed.webp`, sizes in `PROP_H`). ART-BRIEF Set 6 lists them.
+  - Fix: a carried-over question that comes back in the end-of-trip review now shows the review label, not "From an earlier day".
+  - A saved `S.owe` that is not a list is reset on load.
+  - Student Guide and Instructor Guide (Desktop folder) updated for the missed-question review; each is one page.
 - v1.13:
   - **Missed questions carry to a later day.** A question missed on any trip except Trail School is remembered (`S.owe`: bank id, chapter, date; the newest 12; new-numbers and lab questions are not kept). The next Daily Trail on a later day opens with one of them (`oweQ`, chip "From an earlier day"). A first-try answer anywhere clears it; another miss keeps it for another day.
   - The bear event now says dusk and a food locker, to match its picture.
