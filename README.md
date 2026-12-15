@@ -2,8 +2,9 @@
 
 Journey-and-supplies review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/trailmixture/
 
-Current version: 1.18
+Current version: 1.19
 
+- v1.19: the two paintings of a region now join with a crossfade loop (painting 1 → 2 → 1) instead of mirror copies, so no landmark appears twice as a mirror pair. Night camp draws dark pine silhouettes instead of daytime trees. A number answer with no sig-fig count shows the zeros its explanation uses (7.60, not 7.6). Trail School spans its row on wide screens.
 - v1.18: desktop layout (screens wider than 1000 px; phones and tablets are unchanged). The trail picture is 280 px tall and the cart and crew scale up with it (`u` cap 32). Stats, crew and pace share one row. The question, answers and buttons sit in a centered column up to 720 px wide. The Trail Journal is open at camp and folds when a trip starts. Trip tiles are larger, two per row.
 - v1.17: **Rich answer box.** Typed answers format as the student types: `^` makes a superscript and `_` a subscript (10^23, H_2O), from the shared file `games/brand/richbox.v1.js` (`ddRich`, the same box as Mole-ky Way!). The checker reads the same text as before (`^` kept, `_` dropped). If the shared file did not load, the box works as plain text.
 - v1.16: Set 6 art in (10 pictures): a second far painting for each of the five regions (`bg-*-2.webp`), a night ridge for the night cutscene (`bg-night.webp`) and painted roadside pine, tree, rock and reeds (`prop-*.webp`). The slots from v1.14 are now filled; no other change.
