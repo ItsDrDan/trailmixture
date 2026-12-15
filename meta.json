@@ -2,7 +2,7 @@
   "title": "Trail Mixture! — ItsDrDan",
   "author": "Dr. Dan (ItsDrDan)",
   "course": "CHEM 3A, CHEM 1A",
-  "description": "Trail-journey review for all of CHEM 3A. Digby the mole pulls a lab cart from Base Camp to Summit Station, with one stop per chapter (14 stops, then a mixed Summit climb). Every answer is a day on the trail: right on the first try rolls the cart 20 miles, a later try 12, Show answer 6. Students manage food, crew health, spare parts and coins, set a pace (Easy, Steady, Push), handle trail events (a cracked wheel, storms, berry patches, traders, fog), cross four rivers, and trade, rest or forage at each stop. Trips: Trail School (practice, nothing can be lost), The Long Trail (saved on the device), Day Hike (one chapter) and Summit Climb (whole course). No timer and no game over: trouble costs days, never the game. Questions come live from the shared question bank (CHEM 3A items from 20 games and Final Boss), each with a hint, an explanation and a reason for every wrong choice. Deep links ?school=1, ?trail=1, ?ch=6, ?summit=1. v1.2 adds: a CHEM 1A trail (?course=1A, OpenStax chapters 1 to 11, saved apart from 3A); a crew of four with their own health; 23 trail events; lab-skill questions (read a graduated cylinder or a buret, pick the glassware); class method cards, a second chance on the same skill after a miss, and new-numbers calculation questions; a trail report at each stop with the game and video to practice next; Daily Trail with a streak; Weak-Spot Detour built from the chapters a student misses most; a proof-of-practice code; an opt-in class board with a team goal; and sound that starts off.",
+  "description": "Trail-journey review for all of CHEM 3A. Digby the mole pulls a lab cart from Base Camp to Summit Station, with one stop per chapter (14 stops, then a mixed Summit climb). Every answer is a day on the trail: right on the first try rolls the cart 20 miles, a later try 12, Show answer 6. Students manage food, crew health, spare parts and coins, set a pace (Easy, Steady, Push), handle trail events (a cracked wheel, storms, berry patches, traders, fog), cross four rivers, and trade, rest or forage at each stop. Trips: Trail School (practice, nothing can be lost), The Long Trail (saved on the device), Day Hike (one chapter) and Summit Climb (whole course). No timer and no game over: trouble costs days, never the game. Questions come live from the shared question bank (CHEM 3A items from 20 games and Final Boss), each with a hint, an explanation and a reason for every wrong choice. Deep links ?school=1, ?trail=1, ?ch=6, ?summit=1. v1.2 adds: a CHEM 1A trail (?course=1A, OpenStax chapters 1 to 11, saved apart from 3A); a crew of four with their own health; 23 trail events; lab-skill questions (read a graduated cylinder or a buret, pick the glassware); class method cards, a second chance on the same skill after a miss, and new-numbers calculation questions; a trail report at each stop with the game and video to practice next; Daily Trail with a streak; Weak-Spot Detour built from the chapters a student misses most; a proof-of-practice code; an opt-in class board with a team goal; and sound that starts off. v1.3 adds animated cutscenes on the Long Trail (Base Camp, each stop, a halfway night camp, Summit Station), an Exam Prep Trail for the chapters on the next exam, a Support mode (larger text, read aloud, no motion, gentle trail), thermometer, ruler and balance questions, and an offline copy and lesson videos for CHEM 1A.",
   "tags": [
     "chemistry",
     "CHEM 3A",
@@ -15,7 +15,7 @@
     "daily",
     "class board"
   ],
-  "version": "1.2.1",
+  "version": "1.3",
   "status": "working",
   "provides": [
     {
@@ -37,6 +37,16 @@
       "what": "Journey-game extras built on the Mole-ky Way! pieces: crew of four with per-member health, Daily Trail with a streak, Weak-Spot Detour (weakChs + legPool), trail report with links from questionbank/skills.json, proof-of-practice code (salt trailmixture-proof-1), class board at tmboards",
       "where": "index.html (hp/riders, dailyCh, weakChs, tripReport, pf*, lb*)",
       "use": "The class board and proof code are the Mole-ky Way! code with new names; change both games together if the format changes"
+    },
+    {
+      "what": "Animated cutscene player on a game canvas: a timeline of captions under a code-drawn scene (dawn departure, arrival at a painted stop, night camp with campfire and fireflies, summit with snow and fireworks), film bars, Skip/Continue, a still last frame for reduced motion, and a story log",
+      "where": "index.html (CUTS, STORY, playCut, cutCaps, endCut, drawCut, renderStory)",
+      "use": "Add a scene: one entry in CUTS {dur, bio, title, cap:[[seconds, text]]} and a branch in drawCut; call playCut(key, callback) where it should play"
+    },
+    {
+      "what": "Thermometer, ruler and weigh-by-difference lab questions with SVG pictures (same question shape as labQ)",
+      "where": "index.html (thermSvg, rulerSvg, balSvg, inside labQ)",
+      "use": "Copy the three SVG functions with labMC"
     }
   ]
 }

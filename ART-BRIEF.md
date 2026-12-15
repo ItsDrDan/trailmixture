@@ -83,6 +83,59 @@ File name: `sprite-cart.png`
 
 The game will use it in place of the simple drawn cart in the moving trail scene.
 
+## Set 2 (optional): event pictures, story pictures and one CHEM 1A stop
+
+Ask for these in the same chat, so the style stays the same. The game works without them: it shows an emoji for each event and an animated scene for each story moment. Each picture you send replaces one of those.
+
+### Event pictures (24)
+
+Same style as the stop badges, but **no gold ring and no circle**: a **square picture, 1024 × 1024**, with a soft plain background color that fills the whole square (no transparency needed). One clear subject, bold outlines, readable at 72 pixels. **No words, letters or numbers.** Digby (the mole in the yellow hard hat) and his lab cart can appear where it fits.
+
+| File name | Picture |
+|---|---|
+| `event-wheel.png` | A cracked wooden cart wheel leaning on a rock |
+| `event-storm.png` | Dark storm cloud with rain and one lightning bolt over the trail |
+| `event-berries.png` | A bush full of blueberries with a small basket |
+| `event-sick.png` | A crew member resting under a blanket with a thermometer |
+| `event-trader.png` | A friendly trader waving beside her small supply cart |
+| `event-shortcut.png` | A fork in the trail with an old blank wooden signpost |
+| `event-spill.png` | A wooden crate sliding off the back of the cart on a hill |
+| `event-spring.png` | A clear spring bubbling between rocks, with a canteen |
+| `event-fog.png` | The trail fading into thick fog, one trail marker barely showing |
+| `event-tunnel.png` | Digby sniffing at a round tunnel opening in a hillside |
+| `event-raccoon.png` | Two raccoons reaching into a food crate at night |
+| `event-stew.png` | A pot of stew over a campfire with bowls around it |
+| `event-bridge.png` | A rope bridge swaying over a gorge |
+| `event-blister.png` | A hiking boot off beside a foot with a bandage |
+| `event-mud.png` | A mudslide covering the trail, with a shovel stuck in it |
+| `event-stars.png` | A night sky with shooting stars over a quiet camp |
+| `event-flask.png` | A cracked Erlenmeyer flask leaking a little liquid on the ground |
+| `event-market.png` | A small trail market stall with a striped awning and crates |
+| `event-bees.png` | A beehive on a branch with a few bees buzzing out |
+| `event-heat.png` | A blazing sun over a dry, shimmering trail |
+| `event-pack.png` | A backpack left on a trail-side rock with a small blank note |
+| `event-clerk.png` | A supply clerk at a counter holding a graduated cylinder |
+| `event-hungry.png` | An empty open food crate with a single crumb |
+| `event-river.png` | A wide river crossing the trail, with a small raft at the bank |
+
+### Story pictures (3)
+
+Wide scenes, **1536 × 864 (16:9)**, full painted background, same style. No words.
+
+| File name | Scene |
+|---|---|
+| `story-start.png` | Dawn at Base Camp: Digby harnessed to the loaded lab cart, the crew of four waving, the trail leading off toward far mountains |
+| `story-half.png` | Night camp at the halfway point: campfire, a small tent, the parked cart, Digby asleep, a sky full of stars with one shooting star |
+| `story-summit.png` | Summit Station in the snow: Digby planting a red flag beside the cart, the crew cheering, fireworks in the sky |
+
+### One CHEM 1A stop badge
+
+Same format as the other stop badges (gold ring, 1024 × 1024, no words).
+
+| File name | Picture |
+|---|---|
+| `stop-1a-8.png` | **Orbital Overlook**: a forest lookout platform on a cliff, with soft overlapping cloud shapes below that look like dumbbell-shaped orbital lobes |
+
 ## When you're done
 
 Put the PNG files in a folder (for example `Desktop/Trail Mixture art/`) and tell Claude where they are. Claude will crop them, convert them to small `.webp` files, add them to the game and the Study Hub, and check how they look on a phone. A partial set is fine: the game keeps its drawn icons for any picture that is missing. The logo alone is enough to give the game its picture on the Study Hub.

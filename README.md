@@ -2,8 +2,15 @@
 
 Journey-and-supplies review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/trailmixture/
 
-Current version: 1.2.1
+Current version: 1.3
 
+- v1.3:
+  - **🎬 Animated cutscenes** on the Long Trail, drawn in code on the trail canvas (`drawCut`, `CUTS`, `STORY`): leaving Base Camp, rolling into each stop, the halfway night camp, and Summit Station with fireworks. Each plays once (`S.cuts`), can be skipped, and its text is kept under **📖 Story so far** in the Trail Journal. With reduced motion or Support mode the last frame is shown still with all the text.
+  - **📝 Exam Prep Trail**: the student picks the chapters on the next exam (or all of them). 100 miles, the same share of questions from each chapter. Link: `?exam=1.2.3`.
+  - **♿ Support mode** (`?dsps=1` or the ♿ button): larger text, a Read aloud button on each question, no motion, and a gentle trail where trouble costs days but never food or health.
+  - **Lab skills**: thermometer, ruler and weigh-by-difference balance questions join the cylinder, buret and glassware ones (`thermSvg`, `rulerSvg`, `balSvg`).
+  - **CHEM 1A**: an offline copy (5 Final Boss 1A items per chapter) and a lesson video for each chapter, both written by `tools/build-snapshot.js`. No class method cards for 1A yet.
+  - **Picture slots**: `EVENT_ART` and `STORY_ART` list the painted event and story pictures that exist in `assets/` (none yet; see ART-BRIEF.md, Set 2). Add the name to the list when the picture is added.
 - v1.2.1: painted Digby and cart in the moving trail scene (`assets/sprite-cart.webp`).
 - v1.2 (everything below reuses the shared files Mole-ky Way! uses; nothing was built twice):
   - **CHEM 1A trail**: add `?course=1A`. 11 stops for OpenStax chapters 1 to 11, the Final Boss 1A bank for the Summit, progress saved apart from CHEM 3A. Each 1A stop borrows a painted picture from the 3A set. No offline copy and no lesson videos for 1A yet.
