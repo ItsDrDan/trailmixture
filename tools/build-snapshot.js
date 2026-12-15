@@ -12,9 +12,12 @@ const file = fs.readdirSync(ROOT).filter(f => /^(index|trail-mixture-game-v\d+)\
 const bank = JSON.parse(fs.readFileSync(path.join(QB, 'bank', 'final-exam-3a.json'), 'utf8'));
 const NEEDS_VISUAL = /((in|from|use|using) the (table|graph|figure|diagram|image)\b|schematic graph|the (table|graph|figure|diagram|image) (shows|below|above)|shown (above|below))/i;
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const UNIT3B = [0, 1, 2, 3, 4, 5, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15];   /* CHEM 3B: bank unit → book chapter (games/data/chapters.js) */
+const tagsOf = (C, ch) => C === '3B' ? UNIT3B.map((c, u) => u && c === ch ? '3B-' + u : '').filter(Boolean) : [C + '-' + ch];
 function take5(bank, C, nCh) { const items = [];
 for (let ch = 1; ch <= nCh; ch++) {
-  const ok = bank.filter(q => q.type === 'mc' && q.chapters.includes(C + '-' + ch) && q.choices.length === 4 && q.difficulty <= 2 && q.hint && q.explain &&
+  const tags = tagsOf(C, ch);
+  const ok = bank.filter(q => q.type === 'mc' && q.chapters.some(t => tags.includes(t)) && q.choices.length === 4 && q.difficulty <= 2 && q.hint && q.explain &&
     Array.isArray(q.why) && q.why.filter(Boolean).length === 3 && !NEEDS_VISUAL.test(q.prompt) && !/<(svg|table|img)/.test(JSON.stringify(q.html || '')));
   const bySkill = {}; ok.forEach(q => (bySkill[q.skill] = bySkill[q.skill] || []).push(q));
   const keys = Object.keys(bySkill).sort(), take = []; let i = 0;
@@ -27,13 +30,13 @@ for (let ch = 1; ch <= nCh; ch++) {
   }
 }
 return items; }
-const items = take5(bank, '3A', 14), i1a = take5(JSON.parse(fs.readFileSync(path.join(QB, 'bank', 'final-exam-1a.json'), 'utf8')), '1A', 11);
+const items = take5(bank, '3A', 14), i1a = take5(JSON.parse(fs.readFileSync(path.join(QB, 'bank', 'final-exam-1a.json'), 'utf8')), '1A', 11), i3b = take5(JSON.parse(fs.readFileSync(path.join(QB, 'bank', 'final-exam-3b.json'), 'utf8')), '3B', 15);
 global.window = {}; require(path.join(GAMES, 'data', 'hub.js'));
 const H = window.HUB_DATA;
-function vidsFor(C) { const c = H.courses.find(x => x.id === C), vids = {}; for (const ch of c.chapters) { if (!/^\d+$/.test(String(ch.id))) continue; const v = (ch.videos || []).map(id => H.videos.find(x => x.id === id)).find(Boolean); if (v) vids[ch.id] = [v.id, v.title]; } return vids; }
-const vids = vidsFor('3A'), v1a = vidsFor('1A');
-const block = '/*BANK-SNAPSHOT-START (written by tools/build-snapshot.js; do not edit by hand)*/\nwindow.BANK_SNAPSHOT=' + JSON.stringify({ videos: vids, items, v1a, i1a }).replace(/<\/script/gi, '<\\/script') + ';\n/*BANK-SNAPSHOT-END*/';
+function vidsFor(C) { const c = H.courses.find(x => x.id === C), vids = {}; for (const ch of c.chapters) { if (!/^\d+$/.test(String(ch.id))) continue; const v = (ch.videos || []).map(id => H.videos.find(x => x.id === id)).find(Boolean); const k = C === '3B' ? UNIT3B[+ch.id] : ch.id; if (v && k && !vids[k]) vids[k] = [v.id, v.title]; } return vids; }   /* the 3B hub lists old unit numbers: keyed here by book chapter */
+const vids = vidsFor('3A'), v1a = vidsFor('1A'), v3b = vidsFor('3B');
+const block = '/*BANK-SNAPSHOT-START (written by tools/build-snapshot.js; do not edit by hand)*/\nwindow.BANK_SNAPSHOT=' + JSON.stringify({ videos: vids, items, v1a, i1a, v3b, i3b }).replace(/<\/script/gi, '<\\/script') + ';\n/*BANK-SNAPSHOT-END*/';
 const p = path.join(ROOT, file), html = fs.readFileSync(p, 'utf8'), re = /\/\*BANK-SNAPSHOT-START[\s\S]*?\/\*BANK-SNAPSHOT-END\*\//;
 if (!re.test(html)) throw new Error('snapshot markers not found in ' + file);
 fs.writeFileSync(p, html.replace(re, () => block));
-console.log(`${file}: ${items.length} + ${i1a.length} (1A) snapshot items, ${Object.keys(vids).length} + ${Object.keys(v1a).length} (1A) chapter videos, ${(block.length / 1024).toFixed(0)} KB`);
+console.log(`${file}: ${items.length} + ${i1a.length} (1A) + ${i3b.length} (3B) snapshot items, ${Object.keys(vids).length} + ${Object.keys(v1a).length} (1A) + ${Object.keys(v3b).length} (3B) chapter videos, ${(block.length / 1024).toFixed(0)} KB`);

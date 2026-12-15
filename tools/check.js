@@ -15,13 +15,22 @@ scripts.forEach((s, i) => { try { new Function(s); } catch (e) { ok(false, 'scri
 const win = {}; try { new Function('window', scripts[0])(win); } catch (e) { ok(false, 'snapshot script throws: ' + e.message); }
 const snap = win.BANK_SNAPSHOT || { items: [], videos: {} };
 const game = scripts[1] || '';
-const grab = (name, end, is1A) => { const m = game.match(new RegExp('const ' + name + '=([\\s\\S]*?)' + end)); try { return m ? new Function('IS1A', 'return ' + m[1])(!!is1A) : null; } catch (e) { return null; } };
+/* course: false/undefined = CHEM 3A, true or '1A' = CHEM 1A, '3B' = CHEM 3B */
+const grab = (name, end, course) => { const m = game.match(new RegExp('const ' + name + '=([\\s\\S]*?)' + end)); try { return m ? new Function('IS1A', 'IS3B', 'return ' + m[1])(course === true || course === '1A', course === '3B') : null; } catch (e) { return null; } };
 const STOPS = grab('STOPS', ';\\nconst SUMMIT') || [], BIO = grab('BIO', ';\\nconst sky') || {}, EVENTS = grab('EVENTS', ';\\nconst RANDOM_EVENTS') || {}, RANDOM = grab('RANDOM_EVENTS', ';\\n') || [], RIVERS = grab('RIVERS', ';') || {};
 /* the CHEM 1A trail (?course=1A): 11 OpenStax chapters, each borrowing a painted stop picture */
 const STOPS1A = grab('STOPS', ';\\nconst SUMMIT', true) || [], RIVERS1A = grab('RIVERS', ';', true) || {};
 ok(STOPS1A.length === 11 && STOPS1A.every((s, i) => s.ch === i + 1), 'CHEM 1A STOPS must list chapters 1 to 11 in order');
 for (const s of STOPS1A) { ok(BIO[s.bio] && BIO[s.bio].length === 7, '1A stop ' + s.name + ': scenery is not in BIO'); ok(/^stop-(1a-)?\d+$/.test(s.art || '') && fs.existsSync(path.join(ROOT, 'assets', s.art + '.webp')), '1A stop ' + s.name + ': art picture is missing'); }
 ok(Object.keys(RIVERS1A).length === 4 && Object.keys(RIVERS1A).every(k => +k >= 1 && +k <= 10), 'CHEM 1A RIVERS: 4 rivers on legs 1 to 10');
+/* the CHEM 3B trail (?course=3B): the book's 15 chapters, each borrowing a painted stop picture; the bank's 17 units map onto them (UNIT3B) */
+const STOPS3B = grab('STOPS', ';\\nconst SUMMIT', '3B') || [], RIVERS3B = grab('RIVERS', ';', '3B') || {}, PLACE3B = grab('PLACE', ',BASE_FT', '3B') || [];
+ok(STOPS3B.length === 15 && STOPS3B.every((s, i) => s.ch === i + 1), 'CHEM 3B STOPS must list chapters 1 to 15 in order');
+ok(new Set(STOPS3B.map(s => s.name)).size === 15 && STOPS3B.every(s => !STOPS.concat(STOPS1A).some(x => x.name === s.name)), 'CHEM 3B stop names must be different from each other and from the other trails');
+for (const s of STOPS3B) { ok(BIO[s.bio] && BIO[s.bio].length === 7, '3B stop ' + s.name + ': scenery is not in BIO'); ok(/^stop-(1a-)?\d+$/.test(s.art || '') && fs.existsSync(path.join(ROOT, 'assets', s.art + '.webp')), '3B stop ' + s.name + ': art picture is missing'); }
+ok(PLACE3B.length === 15, 'CHEM 3B PLACE needs one place per stop (found ' + PLACE3B.length + ')');
+ok(Object.keys(RIVERS3B).length === 4 && Object.keys(RIVERS3B).every(k => +k >= 1 && +k <= 14), 'CHEM 3B RIVERS: 4 rivers on legs 1 to 14');
+{ const u = /const UNIT3B=\[([^\]]*)\]/.exec(game), m = u && u[1].split(',').map(Number); ok(!!m && m.length === 18 && m[0] === 0 && [...Array(15)].every((_, i) => m.includes(i + 1)), 'UNIT3B maps the 17 bank units onto all 15 book chapters'); }
 ok(STOPS.length === 14 && STOPS.every((s, i) => s.ch === i + 1), 'STOPS must list chapters 1 to 14 in order (found ' + STOPS.map(s => s.ch).join(',') + ')');
 ok(new Set(STOPS.map(s => s.name)).size === 14, 'stop names must be different');
 for (const s of STOPS) ok(BIO[s.bio] && BIO[s.bio].length === 7, 'stop ' + s.name + ': scenery "' + s.bio + '" is not in BIO');
@@ -69,17 +78,18 @@ for (const k of ['school', 'daily', 'trail', 'hike', 'detour', 'exam', 'summit']
 for (const s of ['methods.v1.js', 'gen.js', 'namefilter.js']) ok(html.includes(s), 'shared script not loaded: ' + s);
 ok(/tmboards/.test(game) && !/mwboards/.test(game), 'the class board must use its own tmboards path');
 ok(/trailmixture-proof-1/.test(game), 'the proof-of-practice code needs its own check word');
+ok((snap.i3b || []).length === 75, 'the offline copy needs 75 CHEM 3B items (run tools/build-snapshot.js)');
 ok((snap.i1a || []).length === 55 && Object.keys(snap.v1a || {}).length >= 11, 'the offline copy needs 55 CHEM 1A items and a video for each 1A chapter (run tools/build-snapshot.js)');
 for (const s of ['function drawCut', 'function playCut', 'function easyApply', 'function thermSvg', 'function rulerSvg', 'function balSvg', 'id="storyLog"', 'id="examBox"', 'function drawCrew', 'function drawFx', 'function cutSnd', 'function replay(', 'function renderShelf', 'id="shelf"', 'const JOBS=', 'function renderCert', 'function bgPaint', 'R.miss', 'async function oweQ', 'S.owe', 'id="redoBtn"', 'id="welcome"', 'id="moreTrips"', 'const REF_GROUPS', 'function placeNow', 'const NOTE=', 'function forkSwap', 'function drawSky2', 'const so=']) ok(html.includes(s), 'missing piece: ' + s);
 // v1.4: every stop (both courses) has a souvenir
-{ const sv = /const SOUV=\{([\s\S]*?)\};/.exec(html); ok(!!sv, 'SOUV table found'); for (const n of new Set(STOPS.concat(STOPS1A).map(s => s.name))) ok(sv && sv[1].includes("'" + n + "':"), 'souvenir for ' + n); }
-{ const names = (game.match(/const STORY=\{[\s\S]*?\};/) || [''])[0]; for (const C of [false, true]) for (const s of grab('STOPS', ';', C)) ok(names.includes("'" + s.name + "'"), 'no story line for the stop ' + s.name); }
+{ const sv = /const SOUV=\{([\s\S]*?)\};/.exec(html), s3 = /Object\.assign\(SOUV,\{([\s\S]*?)\}\);/.exec(html), all = (sv ? sv[1] : '') + (s3 ? s3[1] : ''); ok(!!sv, 'SOUV table found'); for (const n of new Set(STOPS.concat(STOPS1A, STOPS3B).map(s => s.name))) ok(all.includes("'" + n + "':"), 'souvenir for ' + n); }
+{ const names = (game.match(/const STORY=\{[\s\S]*?\};/) || [''])[0] + (game.match(/Object\.assign\(STORY,\{[\s\S]*?\}\);/) || [''])[0], notes = (game.match(/Object\.assign\(NOTE,\{[\s\S]*?\}\);/) || [''])[0]; for (const C of [false, true, '3B']) for (const s of grab('STOPS', ';\\nconst SUMMIT', C)) ok(names.includes("'" + s.name + "'"), 'no story line for the stop ' + s.name); for (const s of STOPS3B) ok(notes.includes("'" + s.name + "'"), 'no trail note for the 3B stop ' + s.name); }
 for (const k of (game.match(/const EVENT_ART=\[([^\]]*)\]/) || ['', ''])[1].split(',').map(x => x.replace(/['\s]/g, '')).filter(Boolean)) ok(fs.existsSync(path.join(ROOT, 'assets', 'event-' + k + '.webp')), 'EVENT_ART lists ' + k + ' but assets/event-' + k + '.webp is missing');
 ok(Object.keys(EVENTS).length >= 23, 'expected 23 or more events');
 { const ea = (game.match(/const EVENT_ART=\[([^\]]*)\]/) || ['', ''])[1].split(',').map(x => x.replace(/['\s]/g, '')).filter(Boolean); for (const k of ea) ok(k === 'river' || !!EVENTS[k], 'EVENT_ART lists ' + k + ', which is not an event');   /* an event with no picture yet shows its emoji */
   for (const k of (game.match(/STORY_ART=\[([^\]]*)\]/) || ['', ''])[1].split(',').map(x => x.replace(/['\s]/g, '')).filter(Boolean)) ok(fs.existsSync(path.join(ROOT, 'assets', 'story-' + k + '.webp')), 'STORY_ART lists ' + k + ' but assets/story-' + k + '.webp is missing'); }
 // v1.6: forks leave two stops to choose from in both courses, the trail order is only read through so(), and Set 3 pictures that are listed exist
-{ const fk = /const FORKS=IS1A\?\[(\d+),(\d+)\]:\[(\d+),(\d+)\]/.exec(game); ok(!!fk, 'FORKS found'); if (fk) { ok(+fk[2] + 2 < STOPS1A.length && +fk[1] + 2 < +fk[2] + 1, '1A forks fit the trail and do not overlap'); ok(+fk[4] + 2 < STOPS.length && +fk[3] + 2 < +fk[4] + 1, '3A forks fit the trail and do not overlap'); }
+{ const fk = /const FORKS=IS1A\?\[(\d+),(\d+)\]:IS3B\?\[(\d+),(\d+)\]:\[(\d+),(\d+)\]/.exec(game); ok(!!fk, 'FORKS found'); if (fk) { ok(+fk[2] + 2 < STOPS1A.length && +fk[1] + 2 < +fk[2] + 1, '1A forks fit the trail and do not overlap'); ok(+fk[4] + 2 < STOPS3B.length && +fk[3] + 2 < +fk[4] + 1, '3B forks fit the trail and do not overlap'); ok(+fk[6] + 2 < STOPS.length && +fk[5] + 2 < +fk[6] + 1, '3A forks fit the trail and do not overlap'); }
   ok((game.match(/STOPS\[T\.leg[^\]]*\]/g) || []).length === 1, 'only the Daily Trail may read STOPS[T.leg] directly; the Long Trail must use so()');
   for (const [list, pre, suf = ''] of [['SOUV_ART', 'souv-'], ['CREW_ART', 'crew-'], ['BG_ART', 'bg-'], ['BG_ART2', 'bg-', '-2'], ['PROP_ART', 'prop-']]) for (const k of (game.match(new RegExp(list + '=\\[([^\\]]*)\\]')) || ['', ''])[1].split(',').map(x => x.replace(/['\s]/g, '')).filter(Boolean)) ok(fs.existsSync(path.join(ROOT, 'assets', pre + k + suf + '.webp')), list + ' lists ' + k + ' but its picture is missing'); }
 console.log(bad ? `${bad} problem(s) in ${file}` : `OK · ${file}: 14 stops, ${art.length} pictures, ${Object.keys(EVENTS).length} events, ${snap.items.length} snapshot items, ${Object.keys(snap.videos).length} videos, tour wired`);
