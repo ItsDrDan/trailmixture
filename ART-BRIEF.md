@@ -219,6 +219,22 @@ These events are new in v1.8 and show an emoji until their picture arrives.
 | `story-half.png` | Night camp among giant sequoias. A small campfire, the crew around it, a sky full of stars between the treetops. |
 | `story-summit.png` | Digby plants a red flag on a snowy granite summit. The crew cheers, and the Valley lies far below. |
 
+## Set 5 (optional): trail backgrounds
+
+The far scenery behind the moving cart. The game still draws the sky, sun, clouds, road, roadside trees, weather and the cart itself. Each picture replaces the plain drawn hills for its region.
+
+Each one: **wide, 1536 × 1024, transparent sky** (everything above the skyline is transparent), scenery across the full width and touching the left, right and bottom edges. Keep the bottom tenth plain grass or ground with nothing important in it: the game fades it into the ground. No road, no people, no animals, no cart, no sun, no clouds, no words. The game mirrors the picture end to end, so it does not have to tile.
+
+| File name | Region | Picture |
+|---|---|---|
+| `bg-valley.png` | Central Valley | Flat farmland with rows of blossoming orchard trees, a far barn, low blue mountains on the horizon |
+| `bg-foothills.png` | Sierra foothills | Rolling golden hills with scattered oak trees, blue mountains behind |
+| `bg-forest.png` | Sequoia | Giant red-brown sequoia trunks among green firs, a hazy ridge behind |
+| `bg-granite.png` | Kings Canyon | Pale gray granite cliffs and domes with pines on the ledges, a deep valley between |
+| `bg-high.png` | Yosemite and the High Sierra | Jagged snow-capped granite peaks above the tree line, a few small pines, snow patches |
+
+The game uses each one for these trail regions (`BG_OF` in index.html): valley = orchard; foothills = foothill, meadow; forest = grove, forest, marsh; granite = granite, canyon, lake; high = cloud, snow, alpenglow, peak.
+
 ## When you're done
 
 Put the PNG files in a folder (for example `Desktop/Trail Mixture art/`) and tell Claude where they are. Claude will crop them, convert them to small `.webp` files, add them to the game and the Study Hub, and check how they look on a phone. A partial set is fine: the game keeps its drawn icons for any picture that is missing. The logo alone is enough to give the game its picture on the Study Hub.
