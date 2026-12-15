@@ -187,6 +187,14 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#fff8e6;border:3px solid #f0cf86;border-radius:16px;padding:12px 18px;font-weight:800;pointer-events:none;transition:.3s;z-index:50;max-width:92vw}.toast.on{opacity:1;transform:translate(-50%,0)}
 .confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 3s linear forwards;z-index:40;pointer-events:none}@keyframes fall{to{transform:translateY(calc(var(--ddVh,1vh)*105)) rotate(720deg)}}
 @media(max-width:1000px){.main{grid-template-columns:1fr;grid-template-areas:"card" "ref" "jour" "board" "vid"}}
+/* wide screens: a taller trail picture, stats + crew + pace in one row, the question in a centered column, larger trip tiles. Phones and tablets keep the layout above. */
+@media(min-width:1001px){.scene{height:250px;margin:10px 0 8px}.main{grid-template-rows:auto auto auto 1fr}
+ body.intrip .hero{padding-top:8px;padding-bottom:8px}body.intrip .subtitle,body.intrip .hero .badge{display:none}body.intrip .hero h1{font-size:28px;margin:0}body.intrip .logo{width:52px;flex-basis:52px}
+ /* the one-row stats + crew + pace needs a card at least ~800 px wide; narrower laptops keep them stacked */
+ @media(min-width:1240px){#practice:not(.hidden){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,1fr);column-gap:12px;align-items:center}#practice>*{grid-column:1/-1;min-width:0}
+ #practice>#statBar{grid-column:1}#practice>#crewRow{grid-column:2;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}#practice>#paceRow{grid-column:3;margin:0}#paceRow>span{display:none}#paceRow button{font-size:13.5px;padding:0 4px}.stat b{font-size:19px}}
+ #qPrompt,#qArea,#btnRow,#hintBox,#fb,#nextBottom{width:100%;max-width:720px;margin-left:auto;margin-right:auto}
+ .modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mode{grid-template-columns:76px 1fr;min-height:98px;padding:12px 16px;column-gap:14px}.mode .ic,.mode .ic.art{width:74px;height:74px}.mode .ic{font-size:34px}.mode b{font-size:20px}.mode small{font-size:14px}}
 @media(max-width:700px){.app{padding:10px}.card{padding:14px}.hero{padding:12px 14px}.subtitle{display:none}.logo{width:72px;flex-basis:72px}.options{grid-template-columns:1fr}
  .toprow h2{font-size:21px}.prompt{font-size:18px}.scene{height:118px;margin:8px 0 6px}.pace{margin:6px 0 0}.pace button{font-size:13.5px}.stat b{font-size:18px}.stat small{font-size:10.5px}.event b{font-size:17px}.event .ic{font-size:34px}}
 @media(max-width:380px){.store{grid-template-columns:1fr}.stat small{font-size:10px}}
@@ -767,7 +775,8 @@ function buildHome(){const fresh=!J.xp&&!J.correct&&!S.school,t=S.trip;
  $('courseSwitch').innerHTML=IS1A?'This is the <b>CHEM 1A</b> trail. <a href="./">Switch to CHEM 3A</a>':'Taking CHEM 1A? <a href="?course=1A">Switch to the CHEM 1A trail</a>';
  $('newTrail').classList.toggle('hidden',!S.trip);$('newTrail').textContent='Start the Long Trail over'}
 {let armed=0;$('newTrail').onclick=()=>{const b=$('newTrail');if(!armed){b.textContent='Tap again to start over at Base Camp';armed=setTimeout(()=>{armed=0;b.textContent='Start the Long Trail over'},4000);return}clearTimeout(armed);armed=0;S.trip=null;save();buildHome();toast('The Long Trail is back at Base Camp.')}}
-function showView(v){view=v;$('homeCard').classList.toggle('hidden',v!=='home');$('practice').classList.toggle('hidden',v!=='trail');
+function showView(v){view=v;if(!matchMedia('(max-width:1000px)').matches)$('journey').open=v==='home';document.body.classList.toggle('intrip',v==='trail');   /* wide screens: the Trail Journal is open at camp and folded during a trip */
+ $('homeCard').classList.toggle('hidden',v!=='home');$('practice').classList.toggle('hidden',v!=='trail');
  if(v==='trail'){size();if(!raf)raf=requestAnimationFrame(frame)}else{T=null;buildHome();renderJ();video()}MUSIC.sync()}
 /* Scrolling: only through ddView (embed.js), never scrollIntoView, which scrolls the Canvas page around the game */
 function goTop(){if(window.ddView){const el=view==='home'?$('homeCard'):$('practice');/* the whole trip card: title, scene, supplies, then the question */ddView.toQuestion(el,{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion(el,{behavior:'auto'}),250)}}
@@ -1036,7 +1045,7 @@ function drawCut(){const w=V.w,h=V.h,c=CUT.c,t=CUT.t,key=CUT.key,night=c.bio==='
  const gy=h*.66;cx.fillStyle=B[4];cx.fillRect(0,gy,w,h-gy);
  {const sp=110,first=Math.floor(V.x/sp)-1;for(let n=first;n<first+w/sp+3;n++){const r=seeded(n*31+T.leg*977+5);if(r()<.28)continue;const sx=n*sp+r()*70-V.x,s=h*(.16+r()*.12);plant(B[6],sx,gy+h*.045,s,r())}}
  const ry=h*.76,rh=h*.16;cx.fillStyle=B[5];cx.fillRect(0,ry,w,rh);cx.fillStyle='#00000012';for(let x=-((V.x)%46);x<w;x+=46)cx.fillRect(x,ry+rh*.46,20,3);
- const u=Math.max(10,Math.min(20,h*.108)),cartX=Math.max(u*(CREW_ART.length?8.8:4),w*.34),road=ry+rh*.72,sy=ry+rh*.3;
+ const u=Math.max(10,Math.min(32,h*.108)),cartX=Math.max(u*(CREW_ART.length?8.8:4),w*.34),road=ry+rh*.72,sy=ry+rh*.3;
  if(key==='start'){const bx=cartX-u*5.4-X;if(bx>-u*4)drawStop(bx,sy,u,'Base Camp','stop-base')}
  const px=cartX+u*6.7+(D-X);   /* where the stop stands as the cart rolls in */
  if(c.stop)drawStop(px,sy,u,c.stop.name,stopArt(c.stop));
@@ -1223,7 +1232,7 @@ function drawScene(){const w=V.w,h=V.h,L=leg(),B=BIO[L.bio]||BIO.meadow;cx.setTr
  critters(L,w,h,gy);
  /* plants beside the road */const sp=110,first=Math.floor(V.x/sp)-1;for(let n=first;n<first+w/sp+3;n++){const r=seeded(n*31+T.leg*977+5);if(r()<.28)continue;const sx=n*sp+r()*70-V.x,s=h*(.16+r()*.12);plant(B[6],sx,gy+h*.045,s,r())}
  const ry=h*.76,rh=h*.16;cx.fillStyle=B[5];cx.fillRect(0,ry,w,rh);cx.fillStyle='#00000012';for(let x=-((V.x)%46);x<w;x+=46)cx.fillRect(x,ry+rh*.46,20,3);
- const u=Math.max(10,Math.min(20,h*.108)),cartX=Math.max(u*(CREW_ART.length?8.8:4),w*.34),road=ry+rh*.72,lag=V.target-V.x,moving=lag>1.5;
+ const u=Math.max(10,Math.min(32,h*.108)),cartX=Math.max(u*(CREW_ART.length?8.8:4),w*.34),road=ry+rh*.72,lag=V.target-V.x,moving=lag>1.5;
  if(T.phase==='event'&&curEv&&curEv.river||state.use==='river'&&!state.done){const rx=cartX+u*3.6,rw=u*5;cx.fillStyle='#6fb7e8';cx.beginPath();cx.moveTo(rx,gy);cx.lineTo(rx+rw,gy);cx.lineTo(rx+rw+u*1.5,h);cx.lineTo(rx-u*1.5,h);cx.fill();cx.strokeStyle='#ffffffaa';cx.lineWidth=2;for(let i=0;i<4;i++){const yy=gy+(h-gy)*(.18+i*.22),ph=RM?0:V.t*2+i;cx.beginPath();cx.moveTo(rx+u*.3+Math.sin(ph)*4,yy);cx.quadraticCurveTo(rx+rw*.5,yy-5,rx+rw-u*.3+Math.sin(ph)*4,yy);cx.stroke()}}
  const sx=cartX+(L.len-T.miles)*PX+lag+u*3.4;if(sx<w+u*3)drawStop(sx,ry+rh*.3,u,L.name,stopArt(L));
  if(T.kind==='trail'){const px=cartX-u*6.5-T.miles*PX+lag;if(px>-u*3)drawStop(px,ry+rh*.3,u,'',T.leg===0?'stop-base':stopArt(so(T.leg-1)))}   /* the place you just left, behind the cart */
