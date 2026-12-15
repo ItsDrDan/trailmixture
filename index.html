@@ -129,7 +129,7 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 .fb details{margin-top:8px}.fb summary{cursor:pointer;font-weight:800;min-height:32px}.fb ul{margin:4px 0 0;padding-left:20px}
 .linkbtn{border:0;background:none;padding:0;color:#2f7fbf;font-weight:800;cursor:pointer;text-decoration:underline}
 .story{margin:10px 0 4px;background:#f6f1e4;border:2px solid #e6d7b0;border-radius:14px;padding:10px 14px;text-align:left}.story img{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:8px}.story b{display:block;font-size:17px;margin-bottom:2px}.story p{margin:6px 0 0;font-size:15.5px;font-weight:600;line-height:1.45}body.big .story p{font-size:19px}
-.slog{margin-top:10px;font-size:13.5px;font-weight:700}.slog summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.slog .story p{font-size:14px}
+.slog{margin-top:10px;font-size:13.5px;font-weight:700}.slog summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.slog,.rgrp{border-top:1px solid #e9e3d4}.rgrp:first-child{border-top:0}.rgrp>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:900;font-size:15px;list-style:none}.rgrp>summary::-webkit-details-marker,.slog>summary::-webkit-details-marker{display:none}.slog>summary{list-style:none}.slog>summary:after,.rgrp>summary:after{content:'▸';margin-left:auto;transition:transform .15s}.slog[open]>summary:after,.rgrp[open]>summary:after{transform:rotate(90deg)}.slog .story p{font-size:14px}
 .event img.evpic{width:72px;height:72px;border-radius:14px;object-fit:cover;display:block}
 .debrief{text-align:center;padding:6px 0 2px}.debrief .big{font-size:44px;letter-spacing:.1em;color:#e7a81c;line-height:1.1}.debrief .big i{font-style:normal;color:#d8dce0}
 .debrief .art{display:block;width:112px;height:112px;margin:0 auto 4px}.debrief h3{margin:6px 0 2px;font-size:24px;font-weight:900}.debrief p{margin:4px 0;color:var(--muted);font-weight:600}
@@ -232,8 +232,8 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 <details class="card side" id="refPanel"><summary>📜 Trail rules</summary><div class="body" id="refBody"></div></details>
 <details class="card side" id="journey"><summary>🧭 Trail Journal <span class="badge" id="jChip" style="margin-left:auto;margin-right:6px">Greenhorn</span></summary><div class="body">
  <div class="xprow"><span id="lvl">Level 1</span><div class="track"><div class="fill" id="xpFill"></div></div><span id="xpTxt">0 / 100 XP</span></div>
- <h4>📊 Chapter report</h4><div id="report"></div><h4>🔧 Skills to practice</h4><div id="weak"></div><details class="slog" id="storyLog"></details><h4>🎒 Trail souvenirs</h4><div class="shelf" id="shelf"></div><h4>🏅 Badges</h4><div class="badges" id="badges"></div>
- <h4>📋 Proof of practice</h4><div id="proof" class="lb"></div>
+ <h4>📊 Chapter report</h4><div id="report"></div><h4>🔧 Skills to practice</h4><div id="weak"></div><details class="slog" id="storyLog"></details><details class="slog"><summary>🎒 Trail souvenirs</summary><div class="shelf" id="shelf"></div></details><details class="slog"><summary>🏅 Badges</summary><div class="badges" id="badges"></div></details>
+ <details class="slog" id="proofBox"><summary>📋 Proof of practice</summary><div id="proof" class="lb"></div></details>
  <button class="btn" id="resetBtn" style="margin-top:10px;font-size:14px;min-height:44px;background:#fff;border:2px solid #d5dce2">Reset progress</button></div></details>
 <details class="card side" id="boardPanel"><summary>🏆 Class board <span class="badge" id="lbChip" style="margin-left:auto;margin-right:6px">Join</span></summary><div class="body lb" id="lbBody"></div></details>
 <details class="card side" id="videoPanel"><summary>🎥 Learn with Dr. Dan</summary><div class="body"><div class="vidcard" id="vidCard"></div><div class="vwrap"><iframe id="player" title="Dr. Dan video" loading="lazy" allow="encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe></div></div></details>
@@ -280,6 +280,14 @@ const STOPS=IS1A?[   /* CHEM 1A: OpenStax Chemistry 2e chapters 1–11. art = th
  {ch:13,name:'Balance Rock',title:'Chemical Equilibrium',bio:'granite'},
  {ch:14,name:'Half-Life Dome',title:'Radioactivity and Nuclear Chemistry',bio:'alpenglow'}];
 const SUMMIT={name:'Summit Station',title:'All chapters'},NS=STOPS.length;
+/* Where each stop sits on the map, in trail order for each course: [region, elevation in feet]. Round storybook numbers, shown on the small tag in the trail scene. */
+const PLACE=IS1A?[['Central Valley',350],['Sierra foothills',1700],['Sequoia',6400],['Sequoia',7800],['Kings Canyon',5000],['Kings Canyon',6200],['Kings Canyon',7000],['Yosemite',7200],['Yosemite',9900],['Yosemite',10500],['Yosemite',9700]]
+ :[['Central Valley',350],['Sierra foothills',1700],['Sequoia',5000],['Sequoia',4500],['Sequoia',6400],['Sequoia',9000],['Kings Canyon',10500],['Kings Canyon',12000],['Kings Canyon',10300],['Kings Canyon',5000],['Yosemite',8600],['Yosemite',4000],['Yosemite',7200],['Yosemite',8800]],BASE_FT=300,SUMMIT_FT=13100;
+function placeNow(){if(!T||T.kind==='school')return null;const L=leg(),f=Math.max(0,Math.min(1,T.miles/(L.len||1)));let a,b,r;
+ if(T.kind==='summit'||T.kind==='trail'&&T.leg>=STOPS.length){a=PLACE[NS-1][1];b=SUMMIT_FT;r='High Sierra'}
+ else{const i=T.kind==='trail'?STOPS.indexOf(so(T.leg)):L.ch?STOPS.findIndex(x=>x.ch===L.ch):-1;if(i<0)return null;const p=T.kind==='trail'?(T.leg?STOPS.indexOf(so(T.leg-1)):-1):i-1;a=p>=0?PLACE[p][1]:BASE_FT;b=PLACE[i][1];r=PLACE[i][0]}
+ return{r,ft:Math.round((a+(b-a)*f)/10)*10}}
+function drawTag(w,h){const p=placeNow();if(!p)return;const t=p.r+' · '+p.ft.toLocaleString('en-US')+' ft',fs=Math.max(10,Math.min(13,h*.085));cx.save();cx.font='800 '+fs+'px system-ui,-apple-system,sans-serif';const tw=cx.measureText(t).width,x=8,y=8,bh=fs+8;cx.fillStyle='rgba(255,253,246,.86)';rr(x,y,tw+14,bh,bh/2);cx.fill();cx.fillStyle='#3b4a55';cx.textBaseline='middle';cx.textAlign='left';cx.fillText(t,x+7,y+bh/2+.5);cx.restore()}
 const RIVERS=IS1A?{2:'Kaweah River',5:'Kings River',8:'Meltwater Creek',10:'Merced River'}:{3:'Kaweah River',7:'Meltwater Creek',10:'Kings River',13:'Merced River'};   /* crossed at the start of that leg (leg 3 = on the way to stop 4) */
 const KIND={school:'Trail School',daily:'Daily Trail',trail:'Long Trail',hike:'Day Hike',exam:'Exam Prep Trail',detour:'Weak-Spot Detour',summit:'Summit Climb'};
 const EXAM_MI=100,LEG_MI=100,SUMMIT_MI=120,SCHOOL_MI=60,DAILY_MI=60,DETOUR_MI=80,AGAIN_MI=5,FOOD_DAY=5,FOOD_MAX=150,PX=6;   /* PX = scene pixels per mile */
@@ -291,14 +299,14 @@ const JOBS=[['🧭','Navigator','+2 miles on every first-try answer'],['🍲','C
 const job=i=>!!(T&&Array.isArray(T.crew)&&T.crew[i]>=50);   /* each has their own health; the ❤️ number is the crew average. Under 25, a member rides in the cart and the cart goes 10% slower. */
 /* Trail events. Each choice: fx = what changes; solve = answer a question (first try → win, otherwise → lose); need = what you must have. */
 const EVENTS={
- wheel:{ic:'🛞',t:'A cart wheel cracks on a rock.',o:[
+ wheel:{ic:'🛞',t:'A cart wheel cracks on a granite slab.',o:[
   {l:'🔧 Use a spare part',need:'parts',fx:{parts:-1},m:'New wheel on. Back on the trail.'},
   {l:'🧠 Fix it yourself',solve:1,win:{fx:{},m:'Your patch holds. No part used.'},lose:{fx:{day:1},m:'The patch takes all day.'}},
   {l:'⏳ Wait for a passing cart',fx:{day:2},m:'Help comes two days later.'}]},
- storm:{ic:'⛈',t:'A thunderstorm rolls over the trail.',rain:1,o:[
+ storm:{ic:'⛈',t:'An afternoon thunderstorm builds over the Sierra crest.',rain:1,o:[
   {l:'⛺ Camp until it passes',fx:{day:1},m:'You stay dry and lose a day.'},
   {l:'🌧 Push through the rain',fx:{health:-12},m:'Everyone is soaked and tired.'}]},
- berries:{ic:'🫐',t:'{c} spots a berry patch beside the trail.',o:[
+ berries:{ic:'🫐',t:'{c} spots a wild blackberry patch beside the trail.',o:[
   {l:'🧺 Pick a few',fx:{food:10},m:'A nice snack for the road.'},
   {l:'🧠 Test which are safe, then pick them all',solve:1,win:{fx:{food:25},m:'You fill two baskets.'},lose:{fx:{food:5},m:'You only trust a handful.'}}]},
  sick:{ic:'🤒',t:'{c} wakes up with a fever.',o:[
@@ -311,17 +319,22 @@ const EVENTS={
  shortcut:{ic:'🪧',t:'The trail forks. An old sign points to a shortcut.',o:[
   {l:'🧠 Work out the faded map',solve:1,win:{fx:{miles:15},m:'The shortcut saves you 15 miles.'},lose:{fx:{day:1},m:'You circle back and lose a day.'}},
   {l:'➡️ Stay on the main trail',fx:{},m:'Slow and sure.'}]},
- spill:{ic:'📦',t:'A crate slides off the cart on a steep hill.',o:[
+ spill:{ic:'📦',t:'A crate slides off the cart on a steep switchback.',o:[
   {l:'🧠 Catch it',solve:1,win:{fx:{},m:'Nothing is lost.'},lose:{fx:{food:-10},m:'Some food rolls away.'}},
   {l:'🤷 Let it go',fx:{food:-10},m:'Some food rolls away.'}]},
- spring:{ic:'💧',t:'You find a clear, cold spring.',o:[{l:'🥤 Fill the canteens',fx:{health:10},m:'Everyone feels better.'}]},
+ spring:{ic:'💧',t:'You find a clear, cold snowmelt spring.',o:[{l:'🥤 Fill the canteens',fx:{health:10},m:'Everyone feels better.'}]},
  fog:{ic:'🌫',t:'Thick fog hides the trail markers.',o:[
   {l:'🧠 Find the way by compass',solve:1,win:{fx:{},m:'You stay on course.'},lose:{fx:{day:1},m:'You wander for a day.'}},
   {l:'⛺ Wait for it to lift',fx:{day:1},m:'The fog clears by morning.'}]},
  tunnel:{ic:'🕳',t:'Digby the mole sniffs out an old tunnel through the hill.',o:[{l:'🔦 Take the tunnel',fx:{miles:10},m:'You pop out 10 miles ahead.'}]},
- raccoon:{ic:'🦝',t:'Raccoons raid the food crate at night.',o:[{l:'📣 Chase them off',fx:{food:-8},m:'They get away with a few snacks.'}]},
- stew:{ic:'🍲',t:'Friendly travelers share their stew at camp.',o:[{l:'😋 Dig in',fx:{food:10,health:5},m:'A warm meal lifts everyone’s mood.'}]},
- bridge:{ic:'🌉',t:'A rope bridge sways over a gorge.',o:[
+ bear:{ic:'🐻',t:'A black bear sniffs around the food crate at night.',o:[{l:'📣 Make noise until it leaves',fx:{food:-8},m:'It gets away with a few snacks. Tomorrow the food goes in the bear box.'}]},
+ marmot:{ic:'🦫',t:'Marmots have chewed through a cart strap.',o:[
+  {l:'🔧 Use a spare part',need:'parts',fx:{parts:-1},m:'New strap on. Back on the trail.'},
+  {l:'🧠 Mend it yourself',solve:1,win:{fx:{},m:'Your knot holds. No part used.'},lose:{fx:{day:1},m:'The mending takes all day.'}}]},
+ flowers:{ic:'🌼',t:'The trail crosses a meadow full of wildflowers.',o:[{l:'🌸 Stop and rest a while',fx:{health:6},m:'Everyone feels lighter.'}]},
+ ranger:{ic:'🏕',t:'A ranger stops by camp to check how the food is stored.',o:[{l:'🧠 Show your camp checklist',solve:1,win:{fx:{coins:3},m:'A clean camp. She hands you a trail token worth 3 coins.'},lose:{fx:{},m:'She shows you how to latch the bear box. No harm done.'}}]},
+ stew:{ic:'🍲',t:'Friendly backpackers share their stew at camp.',o:[{l:'😋 Dig in',fx:{food:10,health:5},m:'A warm meal lifts everyone’s mood.'}]},
+ bridge:{ic:'🌉',t:'A rope bridge sways over a river gorge.',o:[
   {l:'🧠 Work out a safe load and cross',solve:1,win:{fx:{},m:'The bridge holds. You save a long walk.'},lose:{fx:{day:1},m:'You unload and carry everything across. It takes a day.'}},
   {l:'↩ Take the long way around',fx:{day:1},m:'A day longer, and no risk.'}]},
  blister:{ic:'🩹',t:'{c} has blisters from the long walk.',o:[
@@ -333,7 +346,7 @@ const EVENTS={
  stars:{ic:'🌠',t:'A clear night. The crew counts shooting stars.',o:[{l:'✨ Enjoy the show',fx:{health:6},m:'Everyone sleeps well.'}]},
  flask:{ic:'🧪',t:'A flask rolls off the cart and cracks.',o:[
   {l:'🔧 Use a spare part',need:'parts',fx:{parts:-1},m:'Good as new.'},
-  {l:'🧠 Patch it yourself',solve:1,win:{fx:{},m:'Your patch holds.'},lose:{fx:{coins:-3},m:'It leaks. You pay 3 coins for a new one at the next farm.'}}]},
+  {l:'🧠 Patch it yourself',solve:1,win:{fx:{},m:'Your patch holds.'},lose:{fx:{coins:-3},m:'It leaks. You pay 3 coins for a new one at the next ranger station.'}}]},
  market:{ic:'🎪',t:'A trail market is open today.',o:[
   {l:'🥫 Sell 15 food for 6 🪙',need:'f15',fx:{food:-15,coins:6},m:'A fair trade.'},
   {l:'🔧 Buy a spare part for 6 🪙',need:'c6',fx:{coins:-6,parts:1},m:'One more spare part.'},
@@ -345,11 +358,11 @@ const EVENTS={
   {l:'🌅 Travel at dawn and rest at noon',fx:{day:1},m:'Slow, and everyone stays well.'},
   {l:'🥵 Push through the heat',fx:{health:-10},m:'The whole crew is drained.'}]},
  pack:{ic:'🎒',t:'You find a pack left beside the trail, with a note: “Take what you need.”',o:[{l:'🙏 Take it',fx:{coins:4,food:5},m:'A lucky find.'}]},
- clerk:{ic:'⚗️',t:'A supply clerk will pay for one careful measurement.',o:[
+ clerk:{ic:'⚗️',t:'A ranger-station clerk will pay for one careful measurement.',o:[
   {l:'🧪 Take the measurement',lab:1,solve:1,win:{fx:{coins:5},m:'She pays you for good lab work.'},lose:{fx:{},m:'She shakes her head. No pay today.'}},
   {l:'👋 Keep moving',fx:{},m:'You roll on.'}]},
  hungry:{ic:'🍽',t:'The food crate is empty.',o:[{l:'🌿 Forage for food',solve:1,win:{fx:{food:20},m:'You find plenty to eat.'},lose:{fx:{food:8},m:'You find a little to eat.'}}]}};
-const RANDOM_EVENTS=['wheel','storm','berries','sick','trader','shortcut','spill','spring','fog','tunnel','raccoon','stew','bridge','blister','mud','stars','flask','market','bees','heat','pack','clerk'];
+const RANDOM_EVENTS=['wheel','storm','berries','sick','trader','shortcut','spill','spring','fog','tunnel','bear','stew','bridge','blister','mud','stars','flask','market','bees','heat','pack','clerk','marmot','flowers','ranger'];
 const riverEvent=name=>({ic:'🌊',river:1,t:name+' blocks the trail.',o:[
  {l:'🛶 Float the cart across',solve:1,win:{fx:{},m:'You float across without a splash.'},lose:{fx:{food:-8},m:'You make it, but a food crate gets soaked.'},shown:{fx:{food:-15,day:1},m:'The cart tips. You spend a day drying out.'}},
  {l:'📏 Read the depth gauge, then ford it',lab:1,solve:1,win:{fx:{},m:'You read the gauge right and cross at the shallow spot.'},lose:{fx:{food:-8},m:'You misread the gauge and a food crate gets soaked.'}},
@@ -382,24 +395,24 @@ const TOUR_STEPS=[
  ['#modes','Pick a trip. They go in learning order, and every right answer moves your cart down the trail.'],
  ['#m-school','New here? Start with Trail School: a short practice trip where nothing can be lost.'],
  ['#m-daily','Daily Trail: one short leg a day, on a new chapter each day. Come back every day to build a streak.'],
- ['#m-trail','The Long Trail crosses all '+NS+' CHEM '+COURSE+' chapters, then climbs to Summit Station. Your trip is saved on this device, so you can stop any time. Short animated scenes tell the story along the way.'],
+ ['#m-trail','The Long Trail crosses all '+NS+' CHEM '+COURSE+' chapters, from the Central Valley up to Summit Station. It saves your place, so you can stop any time.'],
  ['#easyHome','♿ Support mode: larger text, a Read aloud button, no motion, and a gentle trail where trouble never costs food or health.'],
  ['#m-hike','Studying one chapter? Day Hike lets you pick it.'],
  ['#m-detour','Weak-Spot Detour builds a short trip from the chapters you miss most. It opens after you have taken a trip.'],
  ['#m-exam','Exam Prep Trail: pick the chapters on your next exam, and the trail asks only those.'],
  ['#m-summit','Summit Climb mixes questions from the whole course, like a final exam review.'],
- ['#trailMap','How far you are from the next stop. On the Long Trail, each dot is one chapter.'],
+ ['#trailMap','How far you are from the next stop. On the Long Trail each dot is one chapter, and two stops let you choose which chapter comes next.'],
  ['#statBar','Your supplies. The crew eats 5 food a day. Coins come from right answers. If food or health runs out you lose days, never the game.'],
- ['#sky','The trail scene. Your crew of four walks behind the cart, trail events play out here, and the sun crosses the sky as you cover each leg. On the Long Trail, two stops let you choose which chapter comes next.'],
- ['#crewRow','Your crew of four. Each one has their own health and a job that helps you while their health is 50 or more. Tap one to see the job. Under 25, a crew member rides in the cart and slows it down.'],
+ ['#sky','The trail scene. The tag in the corner shows where you are and how high you have climbed.'],
+ ['#crewRow','Your crew of four. Tap one to see the job they do for you. Keep their health at 50 or more.'],
  ['#paceRow','Set your pace. Push goes farther each day but tires the crew. Easy lets them heal.'],
  ['#qArea','Answer here. Typed numbers can use E notation, like 6.02E23. There is no timer.'],
- ['#btnRow','Check your answer, get a 💡 Hint (it also shows how we solve it in class), or 👀 Show answer. Right on the first try moves the cart farthest. Miss one and the next question is a second chance on the same skill.'],
+ ['#btnRow','Check your answer, get a 💡 Hint, or 👀 Show answer. After a miss, the next question is a second chance on the same skill.'],
  ['#easyBtn','♿ Support mode: larger text, Read aloud, no motion, and a gentle trail.'],
  ['#sndBtn','Turn the trail music and sounds on or off. They start off.'],
  ['#campBtn','Go back to camp. The Long Trail keeps your place.'],
- ['#refPanel','All the trail rules in one place: miles, food, health, coins and stars.'],
- ['#journey','Your Trail Journal: rank, XP, a first-try score for each chapter, the skills to practice next, the story so far (tap ▶ to replay a scene), your trail souvenirs, badges, and a Proof of practice code you can send to your instructor.'],
+ ['#refPanel','The trail rules, in five short groups. Start with The basics.'],
+ ['#journey','Your Trail Journal: chapter scores, skills to practice, the story so far, souvenirs, badges, and your Proof of practice code.'],
  ['#boardPanel','Class board: join with a class code from your instructor to see your class’s XP this week. Only your nickname is shown.']];
 
 /* ============================ ENGINE ============================ */
@@ -687,7 +700,7 @@ function labQ(){const k=rnd(0,5);
 let view='home',T=null,R=null,token=0,curEv=null,hikeOpen=false,examOpen=false;
 /* T = the trip (plain data; the Long Trail's T is saved as S.trip). R = this leg's loaded questions. */
 const state={q:null,use:'',sel:null,done:true,missed:false,firstPick:null,t0:0,tries:0,sf:null,evOpt:null};
-function newTrip(kind,ch){const t={kind,crew:[100,100,100,100],who:0,leg:0,miles:0,day:1,food:100,health:100,parts:2,coins:0,tot:0,first:0,since:0,streak:0,phase:'load',forage:0,fq:0,crossed:{},hung:0,lastEv:'',fin:0,st:0};
+function newTrip(kind,ch){const t={kind,dday:today(),crew:[100,100,100,100],who:0,leg:0,miles:0,day:1,food:100,health:100,parts:2,coins:0,tot:0,first:0,since:0,streak:0,phase:'load',forage:0,fq:0,crossed:{},hung:0,lastEv:'',fin:0,st:0};
  if(kind==='hike'){t.leg=ch-1;t.food=60;t.parts=1}if(kind==='summit'){t.leg=STOPS.length;t.food=70;t.parts=1}if(kind==='school'){t.leg=-1;t.food=60;t.parts=1}
  if(kind==='daily'){t.leg=STOPS.findIndex(s=>s.ch===dailyCh());t.food=60;t.parts=1}if(S.bonus>0&&kind!=='school'){t.coins=S.bonus;S.bonus=0;save()}   /* coins from a class team goal */
  if(kind==='exam'){t.leg=-3;t.food=60;t.parts=1;t.chs=S.exam.filter(c=>STOPS.some(s=>s.ch===c)).sort((a,b)=>a-b)}
@@ -861,12 +874,12 @@ function hint(){if(state.done||!state.q)return;$('hintBox').innerHTML='💡 <spa
 function canDo(o){return o.need==='parts'?T.parts>0:o.need==='c5'?T.coins>=5:o.need==='c6'?T.coins>=6:o.need==='f15'?T.food>=15:true}
 /* Painted pictures: assets/event-<id>.webp for an event (river crossings share event-river) and assets/story-<key>.webp for a cutscene panel.
    A picture is used only when its name is in the list below (see ART-BRIEF.md); until then the emoji and the animated scene stand alone. */
-const EVENT_ART=['wheel','storm','berries','sick','trader','shortcut','spill','spring','fog','tunnel','raccoon','stew','bridge','blister','mud','stars','flask','market','bees','heat','pack','clerk','hungry','river'],STORY_ART=['start','half','summit'];
+const EVENT_ART=['wheel','storm','berries','sick','trader','shortcut','spill','spring','fog','tunnel','stew','bridge','blister','mud','stars','flask','market','bees','heat','pack','clerk','hungry','river'],STORY_ART=['start','half','summit'];
 function evIcon(ev,id){const k=ev.river?'river':id||'';return EVENT_ART.indexOf(k)>=0?'<img class="evpic" src="assets/event-'+k+'.webp" alt="" width="72" height="72">':'<span class="ic" aria-hidden="true">'+ev.ic+'</span>'}
 /* 🎞 Event animations: a short moment on the trail scene when an event comes up (V.fx = {id, t}). Nothing waits on them, and reduced motion skips them. */
-const FX_SND={wheel(){tone(180,90,.18,'square',.05)},storm(){tone(70,40,.7,'sawtooth',.06,.25)},bees(){tone(190,230,.5,'sawtooth',.03);tone(205,180,.5,'sawtooth',.03,.2)},spring(){[880,988,1175].forEach((f,i)=>tone(f,f*1.1,.08,'sine',.04,i*.1))},raccoon(){tone(520,300,.12,'square',.03);tone(480,280,.12,'square',.03,.18)},river(){tone(300,220,.35,'sine',.05)},stars(){tone(1320,1760,.25,'sine',.035)},spill(){tone(160,110,.12,'square',.05);tone(140,90,.12,'square',.05,.16)}};
+const FX_SND={wheel(){tone(180,90,.18,'square',.05)},storm(){tone(70,40,.7,'sawtooth',.06,.25)},bees(){tone(190,230,.5,'sawtooth',.03);tone(205,180,.5,'sawtooth',.03,.2)},spring(){[880,988,1175].forEach((f,i)=>tone(f,f*1.1,.08,'sine',.04,i*.1))},bear(){tone(520,300,.12,'square',.03);tone(480,280,.12,'square',.03,.18)},river(){tone(300,220,.35,'sine',.05)},stars(){tone(1320,1760,.25,'sine',.035)},spill(){tone(160,110,.12,'square',.05);tone(140,90,.12,'square',.05,.16)}};
 function fxStart(id){if(RM||!id)return;V.fx={id,t:0};if(FX_SND[id])FX_SND[id]()}
-function drawFx(cartX,road,u,w,h,gy){const f=V.fx;if(!f)return;const t=f.t,id=f.id,ez=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3),dur={storm:3.2,fog:3.4,stars:3.6,raccoon:3.2,heat:3,river:2.8}[id]||2.6;if(t>dur){V.fx=null;return}const a=Math.min(1,t/.3)*Math.min(1,(dur-t)/.5);cx.save();cx.lineCap='round';cx.lineJoin='round';
+function drawFx(cartX,road,u,w,h,gy){const f=V.fx;if(!f)return;const t=f.t,id=f.id,ez=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3),dur={storm:3.2,fog:3.4,stars:3.6,bear:3.2,heat:3,river:2.8}[id]||2.6;if(t>dur){V.fx=null;return}const a=Math.min(1,t/.3)*Math.min(1,(dur-t)/.5);cx.save();cx.lineCap='round';cx.lineJoin='round';
  if(id==='wheel'||id==='flask'){const x=cartX-u*.4+t*u*3.2,y=road-u*.6-Math.abs(Math.sin(t*5))*u*1.3*Math.max(0,1-t/2.2);cx.globalAlpha=a;if(id==='wheel')wheel(x,y,u*.6,t*9);else{cx.fillStyle='#bfe6ff';cx.strokeStyle='#3f94c9';cx.lineWidth=2;cx.translate(x,y);cx.rotate(t*6);cx.beginPath();cx.moveTo(-u*.12,-u*.5);cx.lineTo(u*.12,-u*.5);cx.lineTo(u*.4,u*.3);cx.lineTo(-u*.4,u*.3);cx.closePath();cx.fill();cx.stroke()}}
  else if(id==='storm'){const fl=(t>.5&&t<.62)||(t>1.5&&t<1.6);if(fl){cx.fillStyle='rgba(255,255,255,.55)';cx.fillRect(0,0,w,h)}if(t>.45&&t<.9||t>1.45&&t<1.85){const bx=w*(t<1?.62:.3);cx.strokeStyle='#fff7a8';cx.lineWidth=3;cx.beginPath();cx.moveTo(bx,0);cx.lineTo(bx-12,h*.2);cx.lineTo(bx+6,h*.26);cx.lineTo(bx-10,h*.5);cx.stroke()}}
  else if(id==='bees'){cx.globalAlpha=a;for(let i=0;i<9;i++){const ang=t*7+i*.7,r=u*(1+.5*Math.sin(t*3+i)),x=cartX-u*4.6+Math.cos(ang)*r*1.6-t*u*.2,y=road-u*2.1+Math.sin(ang*1.3)*r;cx.fillStyle='#f5c542';cx.beginPath();cx.ellipse(x,y,u*.16,u*.11,0,0,7);cx.fill();cx.fillStyle='#22313b';cx.fillRect(x-u*.03,y-u*.11,u*.06,u*.22)}}
@@ -875,7 +888,7 @@ function drawFx(cartX,road,u,w,h,gy){const f=V.fx;if(!f)return;const t=f.t,id=f.
  else if(id==='spring'){const bx=cartX+u*5;cx.globalAlpha=a;cx.fillStyle='#6fb7e8';cx.beginPath();cx.ellipse(bx,road+u*.1,u*1.4,u*.28,0,0,7);cx.fill();for(let i=0;i<8;i++){const p=((t*1.4+i/8)%1),x=bx+(i-3.5)*u*.16*(1+p),y=road-Math.sin(p*Math.PI)*u*1.7;cx.beginPath();cx.arc(x,y,u*.1,0,7);cx.fill()}}
  else if(id==='fog'){cx.fillStyle='rgba(240,244,248,'+(.78*a).toFixed(2)+')';cx.fillRect(0,0,w,h);cx.fillStyle='rgba(255,255,255,'+(.5*a).toFixed(2)+')';for(let i=0;i<5;i++){const x=((i*w/4+t*26)%(w+200))-100;cx.beginPath();cx.ellipse(x,h*(.3+.12*i),90,16,0,0,7);cx.fill()}}
  else if(id==='heat'){cx.fillStyle='rgba(255,170,60,'+(.22*a).toFixed(2)+')';cx.fillRect(0,0,w,h);cx.strokeStyle='rgba(255,255,255,'+(.6*a).toFixed(2)+')';cx.lineWidth=2;for(let i=0;i<5;i++){const x=w*(.18+i*.17),y0=gy-((t*30+i*20)%(h*.3));cx.beginPath();cx.moveTo(x,y0);cx.quadraticCurveTo(x+7,y0-9,x,y0-18);cx.quadraticCurveTo(x-7,y0-27,x,y0-36);cx.stroke()}}
- else if(id==='raccoon'||id==='stars'){cx.fillStyle='rgba(15,27,61,'+(.55*a).toFixed(2)+')';cx.fillRect(0,0,w,h);
+ else if(id==='bear'||id==='stars'){cx.fillStyle='rgba(15,27,61,'+(.55*a).toFixed(2)+')';cx.fillRect(0,0,w,h);
   if(id==='stars'){const r=seeded(4);for(let i=0;i<24;i++){cx.fillStyle='rgba(255,255,255,'+(a*(.4+.6*Math.abs(Math.sin(t*2+i)))).toFixed(2)+')';cx.beginPath();cx.arc(r()*w,r()*h*.5,1.2,0,7);cx.fill()}[.5,1.4,2.2].forEach((t0,i)=>{const p=t-t0;if(p>0&&p<.7){const x=w*(.2+.25*i)+p*w*.3,y=h*(.08+.06*i)+p*h*.2;cx.strokeStyle='rgba(255,255,255,'+(1-p/.7).toFixed(2)+')';cx.lineWidth=2;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-30,y-13);cx.stroke()}})}
   else{[0,1].forEach(i=>{const x=cartX-u*(2.3-i*1.3),y=road-u*(1.9+.2*Math.sin(t*5+i));if(Math.sin(t*3+i*2)>-.8){cx.fillStyle='rgba(255,236,150,'+a.toFixed(2)+')';cx.beginPath();cx.arc(x-u*.14,y,u*.09,0,7);cx.arc(x+u*.14,y,u*.09,0,7);cx.fill()}})}}
  else if(id==='mud'){const s=ez(t/.9),bx=cartX+u*6;cx.globalAlpha=a;cx.fillStyle='#7a5a3c';cx.beginPath();cx.moveTo(bx-u*2.6*s,road+u*.25);cx.quadraticCurveTo(bx-u*.6,road-u*2.2*s,bx+u*2.8*s,road+u*.25);cx.fill();cx.fillStyle='#5f452d';cx.beginPath();cx.arc(bx+u*.4,road-u*.5*s,u*.3*s,0,7);cx.arc(bx-u*.8,road-u*.2*s,u*.22*s,0,7);cx.fill()}
@@ -915,6 +928,22 @@ const STORY={'Metric Orchards':'The orchard rows outside Fresno stand exactly on
  'Litmus Landing':'At the raft landing on the Merced River, Ty dips a test strip before anyone swims. Red means acid, and blue means base.',
  'Balance Rock':'A glacier left this great boulder perched on the granite. It rocks back and forth and never falls. Push it one way, and it shifts back toward balance.',
  'Half-Life Dome':'The granite dome glows pink at sunset. Granite holds a trace of uranium, and after each half-life, half of it is gone.'};
+/* 🌲 Trail notes: one true fact that ties the place to the chapter. Shown as the last line of the scene at each stop. */
+const NOTE={'Metric Orchards':'Valley growers test their soil and water, then measure every dose of fertilizer. Farming here runs on units.',
+ 'Proton Foothills':'Gold was found in these foothills. Gold is an element: every gold atom has 79 protons.',
+ 'Spectrum Falls':'A rainbow forms when water drops bend sunlight. Each color bends by a different amount.',
+ 'Ionic Crystal Cave':'Sierra marble caves formed as weakly acidic water dissolved calcium carbonate, CaCO₃, an ionic compound.',
+ 'Mole Grove':'Giant sequoias are the largest trees on Earth by volume. One cone holds about 200 seeds.',
+ 'Dipole Divide':'Water climbs hundreds of feet up a sequoia because polar water molecules cling to each other with hydrogen bonds.',
+ 'Orbital Overlook':'Granite is mostly quartz and feldspar. In quartz, each silicon atom bonds to four oxygen atoms in a tetrahedron.',
+ 'Melting Point':'The Sierra snowpack is a frozen reservoir. Its spring melt supplies much of the water for Valley farms and cities.',
+ 'Boyle’s Pass':'At 12,000 feet the air pressure is only about two-thirds of the pressure at sea level.',
+ 'Lake Solute':'Sierra lake water has very little dissolved in it, because granite dissolves very slowly.',
+ 'Combustion Canyon':'Giant sequoia cones open in the heat of a fire, so park crews set careful prescribed burns.',
+ 'Yield Ridge':'Every tree here runs on one balanced equation: 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂.',
+ 'Litmus Landing':'Clean rain is slightly acidic, about pH 5.6, because CO₂ from the air dissolves in it.',
+ 'Balance Rock':'Glaciers carried boulders for miles and left them perched on bare granite when the ice melted.',
+ 'Half-Life Dome':'Geologists find the age of Sierra granite, about 100 million years, by measuring uranium that has decayed to lead.'};
 const HALF=Math.floor(NS/2);
 const CUTS={start:{dur:9,bio:'orchard',title:'Leaving Base Camp',cap:[[0,'Dawn at Base Camp in the Central Valley. Tule fog hangs over the orchards as Digby checks the harness.'],[3,'The cart is loaded: flasks, food and two spare parts.'],[6,NS+' chapters lie between the Valley floor and Summit Station, high in the Sierra. Roll out!']]},
  half:{dur:9,bio:'night',title:'Halfway camp',cap:[[0,'Halfway there. The crew makes camp in the high country under a sky full of stars.'],[3,'Bea counts shooting stars. Moe counts the miles that are left.'],[6,'Digby dreams of the summit. Tomorrow the trail starts to climb.']]},
@@ -927,7 +956,7 @@ const CUT_SND={start:[[.1,()=>[392,494,587,784].forEach((f,i)=>tone(f,f,.3,'tria
  stop:[[.1,()=>SFX.roll()],[1.2,()=>SFX.roll()],[2.3,()=>SFX.roll()],[4,()=>[659,784,988,1319].forEach((f,i)=>tone(f,f,.16,'triangle',.05,i*.1))]]};
 function cutSnd(C){if(RM||!S.sound)return;const L=CUT_SND[C.key]||(C.c.stop?CUT_SND.stop:null);if(!L)return;C.cue=C.cue||{};L.forEach((x,i)=>{if(!C.cue[i]&&C.t>=x[0]){C.cue[i]=1;try{x[1]()}catch(e){}}})}
 let CUT=null;
-function cutFor(key){if(CUTS[key])return CUTS[key];const s=STOPS.find(x=>'s'+x.ch===key);return s?{dur:6.5,bio:s.bio,stop:s,title:s.name,cap:[[0,'The cart rolls into '+s.name+'.'],[2.6,STORY[s.name]||'Chapter '+s.ch+' is behind you.']]}:null}
+function cutFor(key){if(CUTS[key])return CUTS[key];const s=STOPS.find(x=>'s'+x.ch===key);return s?{dur:NOTE[s.name]?9.5:6.5,bio:s.bio,stop:s,title:s.name,cap:[[0,'The cart rolls into '+s.name+'.'],[2.6,STORY[s.name]||'Chapter '+s.ch+' is behind you.']].concat(NOTE[s.name]?[[5.6,'🌲 Trail note: '+NOTE[s.name]]]:[])}:null}
 function cutPanel(key,c,n){return '<div class="story" data-cut="'+key+'">'+(STORY_ART.indexOf(key)>=0?'<img src="assets/story-'+key+'.webp" alt="" width="960" height="540" onerror="this.remove()">':'')+'<b>'+(n==null?'📖 ':'🎬 ')+esc(c.title)+'</b>'+(n==null?c.cap.map(x=>'<p>'+esc(x[1])+'</p>').join('')+(RM?'':'<button type="button" class="replay" data-replay="'+key+'">▶ Replay the scene</button>'):'<div id="cutCap" aria-live="polite"></div>')+'</div>'}
 function playCut(key,cb){const c=cutFor(key);if(!c||S.cuts[key])return cb();S.cuts[key]=1;save();
  CUT={key,c,t:RM?c.dur:0,cb,vx:V.x,vt:V.target,shown:-1,fin:RM?1:0};state.q=null;state.done=true;state.use='';title();clearCard();
@@ -986,7 +1015,8 @@ function arrive(){const L=leg(),pct=T.tot?T.first/T.tot:0,st=pct>=.85?3:pct>=.6?
  if(L.ch)S.stars[L.ch]=Math.max(S.stars[L.ch]||0,st);if(T.kind==='school')S.school=1;if(L.key==='summit')S.summit=Math.max(S.summit||0,st);
  if(T.kind!=='school'){const w=wkRoll();w.m++;if(L.key==='summit')w.e++}
  if(T.kind==='detour')S.detours=(S.detours||0)+1;if(T.kind==='exam')S.exams=(S.exams||0)+1;
- if(T.kind==='daily'&&!dailyDone()){S.daily.streak=daysSince(S.daily.last)===1?S.daily.streak+1:1;S.daily.best=Math.max(S.daily.best,S.daily.streak);S.daily.last=today();J.xp+=20;wkRoll().d++;T.dailyNew=1}
+ const dd=T.dday||today();   /* the day this trip was started: a Daily Trail finished after midnight still counts for its own day, and the new day's trail stays open */
+ if(T.kind==='daily'&&S.daily.last!==dd){S.daily.streak=S.daily.last&&dayNum(dd)-dayNum(S.daily.last)===1?S.daily.streak+1:1;S.daily.best=Math.max(S.daily.best,S.daily.streak);S.daily.last=dd;J.xp+=20;wkRoll().d++;T.dailyNew=1}
  loadSkills();lbDone();SFX.stop();
  if(T.kind==='trail'&&lastLeg()){T.fin=1;S.arrivals++;S.bestDays=S.bestDays?Math.min(S.bestDays,T.day):T.day;S.trip=null}
  keep();checkBadges();if(window.ddParty&&ddParty.big)ddParty.big();confetti();const fin=()=>{showStop();goTop()};if(T.kind==='trail')return playCut(T.fin?'summit':'s'+L.ch,fin);fin()}
@@ -1018,7 +1048,10 @@ function video(force){const ch=force||(view==='trail'&&T?(state.q&&state.q.ch)||
  $('player').dataset.want=src;if($('videoPanel').open&&$('player').getAttribute('src')!==src)$('player').src=src}
 function openVideo(c){if(c)video(c);$('videoPanel').open=true;$('player').src=$('player').dataset.want;if(window.ddView)ddView.reveal($('videoPanel'),{block:'start'})}   /* never plain scrollIntoView: in a Canvas frame it scrolls the page around the game */
 $('videoPanel').addEventListener('toggle',()=>{if($('videoPanel').open&&!$('player').getAttribute('src'))$('player').src=$('player').dataset.want});
-$('refBody').innerHTML=REFERENCE.map(([t,d])=>`<div class="refcard"><b>${esc(t)}</b><div>${d}</div></div>`).join('');
+/* The rules open as five short groups, with only the basics open, so the list is never one long wall. A rule that is in no group lands in the last one. */
+const REF_GROUPS=[['⭐ The basics',['Miles per answer','Pace','Food','Health','Coins','Stops']],['🗺 Trips',['Daily Trail and Detour','Exam Prep Trail','Long Trail finish']],['🧑‍🤝‍🧑 Your crew',['Crew','Crew jobs','Second chance']],['🌲 Along the trail',['The route','Forks','Weather','Story scenes','Souvenirs','Lab skills']],['🛠 Tools',['♿ Support mode','Class board and code','Typed answers']]];
+{const used={};REF_GROUPS.forEach(g=>g[1].forEach(t=>used[t]=1));const extra=REFERENCE.filter(r=>!used[r[0]]).map(r=>r[0]);REF_GROUPS[REF_GROUPS.length-1][1].push(...extra);
+ $('refBody').innerHTML=REF_GROUPS.map((g,i)=>{const rows=g[1].map(t=>REFERENCE.find(r=>r[0]===t)).filter(Boolean);return rows.length?`<details class="rgrp"${i?'':' open'}><summary>${esc(g[0])}</summary>`+rows.map(([t,d])=>`<div class="refcard"><b>${esc(t)}</b><div>${d}</div></div>`).join('')+'</details>':''}).join('')}
 /* After Check / Show answer: bring the feedback AND the Next button into view (keeping the prompt on screen) */
 function revealFb(){if(!window.ddView||!$('fb').innerHTML)return;const nb=$('nextBottom');ddView.reveal(nb.classList.contains('hidden')?$('fb'):nb,{keep:$('qPrompt').querySelector('.prompt')||$('qPrompt').firstElementChild||$('practice')})}
 $('checkBtn').onclick=check;$('hintBtn').onclick=hint;$('showBtn').onclick=()=>{if(!state.done&&state.q)finish(true)};$('nextBottom').onclick=onNext;
@@ -1116,6 +1149,14 @@ function drawSky2(tod,L,w,h){const dawn=Math.max(0,1-tod/.18)*.22,dusk=Math.max(
  if(wx==='fog'){const a=Math.max(0,.6*(1-tod/.6));if(a>0){const g=cx.createLinearGradient(0,h*.2,0,h);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.45,'rgba(255,255,255,'+(a*.75).toFixed(3)+')');g.addColorStop(1,'rgba(255,255,255,'+(a*.4).toFixed(3)+')');cx.fillStyle=g;cx.fillRect(0,h*.2,w,h*.8);cx.fillStyle='rgba(255,255,255,'+(a*.5).toFixed(3)+')';for(let i=0;i<4;i++){const x=((i*w*.37+t*9*(1+i*.3)-V.x*.2)%(w*1.4)+w*1.4)%(w*1.4)-w*.2;cx.beginPath();cx.ellipse(x,h*(.5+.09*i),w*.28,h*.07,0,0,7);cx.fill()}}}
  else if(wx==='rain'){cx.fillStyle='rgba(70,90,120,.10)';cx.fillRect(0,0,w,h);cx.strokeStyle='rgba(255,255,255,.4)';cx.lineWidth=1.2;cx.beginPath();const r=seeded(77);for(let i=0;i<22;i++){const x=(r()*w+t*-40)%w,y=(r()*h+t*260*(.7+r()*.5))%h,xx=x<0?x+w:x;cx.moveTo(xx,y);cx.lineTo(xx-3,y+9)}cx.stroke()}
  else{cx.fillStyle='rgba(255,255,255,.9)';const r=seeded(55);for(let i=0;i<28;i++){const sp=.5+r(),x=((r()*w+Math.sin(t*.8+i)*8-V.x*.15)%w+w)%w,y=(r()*h+t*22*sp)%h;cx.beginPath();cx.arc(x,y,1.2+r()*1.4,0,7);cx.fill()}}}
+/* 🦌 Wildlife for each kind of country: a hawk circling, deer at the forest edge, a marmot on the granite. Looks only. */
+const CRIT={foothill:'hawk',canyon:'hawk',cloud:'hawk',alpenglow:'hawk',grove:'deer',forest:'deer',lake:'deer',meadow:'deer',granite:'marmot',snow:'marmot'};
+function critters(L,w,h,gy){const k=CRIT[L.bio];if(!k)return;const t=RM?0:V.t,s=h*.13;cx.save();
+ if(k==='hawk'){const x=w*.5+Math.sin(t*.35)*w*.32,y=h*.2+Math.sin(t*.7)*h*.05,fl=Math.sin(t*2.2)*s*.06;cx.strokeStyle='#4a3b32';cx.lineWidth=Math.max(1.5,s*.07);cx.lineCap='round';cx.beginPath();cx.moveTo(x-s*.42,y-s*.1+fl);cx.quadraticCurveTo(x-s*.18,y-s*.2,x,y);cx.quadraticCurveTo(x+s*.18,y-s*.2,x+s*.42,y-s*.1+fl);cx.stroke()}
+ else{const gap=1500,first=Math.floor(V.x/gap)-1;for(let n=first;n<=first+2;n++){const r=seeded(n*53+T.leg*311+9);if(r()<.35)continue;const x=n*gap+500+r()*500-V.x,y=gy+h*.02;if(x<-s*2||x>w+s*2)continue;
+  if(k==='deer'){const c='#a9794f';cx.fillStyle=c;cx.strokeStyle=c;cx.lineCap='round';cx.lineWidth=Math.max(1.5,s*.07);cx.beginPath();cx.ellipse(x,y-s*.5,s*.36,s*.17,0,0,7);cx.fill();[-.26,-.14,.14,.26].forEach(d=>{cx.beginPath();cx.moveTo(x+d*s,y-s*.42);cx.lineTo(x+d*s,y);cx.stroke()});cx.lineWidth=Math.max(2,s*.11);cx.beginPath();cx.moveTo(x+s*.3,y-s*.56);cx.lineTo(x+s*.44,y-s*.86);cx.stroke();cx.beginPath();cx.ellipse(x+s*.5,y-s*.9,s*.12,s*.08,0,0,7);cx.fill();cx.lineWidth=Math.max(1,s*.04);cx.beginPath();cx.moveTo(x+s*.44,y-s*.96);cx.lineTo(x+s*.4,y-s*1.1);cx.moveTo(x+s*.5,y-s*.97);cx.lineTo(x+s*.52,y-s*1.1);cx.stroke();cx.fillStyle='#fff8ea';cx.beginPath();cx.arc(x-s*.36,y-s*.54,s*.06,0,7);cx.fill()}
+  else{const up=RM?0:Math.max(0,Math.sin(t*1.3+n))*s*.08;cx.fillStyle='#8a6a4a';cx.beginPath();cx.ellipse(x,y-s*.16,s*.26,s*.16,0,0,7);cx.fill();cx.beginPath();cx.arc(x+s*.22,y-s*.3-up,s*.12,0,7);cx.fill();cx.fillStyle='#6f5540';cx.beginPath();cx.arc(x+s*.18,y-s*.41-up,s*.035,0,7);cx.fill();cx.fillStyle='#2b2b2b';cx.beginPath();cx.arc(x+s*.26,y-s*.32-up,s*.018,0,7);cx.fill()}}}
+ cx.restore()}
 function drawScene(){const w=V.w,h=V.h,L=leg(),B=BIO[L.bio]||BIO.meadow;cx.setTransform(V.dpr,0,0,V.dpr,0,0);
  const g=cx.createLinearGradient(0,0,0,h*.7);g.addColorStop(0,B[0]);g.addColorStop(1,B[1]);cx.fillStyle=g;cx.fillRect(0,0,w,h);
  /* sun and clouds: the sun crosses the sky as this leg's miles go by */const tod=Math.max(0,Math.min(1,T.miles/(L.len||1)));cx.fillStyle=tod>.8?'#ffd08a':'#fff3b0';cx.beginPath();cx.arc(w*(.12+.76*tod),h*(.46-.3*Math.sin(Math.PI*tod)),h*.1,0,7);cx.fill();cx.fillStyle='#ffffffd9';
@@ -1123,6 +1164,7 @@ function drawScene(){const w=V.w,h=V.h,L=leg(),B=BIO[L.bio]||BIO.meadow;cx.setTr
  if(L.bio==='peak'){cx.fillStyle='#c9d6ea';cx.beginPath();cx.moveTo(w*.3,h*.66);cx.lineTo(w*.62,h*.08);cx.lineTo(w*.98,h*.66);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.moveTo(w*.62,h*.08);cx.lineTo(w*.535,h*.24);cx.lineTo(w*.6,h*.21);cx.lineTo(w*.64,h*.27);cx.lineTo(w*.7,h*.2);cx.fill()}
  hills(.15,h*.66,h*.26,B[2],1.3);hills(.4,h*.7,h*.16,B[3],1);
  const gy=h*.66;cx.fillStyle=B[4];cx.fillRect(0,gy,w,h-gy);
+ critters(L,w,h,gy);
  /* plants beside the road */const sp=110,first=Math.floor(V.x/sp)-1;for(let n=first;n<first+w/sp+3;n++){const r=seeded(n*31+T.leg*977+5);if(r()<.28)continue;const sx=n*sp+r()*70-V.x,s=h*(.16+r()*.12);plant(B[6],sx,gy+h*.045,s,r())}
  const ry=h*.76,rh=h*.16;cx.fillStyle=B[5];cx.fillRect(0,ry,w,rh);cx.fillStyle='#00000012';for(let x=-((V.x)%46);x<w;x+=46)cx.fillRect(x,ry+rh*.46,20,3);
  const u=Math.max(10,Math.min(20,h*.108)),cartX=Math.max(u*4,w*.34),road=ry+rh*.72,lag=V.target-V.x,moving=lag>1.5;
@@ -1130,7 +1172,7 @@ function drawScene(){const w=V.w,h=V.h,L=leg(),B=BIO[L.bio]||BIO.meadow;cx.setTr
  const sx=cartX+(L.len-T.miles)*PX+lag+u*3.4;if(sx<w+u*3)drawStop(sx,ry+rh*.3,u,L.name,stopArt(L));
  if(T.kind==='trail'){const px=cartX-u*6.5-T.miles*PX+lag;if(px>-u*3)drawStop(px,ry+rh*.3,u,'',T.leg===0?'stop-base':stopArt(so(T.leg-1)))}   /* the place you just left, behind the cart */
  drawCrew(cartX,road,u,moving);drawCart(cartX,road,u,V.x/(u*.6),moving);drawCrew(cartX,road,u,moving,1);
- drawSky2(tod,L,w,h);drawFx(cartX,road,u,w,h,gy);
+ drawSky2(tod,L,w,h);drawFx(cartX,road,u,w,h,gy);drawTag(w,h);
  if(V.rain>0){cx.fillStyle='rgba(60,80,110,'+(.22*Math.min(1,V.rain))+')';cx.fillRect(0,0,w,h);cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=1.5;const r=seeded(Math.floor(V.t*12));cx.beginPath();for(let i=0;i<40;i++){const x=r()*w,y=r()*h;cx.moveTo(x,y);cx.lineTo(x-4,y+11)}cx.stroke()}}
 
 if(IS1A){document.title='Trail Mixture! • ItsDrDan • CHEM 1A';document.querySelector('.hero .badge').textContent='🧭 Course review • ItsDrDan • CHEM 1A';document.querySelector('.subtitle').textContent='Lead a lab cart from the Central Valley up into the High Sierra, across '+NS+' chapters of CHEM 1A. Every right answer moves you down the trail.';if(!(window.BANK_SNAPSHOT&&BANK_SNAPSHOT.v1a&&Object.keys(BANK_SNAPSHOT.v1a).length))$('videoPanel').classList.add('hidden')}

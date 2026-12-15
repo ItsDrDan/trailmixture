@@ -2,8 +2,15 @@
 
 Journey-and-supplies review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/trailmixture/
 
-Current version: 1.7
+Current version: 1.8
 
+- v1.8:
+  - **Sierra events:** ten events reworded for the route, the raccoon event is now a black bear (`bear`), and three are new (`marmot`, `flowers`, `ranger`). An event with no painted picture shows its emoji; `EVENT_ART` lists only the ones that have a picture.
+  - **Where you are** (`PLACE`, `placeNow`, `drawTag`): a small tag on the trail scene shows the region and the elevation in feet. Each course has its own list in trail order, so CHEM 1A also climbs from the Valley to Yosemite.
+  - **🌲 Trail notes** (`NOTE`): one true chemistry fact about each place, shown as the last line of the scene at that stop.
+  - **Wildlife** (`CRIT`, `critters`): a hawk, deer or marmot drawn in the scene. Looks only.
+  - **Daily Trail fix:** a Daily Trail started before midnight now counts for the day it was started (`T.dday`), and the new day stays open.
+  - **Simpler screens:** the trail rules open as five short groups with only The basics open; in the Trail Journal the story, souvenirs, badges and proof code are folded until tapped; seven tour steps are shorter.
 - v1.7: **the trail is now a Central Valley to High Sierra route** (replaces the old trail). Seven stops renamed (Metric Orchards, Proton Foothills, Spectrum Falls, Ionic Crystal Cave, Mole Grove, Boyle’s Pass, Half-Life Dome), all 15 story lines and the three scene captions rewritten, rivers are the Kaweah, Kings and Merced, new drawn scenery (`orchard`, `foothill`, `grove`, `granite`, `alpenglow`; blossom trees, blue oaks, giant sequoias) and tule fog on the Valley floor that burns off by midday. Stop names are chemistry puns, not official place names. The painted stop and story pictures are still the old ones until ART-BRIEF.md Set 4 is drawn (same file names, so they drop in).
 - v1.6:
   - **🧰 Crew jobs** (`JOBS`, `job(i)`): Bea adds 2 miles to a first-try answer, Moe adds 4 food every 3 first tries in a row, Ty heals the crew 8 at a three-star stop on the Long Trail, and Al adds 1 coin to a first-try trail answer. Each helps only while their own health is 50 or more. Tapping a crew member shows the job.

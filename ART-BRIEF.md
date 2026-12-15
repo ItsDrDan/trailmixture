@@ -200,6 +200,17 @@ Keep it a storybook Sierra: giant sequoias with cinnamon-red trunks, grey granit
 | `stop-base.png` | Base Camp | Start | dawn in the Valley, a barn and orchard rows, fog lifting | the **lab cart** packed and ready |
 | `stop-summit.png` | Summit Station | End | a snowy granite summit above every other peak | a small stone **hut** with a red flag |
 
+### Four event pictures (square, 1024 × 1024, same style as the Set 2 event pictures, no words)
+
+These events are new in v1.8 and show an emoji until their picture arrives.
+
+| File name | Scene |
+|---|---|
+| `event-bear.png` | Night camp. A curious black bear sniffs at the food crate on the cart while the crew peeks out of the tent. Friendly, not scary. |
+| `event-marmot.png` | Two plump marmots on a granite rock chewing a leather cart strap. |
+| `event-flowers.png` | The cart stopped in a mountain meadow full of wildflowers, the crew resting in the grass. |
+| `event-ranger.png` | A friendly park ranger in a plain green uniform and flat-brim hat (no badge, no logo) checking a metal food box at camp. |
+
 ### The three story pictures (wide, 1920 × 1080, no words)
 
 | File name | Scene |
