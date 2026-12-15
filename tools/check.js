@@ -3,6 +3,7 @@
    Checks: the page's scripts parse; 14 stops, one per CHEM 3A chapter, in order, each with scenery that exists;
    every event choice is well formed; the offline snapshot has at least 5 good multiple-choice items and a video for
    every chapter; the tour is wired the way catalog/tools/check-tours.js wants and every tour target exists;
+   all 21 painted pictures and the share picture are in assets/;
    the page never calls scrollIntoView (ddView only) and uses no regex lookbehind (old iOS). */
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..'), file = fs.readdirSync(ROOT).filter(f => /^(index|trail-mixture-game-v\d+)\.html$/.test(f)).sort().pop();
@@ -54,5 +55,10 @@ ok(!/scrollIntoView\s*\(/.test(game), 'never call scrollIntoView (use ddView)');
 ok(!/\(\?<[=!]/.test(game), 'no regex lookbehind (old iOS Safari)');
 ok(/questionbank\/qb\.js/.test(html), 'loads the shared question bank (qb.js)');
 for (const k of ['school', 'trail', 'hike', 'summit']) ok(new RegExp(k + ":'[^']+'").test((html.match(/const KIND=\{[^}]+\}/) || [''])[0]), 'trip kind ' + k + ' needs a stats name (KIND)');
-console.log(bad ? `${bad} problem(s) in ${file}` : `OK · ${file}: 14 stops, ${Object.keys(EVENTS).length} events, ${snap.items.length} snapshot items, ${Object.keys(snap.videos).length} videos, tour wired`);
+const art = ['logo', 'stop-base', 'stop-summit', 'mode-school', 'mode-trail', 'mode-hike', 'mode-summit'].concat(STOPS.map(s => 'stop-' + s.ch));
+ok(art.length === 21, 'expected 21 pictures, found ' + art.length);
+for (const a of art) ok(fs.existsSync(path.join(ROOT, 'assets', a + '.webp')), 'missing picture assets/' + a + '.webp');
+ok(fs.existsSync(path.join(ROOT, 'assets', 'share.jpg')) && /og:image/.test(html), 'missing assets/share.jpg or its og:image tag');
+for (const k of ['school', 'trail', 'hike', 'summit']) ok(new RegExp("\\['" + k + "',").test(game), 'trip tile ' + k + ' (its picture is assets/mode-' + k + '.webp)');
+console.log(bad ? `${bad} problem(s) in ${file}` : `OK · ${file}: 14 stops, ${art.length} pictures, ${Object.keys(EVENTS).length} events, ${snap.items.length} snapshot items, ${Object.keys(snap.videos).length} videos, tour wired`);
 process.exit(bad ? 1 : 0);

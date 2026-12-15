@@ -2,8 +2,9 @@
 
 Journey-and-supplies review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/trailmixture/
 
-Current version: 1.0
+Current version: 1.1
 
+- v1.1: painted art (made in ChatGPT from `ART-BRIEF.md`, converted to 256 px WebP in `assets/`, about 450 KB in all): the logo, a picture for each of the 14 stops (Day Hike list and the "You reached…" report), Base Camp (send-off at the start of the Long Trail), Summit Station (finish report), and the four trip tiles. Every picture falls back to the old drawn icon or emoji if it can't load. `assets/share.jpg` is the link-preview picture (Open Graph tags). The moving trail scene (cart, Digby, scenery) is still drawn in code. `tools/check.js` now checks that all 21 pictures are present.
 - v1.0: first version. An original game in the trail-journey genre (its own name, story, art and events).
 
 - `index.html`: the whole game (standalone). Built from `Study Games/game-template.html`; loads the shared `chemparse.v2.js`, `tour.v2.js`, `questionbank/qb.js`, `games/track.js`, `present.js`, `icons.js`, `embed.js` (Canvas height + `ddView`) and `party.v1.js`.

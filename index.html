@@ -13,9 +13,17 @@
    · hike (Day Hike, one chapter) · summit (Summit Climb, all chapters). Deep links: ?school=1 ?trail=1 ?ch=6 ?summit=1
  RULES Dr. Dan accepted for arcade-style games: no lockouts, no timer, never reward speed over accuracy.
    Nobody is ever "out": an empty food crate or a worn-out crew costs days, not the game.
+ ART: painted pictures in assets/ (made in ChatGPT from ART-BRIEF.md, 256 px WebP): logo, stop-1..14, stop-base, stop-summit,
+   mode-school/trail/hike/summit, share.jpg (link preview). Every picture falls back to the drawn icon or emoji if it can't load.
+   The moving trail scene (cart, Digby, scenery) is still drawn in code.
  Shared pieces (never edited from a game): chemparse.v2, tour.v2, qb.js, track.js, present.js, icons, embed, party.v1.
 ============================================================================ -->
 <title>Trail Mixture! • ItsDrDan • CHEM 3A</title>
+<meta property="og:title" content="Trail Mixture! CHEM 3A trail review game">
+<meta property="og:description" content="Lead Digby the mole and his lab cart across 14 chapters of CHEM 3A. Every right answer moves you down the trail. Free study game.">
+<meta property="og:image" content="https://itsdrdan.github.io/trailmixture/assets/share.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <script src="https://itsdrdan.github.io/games/brand/chemparse.v2.js"></script><!-- shared number reading (never edited; a change is a new version) -->
 <script src="https://itsdrdan.github.io/games/brand/tour.v2.js"></script><!-- shared first-time tour (never edited; a change is a new version) -->
 <script src="https://itsdrdan.github.io/questionbank/qb.js"></script><!-- shared question bank loader -->
@@ -41,7 +49,7 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .hero h1{margin:6px 0 4px;font-size:clamp(30px,4.2vw,46px);line-height:1.08;font-weight:900;letter-spacing:-.02em}
 .hero h1 .a{color:#e0675a}.hero h1 .b{background:linear-gradient(90deg,#2f8fd0,#43b6a8);-webkit-background-clip:text;background-clip:text;color:transparent}
 .subtitle{margin:0;color:var(--muted);font-size:15.5px}
-.logo{width:96px;flex:0 0 96px}.logo svg{display:block;width:100%;height:auto}
+.logo{width:104px;flex:0 0 104px}.logo svg,.logo img{display:block;width:100%;height:auto}.logo [hidden]{display:none}
 /* modes (home) */
 .modes>.dd-group{grid-column:1/-1;margin:6px 0 0}.toprow h2{flex:1 1 auto}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 10px}
@@ -49,11 +57,12 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .mode:hover{transform:translateY(-3px);box-shadow:0 10px 20px #26344018}
 .mode.on{outline:3px solid var(--ma);outline-offset:3px}
 .mode .ic{grid-row:span 2;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--ma);color:#fff;font-size:22px}
+.mode{grid-template-columns:52px 1fr}.mode .ic.art{width:52px;height:52px;background:none;border-radius:50%}.mode .ic img{display:block;width:100%;height:100%}
 .mode b{font-size:17px;line-height:1.2}.mode small{font-size:12px;color:#4c5a65;font-weight:600}
 #hikeBox h3{margin:0 0 8px;font-size:18px;font-weight:900}
 .hikes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
-.hikes button{display:grid;grid-template-columns:1fr auto;gap:2px 8px;text-align:left;min-height:56px;padding:8px 12px;border-radius:14px;border:2px solid #d5e3d0;border-bottom-width:4px;background:#fff;cursor:pointer;font-weight:800}
-.hikes button small{grid-column:1/-1;font-size:12px;font-weight:600;color:#4c5a65}.hikes .st{color:#e7a81c;letter-spacing:.05em}.hikes .st i{font-style:normal;color:#d8dce0}
+.hikes button{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;text-align:left;min-height:56px;padding:8px 12px;border-radius:14px;border:2px solid #d5e3d0;border-bottom-width:4px;background:#fff;cursor:pointer;font-weight:800}
+.hikes button img{grid-row:span 2;width:46px;height:46px;display:block}.hikes button small{grid-column:2/-1;font-size:12px;font-weight:600;color:#4c5a65}.hikes .st{color:#e7a81c;letter-spacing:.05em}.hikes .st i{font-style:normal;color:#d8dce0}
 #newTrail{margin-top:10px}
 /* layout */
 .main{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"card ref" "card jour" "card vid";gap:14px;align-items:start;margin-top:10px}
@@ -141,7 +150,7 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:#fff8e6;border:3px solid #f0cf86;border-radius:16px;padding:12px 18px;font-weight:800;pointer-events:none;transition:.3s;z-index:50;max-width:92vw}.toast.on{opacity:1;transform:translate(-50%,0)}
 .confetti{position:fixed;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 3s linear forwards;z-index:40;pointer-events:none}@keyframes fall{to{transform:translateY(calc(var(--ddVh,1vh)*105)) rotate(720deg)}}
 @media(max-width:1000px){.main{grid-template-columns:1fr;grid-template-areas:"card" "ref" "jour" "vid"}}
-@media(max-width:700px){.app{padding:10px}.card{padding:14px}.hero{padding:12px 14px}.subtitle{display:none}.logo{width:64px;flex-basis:64px}.options{grid-template-columns:1fr}
+@media(max-width:700px){.app{padding:10px}.card{padding:14px}.hero{padding:12px 14px}.subtitle{display:none}.logo{width:72px;flex-basis:72px}.options{grid-template-columns:1fr}
  .toprow h2{font-size:21px}.prompt{font-size:18px}.scene{height:118px;margin:8px 0 6px}.pace{margin:6px 0 0}.pace button{font-size:13.5px}.stat b{font-size:18px}.stat small{font-size:10.5px}.event b{font-size:17px}.event .ic{font-size:34px}}
 @media(max-width:380px){.store{grid-template-columns:1fr}.stat small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -156,7 +165,7 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
  <h1><span class="a">Trail</span> <span class="b">Mixture!</span></h1>
  <p class="subtitle">Lead a lab cart across 14 chapters of CHEM 3A. Every right answer moves you down the trail.</p>
 </div>
-<div class="logo" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="46" fill="#eaf5fd" stroke="#b8d4ea" stroke-width="3"/><path d="M6 66q20-16 42-8t42-6v20a46 46 0 0 1-84 0z" fill="#bfe3b4"/><path d="M8 72h80" stroke="#d9c7a0" stroke-width="7" stroke-linecap="round"/><path d="M30 34h7v9l7 13H23l7-13z" fill="#fff" stroke="#3f94c9" stroke-width="2.2" stroke-linejoin="round"/><path d="M26.500 51h14l3 5H23z" fill="#8fd8c8"/><rect x="18" y="56" width="34" height="9" rx="2.5" fill="#c98a4b" stroke="#8a5a2b" stroke-width="2"/><circle cx="26" cy="68" r="6" fill="#fff" stroke="#5b4636" stroke-width="2.5"/><circle cx="45" cy="68" r="6" fill="#fff" stroke="#5b4636" stroke-width="2.5"/><path d="M52 60h9" stroke="#5b4636" stroke-width="2"/><ellipse cx="68" cy="65" rx="10" ry="7" fill="#7a6a5d"/><circle cx="77" cy="62" r="5.5" fill="#7a6a5d"/><circle cx="82.500" cy="63" r="2" fill="#f2a6a0"/><circle cx="78" cy="60.500" r="1" fill="#22313b"/><path d="M72 58a6 5 0 0 1 9-2z" fill="#f7c968"/><path d="M19 56V26l10 4-10 4" fill="#e0675a" stroke="#e0675a" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+<div class="logo" aria-hidden="true"><img src="assets/logo.webp" alt="" width="104" height="104" onerror="this.hidden=true;this.nextElementSibling.removeAttribute('hidden')"><svg viewBox="0 0 96 96" hidden><circle cx="48" cy="48" r="46" fill="#eaf5fd" stroke="#b8d4ea" stroke-width="3"/><path d="M6 66q20-16 42-8t42-6v20a46 46 0 0 1-84 0z" fill="#bfe3b4"/><path d="M8 72h80" stroke="#d9c7a0" stroke-width="7" stroke-linecap="round"/><path d="M30 34h7v9l7 13H23l7-13z" fill="#fff" stroke="#3f94c9" stroke-width="2.2" stroke-linejoin="round"/><path d="M26.500 51h14l3 5H23z" fill="#8fd8c8"/><rect x="18" y="56" width="34" height="9" rx="2.5" fill="#c98a4b" stroke="#8a5a2b" stroke-width="2"/><circle cx="26" cy="68" r="6" fill="#fff" stroke="#5b4636" stroke-width="2.5"/><circle cx="45" cy="68" r="6" fill="#fff" stroke="#5b4636" stroke-width="2.5"/><path d="M52 60h9" stroke="#5b4636" stroke-width="2"/><ellipse cx="68" cy="65" rx="10" ry="7" fill="#7a6a5d"/><circle cx="77" cy="62" r="5.5" fill="#7a6a5d"/><circle cx="82.500" cy="63" r="2" fill="#f2a6a0"/><circle cx="78" cy="60.500" r="1" fill="#22313b"/><path d="M72 58a6 5 0 0 1 9-2z" fill="#f7c968"/><path d="M19 56V26l10 4-10 4" fill="#e0675a" stroke="#e0675a" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
 </section>
 <ol class="dd-steps" aria-label="How to play"><li><i>1</i><span>Pick a trip</span></li><li><i>2</i><span>Answer to <b>move the cart</b></span></li><li><i>3</i><span>Watch <b>food</b> and <b>health</b></span></li></ol>
 <div class="dd-help"><span id="tourSlot"></span><details class="dd-tips"><summary>More tips</summary><ul>
@@ -313,6 +322,9 @@ const BADGES=[['first','🌱 First Mile','Answer a question',j=>j.correct>=1],['
  ['river','🛶 River Runner','Float 4 rivers on the first try',()=>S.rivers>=4],['forage','🌿 Forager','10 forage questions right',()=>S.forage>=10],
  ['summit','⛰ Summit Climber','Finish a Summit Climb',()=>!!S.summit],['arrive','🏁 Trail’s End','Finish the Long Trail',()=>S.arrivals>=1],['fast','❄️ Before the Snow','Finish the Long Trail in 90 days',()=>S.bestDays>0&&S.bestDays<=90]];
 const rankOf=()=>RANKS[Math.min(RANKS.length-1,Math.floor(J.xp/300))];
+/* painted pictures (assets/*.webp); each one falls back to what was there before if it can't load */
+const stopArt=L=>L.ch?'stop-'+L.ch:L.key==='summit'?'stop-summit':'mode-school';
+const artImg=src=>`<img class="art" src="assets/${src}.webp" alt="" width="112" height="112" onerror="this.remove()">`;
 const starStr=n=>'★'.repeat(n)+'<i>'+'★'.repeat(3-n)+'</i>';
 function renderJ(){const l=Math.floor(J.xp/100)+1,i=J.xp%100;$('jChip').textContent=`${rankOf()} • ${J.xp} XP`;$('lvl').textContent='Level '+l;$('xpFill').style.width=i+'%';$('xpTxt').textContent=i+' / 100 XP';
  const chs=STOPS.filter(s=>S.cs[s.ch]&&S.cs[s.ch][0]);
@@ -369,11 +381,11 @@ function buildHome(){const fresh=!J.xp&&!J.correct&&!S.school,t=S.trip;
  const M=[['Learn',[['school','🎒','Trail School','Short practice trip. Nothing can be lost.','#e7f6e9','#7caf86']]],
   ['Practice',[['trail','🧭','The Long Trail',tl,'#e6f2ff','#82afd2'],['hike','🥾','Day Hike','One chapter. You pick it.','#fff3d6','#e3c26a']]],
   ['Test yourself',[['summit','⛰','Summit Climb','Questions from the whole course.','#f1ebfb','#b29bdc']]]];
- $('modes').innerHTML=M.map(([g,ms],gi)=>`<h3 class="dd-group"><i>${gi+1}</i>${g}</h3>`+ms.map(m=>`<button type="button" class="mode${m[0]==='hike'&&hikeOpen?' on':''}" id="m-${m[0]}" data-m="${m[0]}"${m[0]==='hike'?` aria-expanded="${hikeOpen}"`:''} style="--mb:${m[4]};--ma:${m[5]}"><span class="ic">${m[1]}</span><b>${m[2]}${fresh&&m[0]==='school'?'<span class="dd-start">Start here</span>':''}</b><small>${esc(m[3])}</small></button>`).join('')).join('');
+ $('modes').innerHTML=M.map(([g,ms],gi)=>`<h3 class="dd-group"><i>${gi+1}</i>${g}</h3>`+ms.map(m=>`<button type="button" class="mode${m[0]==='hike'&&hikeOpen?' on':''}" id="m-${m[0]}" data-m="${m[0]}"${m[0]==='hike'?` aria-expanded="${hikeOpen}"`:''} style="--mb:${m[4]};--ma:${m[5]}"><span class="ic art"><img src="assets/mode-${m[0]}.webp" alt="" width="52" height="52" onerror="this.parentNode.classList.remove('art');this.replaceWith(document.createTextNode('${m[1]}'))"></span><b>${m[2]}${fresh&&m[0]==='school'?'<span class="dd-start">Start here</span>':''}</b><small>${esc(m[3])}</small></button>`).join('')).join('');
  $('modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{const m=b.dataset.m;if(m==='hike'){hikeOpen=!hikeOpen;buildHome();if(hikeOpen&&window.ddView)ddView.reveal($('hikeBox'),{block:'start'});return}
   if(m==='trail')return startTrip('trail',0,!!S.trip);startTrip(m)});
  $('hikeBox').classList.toggle('hidden',!hikeOpen);
- $('hikeGrid').innerHTML=STOPS.map(s=>`<button type="button" id="h-${s.ch}" data-ch="${s.ch}"><span>Ch ${s.ch} · ${esc(s.name)}</span><span class="st" aria-label="${S.stars[s.ch]||0} of 3 stars">${starStr(S.stars[s.ch]||0)}</span><small>${esc(s.title)}</small></button>`).join('');
+ $('hikeGrid').innerHTML=STOPS.map(s=>`<button type="button" id="h-${s.ch}" data-ch="${s.ch}"><img src="assets/stop-${s.ch}.webp" alt="" width="46" height="46" loading="lazy" onerror="this.remove()"><span>Ch ${s.ch} · ${esc(s.name)}</span><span class="st" aria-label="${S.stars[s.ch]||0} of 3 stars">${starStr(S.stars[s.ch]||0)}</span><small>${esc(s.title)}</small></button>`).join('');
  $('hikeGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>startTrip('hike',+b.dataset.ch));
  $('newTrail').classList.toggle('hidden',!S.trip);$('newTrail').textContent='Start the Long Trail over'}
 {let armed=0;$('newTrail').onclick=()=>{const b=$('newTrail');if(!armed){b.textContent='Tap again to start over at Base Camp';armed=setTimeout(()=>{armed=0;b.textContent='Start the Long Trail over'},4000);return}clearTimeout(armed);armed=0;S.trip=null;save();buildHome();toast('The Long Trail is back at Base Camp.')}}
@@ -412,9 +424,9 @@ function fxApply(fx){if(!fx)return'';const out=[],safe=T.kind==='school';
 function loading(msg){T.phase='load';state.q=null;state.done=true;title();paceUI();clearCard();$('qPrompt').innerHTML=`<p class="prompt">${msg}</p>`;stats()}
 async function startTrip(kind,ch,resume){const my=++token;if(window.ddTour&&ddTour.active&&ddTour.active())ddTour.end();   /* a trip started from inside the tour: close the tour, its home targets are gone */T=resume&&S.trip?S.trip:newTrip(kind,ch);if(kind==='trail')S.trip=T;V.x=V.target=0;V.rain=0;
  showView('trail');goTop();await loadLeg(my,resume)}
-async function loadLeg(my,resume){const L=leg(),wasStop=resume&&T.phase==='stop';
- loading(T.kind==='school'?'Packing the practice cart…':T.miles>0||wasStop?'Finding your place on the trail…':'Rolling out toward '+esc(L.name)+'…');R={pool:null,qs:[],i:0,key:L.key};
- const [items]=await Promise.all([pool(L.key),new Promise(r=>setTimeout(r,RM?0:700))]);if(my!==token)return;
+async function loadLeg(my,resume){const L=leg(),wasStop=resume&&T.phase==='stop',sendOff=T.kind==='trail'&&T.leg===0&&T.miles===0&&!wasStop;   /* sendOff: the Long Trail is leaving Base Camp, so its picture stays up a moment */
+ loading((sendOff?'<span class="debrief">'+artImg('stop-base')+'</span>':'')+(T.kind==='school'?'Packing the practice cart…':T.miles>0||wasStop?'Finding your place on the trail…':sendOff?'Leaving Base Camp for '+esc(L.name)+'…':'Rolling out toward '+esc(L.name)+'…'));R={pool:null,qs:[],i:0,key:L.key};
+ const [items]=await Promise.all([pool(L.key),new Promise(r=>setTimeout(r,sendOff?1600:RM?0:700))]);if(my!==token)return;
  if(!items||items.length<5){T.phase='err';$('qPrompt').innerHTML='<p class="prompt">The question bank can’t be reached right now.</p>';fb('bad','Check your connection, then try again.');return showNext('↩ Back to camp')}
  R.pool=items;if(wasStop)return showStop();
  if(T.kind==='trail'&&RIVERS[T.leg]&&!T.crossed[T.leg]&&T.miles===0)return showEvent(riverEvent(RIVERS[T.leg]));
@@ -497,13 +509,13 @@ function arrive(){const L=leg(),pct=T.tot?T.first/T.tot:0,st=pct>=.85?3:pct>=.6?
 function showStop(msg){const L=leg(),end=lastLeg();T.phase='stop';state.q=null;state.done=true;state.use='';title();clearCard();
  const tally=`<div class="tally"><span class="stat s1"><b>${T.first} of ${T.tot}</b><small>✅ First try</small></span><span class="stat s2"><b>${T.day}</b><small>📅 Day</small></span></div>`;
  if(T.kind==='trail'&&T.fin){const ds=T.day<=90?3:T.day<=115?2:1;
-  $('qPrompt').innerHTML=`<div class="debrief"><div class="big" aria-label="${ds} of 3 stars">${starStr(ds)}</div><h3>🏁 You reached Summit Station!</h3><p>Digby and the crew crossed all 14 chapters in <b>${T.day} days</b>. ${ds===3?'You beat the first snow.':ds===2?'Solid trip. Under 90 days earns three stars.':'You made it. Fewer missed answers means fewer days.'}</p><div class="tally"><span class="stat s2"><b>${T.day}</b><small>📅 Days</small></span><span class="stat s3"><b>${T.health}</b><small>❤️ Health</small></span><span class="stat s5"><b>${STOPS.filter(s=>S.stars[s.ch]===3).length}</b><small>★★★ Stops</small></span></div><p>Check the Trail Journal for your first-try score in each chapter.</p></div>`;
+  $('qPrompt').innerHTML=`<div class="debrief">${artImg('stop-summit')}<div class="big" aria-label="${ds} of 3 stars">${starStr(ds)}</div><h3>🏁 You reached Summit Station!</h3><p>Digby and the crew crossed all 14 chapters in <b>${T.day} days</b>. ${ds===3?'You beat the first snow.':ds===2?'Solid trip. Under 90 days earns three stars.':'You made it. Fewer missed answers means fewer days.'}</p><div class="tally"><span class="stat s2"><b>${T.day}</b><small>📅 Days</small></span><span class="stat s3"><b>${T.health}</b><small>❤️ Health</small></span><span class="stat s5"><b>${STOPS.filter(s=>S.stars[s.ch]===3).length}</b><small>★★★ Stops</small></span></div><p>Check the Trail Journal for your first-try score in each chapter.</p></div>`;
   return showNext('↩ Back to camp')}
- if(end){$('qPrompt').innerHTML=`<div class="debrief"><div class="big" aria-label="${T.st} of 3 stars">${starStr(T.st)}</div><h3>🏁 You reached ${esc(L.name)}!</h3><p>${T.kind==='school'?'That is how the trail works. Ready for the Long Trail?':L.ch?'Ch '+L.ch+' · '+esc(L.title):'Questions from the whole course'}</p>${tally}<p>${T.st===3?'Three stars: 85% or more on the first try.':'Stars come from first-try answers: 85% earns three.'}</p></div>`;
+ if(end){$('qPrompt').innerHTML=`<div class="debrief">${artImg(stopArt(L))}<div class="big" aria-label="${T.st} of 3 stars">${starStr(T.st)}</div><h3>🏁 You reached ${esc(L.name)}!</h3><p>${T.kind==='school'?'That is how the trail works. Ready for the Long Trail?':L.ch?'Ch '+L.ch+' · '+esc(L.title):'Questions from the whole course'}</p>${tally}<p>${T.st===3?'Three stars: 85% or more on the first try.':'Stars come from first-try answers: 85% earns three.'}</p></div>`;
   $('qArea').innerHTML='<div class="store"><button type="button" class="dd-btn-quiet" id="againBtn">Go again ↻</button>'+(T.kind==='school'?'<button type="button" class="dd-btn-quiet" id="toTrail">🧭 Start the Long Trail</button>':'')+'</div>';
   $('againBtn').onclick=()=>startTrip(T.kind,L.ch||0);if($('toTrail'))$('toTrail').onclick=()=>startTrip('trail',0,!!S.trip);return showNext('↩ Back to camp')}
  const nx=T.leg+1>=STOPS.length?SUMMIT.name:STOPS[T.leg+1].name;
- $('qPrompt').innerHTML=`<div class="debrief"><div class="big" aria-label="${T.st} of 3 stars">${starStr(T.st)}</div><h3>🏁 You reached ${esc(L.name)}!</h3><p>Ch ${L.ch} · ${esc(L.title)} · first try <b>${T.first} of ${T.tot}</b></p></div><p class="tip" style="text-align:center">Stock up before you leave. You have <b>${T.coins} 🪙</b>.</p>`;
+ $('qPrompt').innerHTML=`<div class="debrief">${artImg(stopArt(L))}<div class="big" aria-label="${T.st} of 3 stars">${starStr(T.st)}</div><h3>🏁 You reached ${esc(L.name)}!</h3><p>Ch ${L.ch} · ${esc(L.title)} · first try <b>${T.first} of ${T.tot}</b></p></div><p class="tip" style="text-align:center">Stock up before you leave. You have <b>${T.coins} 🪙</b>.</p>`;
  $('qArea').innerHTML=`<div class="store"><button type="button" class="choice" id="buyFood"${T.coins>=5?'':' disabled'}>🥫 Buy 20 food<small>5 🪙</small></button><button type="button" class="choice" id="buyPart"${T.coins>=6?'':' disabled'}>🔧 Buy a spare part<small>6 🪙</small></button><button type="button" class="choice" id="restBtn"${T.health<100?'':' disabled'}>😴 Rest a day<small>+20 ❤️ · costs 1 day and 5 🥫</small></button><button type="button" class="choice" id="forageBtn"${T.forage?' disabled':''}>🌿 Forage<small>${T.forage?'Done at this stop.':'3 review questions · +8 🥫 each'}</small></button></div>`;
  $('buyFood').onclick=()=>{T.coins-=5;T.food=Math.min(FOOD_MAX,T.food+20);showStop('🥫 +20 food.')};$('buyPart').onclick=()=>{T.coins-=6;T.parts++;showStop('🔧 +1 spare part.')};
  $('restBtn').onclick=()=>{T.day++;T.food=Math.max(0,T.food-FOOD_DAY);T.health=Math.min(100,T.health+20);showStop('😴 The crew rests for a day. +20 health.')};

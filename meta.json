@@ -4,7 +4,7 @@
   "course": "CHEM 3A",
   "description": "Trail-journey review for all of CHEM 3A. Digby the mole pulls a lab cart from Base Camp to Summit Station, with one stop per chapter (14 stops, then a mixed Summit climb). Every answer is a day on the trail: right on the first try rolls the cart 20 miles, a later try 12, Show answer 6. Students manage food, crew health, spare parts and coins, set a pace (Easy, Steady, Push), handle trail events (a cracked wheel, storms, berry patches, traders, fog), cross four rivers, and trade, rest or forage at each stop. Trips: Trail School (practice, nothing can be lost), The Long Trail (saved on the device), Day Hike (one chapter) and Summit Climb (whole course). No timer and no game over: trouble costs days, never the game. Questions come live from the shared question bank (CHEM 3A items from 20 games and Final Boss), each with a hint, an explanation and a reason for every wrong choice. Deep links ?school=1, ?trail=1, ?ch=6, ?summit=1.",
   "tags": ["chemistry", "CHEM 3A", "final exam review", "journey", "trail", "all chapters", "question bank"],
-  "version": "1.0",
+  "version": "1.1",
   "status": "working",
   "provides": [
     {
