@@ -136,6 +136,44 @@ Same format as the other stop badges (gold ring, 1024 × 1024, no words).
 |---|---|
 | `stop-1a-8.png` | **Orbital Overlook**: a forest lookout platform on a cliff, with soft overlapping cloud shapes below that look like dumbbell-shaped orbital lobes |
 
+## Set 3 (optional): souvenirs and the crew
+
+Ask for these in the same chat as Sets 1 and 2, so the style stays the same. The game works without them: souvenirs show an emoji and the crew are simple drawn figures. Each picture you send replaces one.
+
+### Souvenirs (16)
+
+One object each, centered, **1024 × 1024, transparent background**, bold outlines, no ground, no shadow box, **no words, letters or numbers**. Each must be readable at 46 pixels.
+
+| File name | Picture |
+|---|---|
+| `souv-metric-meadows.png` | A wooden meter stick with tick marks (no numbers) |
+| `souv-proton-prairie.png` | A small atom model: a nucleus with three electron rings |
+| `souv-spectrum-springs.png` | A glass prism splitting light into a rainbow |
+| `souv-ionic-junction.png` | A cube-shaped salt crystal |
+| `souv-mole-hill.png` | A glass jar full of beans with a cork lid |
+| `souv-dipole-divide.png` | A red and blue horseshoe magnet |
+| `souv-orbital-overlook.png` | Two balloons tied together like a dumbbell orbital |
+| `souv-melting-point.png` | An ice cube with one drop of meltwater |
+| `souv-boyle-s-bluff.png` | A corked jar with bubbles inside |
+| `souv-lake-solute.png` | A volumetric flask half full of blue solution |
+| `souv-combustion-canyon.png` | A lit candle in a small brass holder |
+| `souv-yield-ridge.png` | A two-pan balance |
+| `souv-litmus-landing.png` | A strip of litmus paper, half red and half blue |
+| `souv-balance-rock.png` | A round stone balanced on a pointed stone |
+| `souv-half-life-hollow.png` | A lantern with a soft green glow |
+| `souv-summit.png` | A red summit flag on a short pole |
+
+### The crew (4)
+
+The same four crew members as in the story pictures. Each one **full body, side view, walking to the right**, hiking clothes and a small backpack, **768 × 1024, transparent background**, feet at the bottom edge, no ground and no shadow. No words.
+
+| File name | Crew member |
+|---|---|
+| `crew-bea.png` | **Bea Ker**, the navigator: holding a folded map |
+| `crew-moe.png` | **Moe Larity**, the cook: a small cooking pot hanging from the backpack |
+| `crew-ty.png` | **Ty Tration**, the medic: a first-aid pouch with a plain cross on the belt |
+| `crew-al.png` | **Al Kali**, the quartermaster: a coin pouch on the belt and a small ledger under one arm |
+
 ## When you're done
 
 Put the PNG files in a folder (for example `Desktop/Trail Mixture art/`) and tell Claude where they are. Claude will crop them, convert them to small `.webp` files, add them to the game and the Study Hub, and check how they look on a phone. A partial set is fine: the game keeps its drawn icons for any picture that is missing. The logo alone is enough to give the game its picture on the Study Hub.

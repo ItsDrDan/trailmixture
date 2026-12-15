@@ -70,7 +70,7 @@ for (const s of ['methods.v1.js', 'gen.js', 'namefilter.js']) ok(html.includes(s
 ok(/tmboards/.test(game) && !/mwboards/.test(game), 'the class board must use its own tmboards path');
 ok(/trailmixture-proof-1/.test(game), 'the proof-of-practice code needs its own check word');
 ok((snap.i1a || []).length === 55 && Object.keys(snap.v1a || {}).length >= 11, 'the offline copy needs 55 CHEM 1A items and a video for each 1A chapter (run tools/build-snapshot.js)');
-for (const s of ['function drawCut', 'function playCut', 'function easyApply', 'function thermSvg', 'function rulerSvg', 'function balSvg', 'id="storyLog"', 'id="examBox"', 'function drawCrew', 'function drawFx', 'function cutSnd', 'function replay(', 'function renderShelf', 'id="shelf"']) ok(html.includes(s), 'missing piece: ' + s);
+for (const s of ['function drawCut', 'function playCut', 'function easyApply', 'function thermSvg', 'function rulerSvg', 'function balSvg', 'id="storyLog"', 'id="examBox"', 'function drawCrew', 'function drawFx', 'function cutSnd', 'function replay(', 'function renderShelf', 'id="shelf"', 'const JOBS=', 'function forkSwap', 'function drawSky2', 'const so=']) ok(html.includes(s), 'missing piece: ' + s);
 // v1.4: every stop (both courses) has a souvenir
 { const sv = /const SOUV=\{([\s\S]*?)\};/.exec(html); ok(!!sv, 'SOUV table found'); for (const n of new Set(STOPS.concat(STOPS1A).map(s => s.name))) ok(sv && sv[1].includes("'" + n + "':"), 'souvenir for ' + n); }
 { const names = (game.match(/const STORY=\{[\s\S]*?\};/) || [''])[0]; for (const C of [false, true]) for (const s of grab('STOPS', ';', C)) ok(names.includes("'" + s.name + "'"), 'no story line for the stop ' + s.name); }
@@ -78,5 +78,9 @@ for (const k of (game.match(/const EVENT_ART=\[([^\]]*)\]/) || ['', ''])[1].spli
 ok(Object.keys(EVENTS).length >= 23, 'expected 23 or more events');
 { const ea = (game.match(/const EVENT_ART=\[([^\]]*)\]/) || ['', ''])[1].split(',').map(x => x.replace(/['\s]/g, '')).filter(Boolean); for (const id of Object.keys(EVENTS).concat('river')) ok(ea.includes(id), 'no painted picture listed for event ' + id);
   for (const k of (game.match(/STORY_ART=\[([^\]]*)\]/) || ['', ''])[1].split(',').map(x => x.replace(/['\s]/g, '')).filter(Boolean)) ok(fs.existsSync(path.join(ROOT, 'assets', 'story-' + k + '.webp')), 'STORY_ART lists ' + k + ' but assets/story-' + k + '.webp is missing'); }
+// v1.6: forks leave two stops to choose from in both courses, the trail order is only read through so(), and Set 3 pictures that are listed exist
+{ const fk = /const FORKS=IS1A\?\[(\d+),(\d+)\]:\[(\d+),(\d+)\]/.exec(game); ok(!!fk, 'FORKS found'); if (fk) { ok(+fk[2] + 2 < STOPS1A.length && +fk[1] + 2 < +fk[2] + 1, '1A forks fit the trail and do not overlap'); ok(+fk[4] + 2 < STOPS.length && +fk[3] + 2 < +fk[4] + 1, '3A forks fit the trail and do not overlap'); }
+  ok((game.match(/STOPS\[T\.leg[^\]]*\]/g) || []).length === 1, 'only the Daily Trail may read STOPS[T.leg] directly; the Long Trail must use so()');
+  for (const [list, pre] of [['SOUV_ART', 'souv-'], ['CREW_ART', 'crew-']]) for (const k of (game.match(new RegExp(list + '=\\[([^\\]]*)\\]')) || ['', ''])[1].split(',').map(x => x.replace(/['\s]/g, '')).filter(Boolean)) ok(fs.existsSync(path.join(ROOT, 'assets', pre + k + '.webp')), list + ' lists ' + k + ' but its picture is missing'); }
 console.log(bad ? `${bad} problem(s) in ${file}` : `OK · ${file}: 14 stops, ${art.length} pictures, ${Object.keys(EVENTS).length} events, ${snap.items.length} snapshot items, ${Object.keys(snap.videos).length} videos, tour wired`);
 process.exit(bad ? 1 : 0);

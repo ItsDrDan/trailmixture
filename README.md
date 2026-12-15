@@ -2,8 +2,13 @@
 
 Journey-and-supplies review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/trailmixture/
 
-Current version: 1.5
+Current version: 1.6
 
+- v1.6:
+  - **🧰 Crew jobs** (`JOBS`, `job(i)`): Bea adds 2 miles to a first-try answer, Moe adds 4 food every 3 first tries in a row, Ty heals the crew 8 at a three-star stop on the Long Trail, and Al adds 1 coin to a first-try trail answer. Each helps only while their own health is 50 or more. Tapping a crew member shows the job.
+  - **🔀 Route forks** (`FORKS`, `T.ord`, `so(i)`, `forkSwap`): at two stops on the Long Trail (after Ch 5 and Ch 11 in CHEM 3A; after Ch 4 and Ch 8 in CHEM 1A) the student picks which of the next two chapters comes first. Both get done. `so(i)` is the only way to read the stop at a place on the trail.
+  - **🌦 Weather and time of day** (`drawSky2`, `wxOf`): the sun crosses the sky as the miles of a leg go by, with a dawn and dusk tint. The summit climb has snow and about 1 leg in 5 has light rain. Looks only.
+  - **Picture slots for Set 3** (`SOUV_ART`, `CREW_ART`): painted souvenirs (`assets/souv-<slug>.webp`) and crew sprites (`assets/crew-<name>.webp`). Both lists are empty until the pictures exist; see ART-BRIEF.md, Set 3.
 - v1.5:
   - **Painted event and story pictures** (ART-BRIEF Set 2): 24 event pictures (`assets/event-<id>.webp`, 192 px), 3 story pictures (`assets/story-start|half|summit.webp`, 960 x 540) and the CHEM 1A Orbital Overlook badge (`assets/stop-1a-8.webp`). `EVENT_ART` and `STORY_ART` list them.
   - **Professor Hub:** each answer now reports its topic as chapter and skill (`Ch 5 Moles · Molarity`), and a new-numbers question reports its template (`tm-gen.density`) instead of its seed. The hub (games/stats.html) lists Trail Mixture! under Questions to check.

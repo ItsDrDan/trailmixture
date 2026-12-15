@@ -161,7 +161,7 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 .eqline{text-align:center;font-weight:800;margin:8px 0 0}.hintbox .ddm-card,.fb .ddm-card{margin-top:10px;text-align:left}
 .mrep{text-align:left;background:#f6f8fb;border:2px solid #e1e7ee;border-radius:14px;padding:10px 12px;margin:12px 0 4px;font-size:14px;font-weight:600;color:#26304f}.mrep b.t{display:block;font-size:14.5px;margin-bottom:4px}.mrep ul{margin:4px 0 6px;padding-left:20px}.mrep li{margin:3px 0}.mrep a{font-weight:800}.mrep .linkbtn{font-weight:800}
 .weak{margin:0;padding-left:20px;font-size:13.5px;font-weight:600}.weak li{margin:3px 0}.weak a{font-weight:800}
-.crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 0}.crew span{font-size:12px;font-weight:800;background:#fff;border:1px solid #e6e0d2;border-radius:10px;padding:3px 7px;white-space:nowrap;overflow:hidden}.crew b{float:right;font-variant-numeric:tabular-nums}.crew i{display:block;clear:both;height:5px;border-radius:9px;background:#efe9da;margin-top:2px}.crew u{display:block;height:100%;border-radius:9px;background:#e0675a}.crew .ride{background:#fff3e6;border-color:#e9b98a}
+.crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 0}.crew span.off{opacity:.55}.crew span{cursor:pointer;font-size:12px;font-weight:800;background:#fff;border:1px solid #e6e0d2;border-radius:10px;padding:3px 7px;white-space:nowrap;overflow:hidden}.crew b{float:right;font-variant-numeric:tabular-nums}.crew i{display:block;clear:both;height:5px;border-radius:9px;background:#efe9da;margin-top:2px}.crew u{display:block;height:100%;border-radius:9px;background:#e0675a}.crew .ride{background:#fff3e6;border-color:#e9b98a}
 /* side panels */
 .side{padding:0}.side>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:900;font-size:17px;min-height:48px;display:flex;align-items:center;gap:8px;border-radius:22px}
 .side>summary::-webkit-details-marker{display:none}.side>summary:after{content:'▸';margin-left:auto;transition:transform .15s}.side[open]>summary:after{transform:rotate(90deg)}
@@ -171,6 +171,8 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 .xprow{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-weight:800;font-size:14px}
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:6px}.shelf div{border:2px dashed #d5dce2;border-radius:12px;padding:8px 6px;text-align:center;font-size:11.5px;font-weight:700;line-height:1.25;background:#fff;color:#5c6a75}.shelf div i{display:block;font-style:normal;font-size:28px;line-height:1.15;filter:grayscale(1);opacity:.35}.shelf div.got{border:2px solid #f0cf86;background:#fff8e6;color:#22313b}.shelf div.got i{filter:none;opacity:1}.shelf small{display:block;font-weight:600;font-size:10.5px}
 .story .replay{margin-top:8px;min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid #d8c9a0;background:#fffdf6;font:inherit;font-weight:800;color:#22313b;cursor:pointer}.story canvas{display:block;width:100%;aspect-ratio:2/1;border-radius:10px;margin:8px 0 0;background:#dfeefc}
+.jobs{font-size:13px;font-weight:700;color:#2f6b3a;margin-top:2px}.fork{margin-top:10px;padding:10px 12px;border:2px dashed #d8c9a0;border-radius:14px;background:#fffdf6;font-weight:700}.fork .store{margin-top:8px}
+.shelf div img{display:block;width:46px;height:46px;margin:0 auto 2px;object-fit:contain;filter:grayscale(1);opacity:.35}.shelf div.got img{filter:none;opacity:1}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:6px}
 .bdg{border:2px dashed #d5dce2;border-radius:12px;padding:7px 9px;font-size:12.5px;opacity:.55;background:#fff}.bdg.got{opacity:1;border:2px solid #f0cf86;background:#fff8e6}.bdg b{display:block;font-size:13.5px}
 .rep{display:grid;grid-template-columns:auto 1fr auto;gap:4px 8px;align-items:center;font-size:13px;font-weight:700}.rep .track{height:9px}
@@ -282,7 +284,10 @@ const KIND={school:'Trail School',daily:'Daily Trail',trail:'Long Trail',hike:'D
 const EXAM_MI=100,LEG_MI=100,SUMMIT_MI=120,SCHOOL_MI=60,DAILY_MI=60,DETOUR_MI=80,AGAIN_MI=5,FOOD_DAY=5,FOOD_MAX=150,PX=6;   /* PX = scene pixels per mile */
 const MILES={first:20,second:12,shown:6};
 const PACE={easy:{n:'Easy',m:.8,h:2,note:'Easy: 20% fewer miles, the crew gains 2 health a day.'},steady:{n:'Steady',m:1,h:-1,note:'Steady: normal miles, the crew loses 1 health a day.'},push:{n:'Push',m:1.25,h:-5,note:'Push: 25% more miles, the crew loses 5 health a day.'}};
-const CREW=['Bea Ker','Moe Larity','Ty Tration','Al Kali'];   /* each has their own health; the ❤️ number is the crew average. Under 25, a member rides in the cart and the cart goes 10% slower. */
+const CREW=['Bea Ker','Moe Larity','Ty Tration','Al Kali'];
+/* 🧰 Crew jobs: each crew member helps while their own health is 50 or more. [icon, job, what it does] */
+const JOBS=[['🧭','Navigator','+2 miles on every first-try answer'],['🍲','Cook','+4 food every 3 first-try answers in a row'],['🩹','Medic','+8 health for the whole crew at a ★★★ stop on the Long Trail'],['🪙','Quartermaster','+1 coin on every first-try trail answer']];
+const job=i=>!!(T&&Array.isArray(T.crew)&&T.crew[i]>=50);   /* each has their own health; the ❤️ number is the crew average. Under 25, a member rides in the cart and the cart goes 10% slower. */
 /* Trail events. Each choice: fx = what changes; solve = answer a question (first try → win, otherwise → lose); need = what you must have. */
 const EVENTS={
  wheel:{ic:'🛞',t:'A cart wheel cracks on a rock.',o:[
@@ -354,6 +359,9 @@ const REFERENCE=[
  ['Pace','🐢 Easy: fewer miles, the crew heals. 🥾 Steady: normal. 🏃 Push: more miles, the crew tires.'],
  ['Food','The crew eats 5 food a day. With no food, health drops 10 a day. Buy food at a stop, or forage.'],
  ['Health','At 0 the crew camps for 3 days and comes back at 50. You are never out of the game.'],
+ ['Crew jobs','🧭 Bea adds 2 miles to a first-try answer. 🍲 Moe adds 4 food every 3 first tries in a row. 🩹 Ty heals the crew 8 at a ★★★ stop on the Long Trail. 🪙 Al adds 1 coin to a first-try trail answer. Each one helps only while their own health is 50 or more. Tap a crew member to see their job.'],
+ ['Forks','🔀 At two stops on the Long Trail you choose which of the next two chapters to do first. Both get done either way.'],
+ ['Weather','The sun crosses the sky as you cover each leg, and some legs have rain or snow. It only changes the view.'],
  ['Crew','Bea, Moe, Ty and Al each have their own health. ❤️ is the average. Under 25, a crew member rides in the cart 🛒 and the cart goes 10% slower. Rest at a stop or travel at 🐢 Easy to heal.'],
  ['Second chance','After a miss or 👀 Show answer, the next trail question is a similar one on the same skill. Right on the first try: <b>+5 miles</b>.'],
  ['Daily Trail and Detour','📅 Daily Trail: 60 miles on a new chapter each day. Finish it every day to build a streak. 🔧 Weak-Spot Detour: 80 miles from the chapters you miss most.'],
@@ -380,8 +388,8 @@ const TOUR_STEPS=[
  ['#m-summit','Summit Climb mixes questions from the whole course, like a final exam review.'],
  ['#trailMap','How far you are from the next stop. On the Long Trail, each dot is one chapter.'],
  ['#statBar','Your supplies. The crew eats 5 food a day. Coins come from right answers. If food or health runs out you lose days, never the game.'],
- ['#sky','The trail scene. Your crew of four walks behind the cart, and trail events play out here.'],
- ['#crewRow','Your crew of four. Each one has their own health. Under 25, a crew member rides in the cart and slows it down.'],
+ ['#sky','The trail scene. Your crew of four walks behind the cart, trail events play out here, and the sun crosses the sky as you cover each leg. On the Long Trail, two stops let you choose which chapter comes next.'],
+ ['#crewRow','Your crew of four. Each one has their own health and a job that helps you while their health is 50 or more. Tap one to see the job. Under 25, a crew member rides in the cart and slows it down.'],
  ['#paceRow','Set your pace. Push goes farther each day but tires the crew. Easy lets them heal.'],
  ['#qArea','Answer here. Typed numbers can use E notation, like 6.02E23. There is no timer.'],
  ['#btnRow','Check your answer, get a 💡 Hint (it also shows how we solve it in class), or 👀 Show answer. Right on the first try moves the cart farthest. Miss one and the next question is a second chance on the same skill.'],
@@ -552,8 +560,10 @@ const RANKS=['Greenhorn','Trail Hand','Scout','Pathfinder','Guide','Trail Boss']
 const nStars=()=>STOPS.filter(s=>S.stars[s.ch]>0).length;
 /* 🎒 Trail souvenirs: one per stop, earned by reaching that stop with three stars on any trip (S.stars), plus the summit flag. */
 const SOUV={'Metric Meadows':['📏','Meter stick'],'Proton Prairie':['⚛️','Atom model'],'Spectrum Springs':['🌈','Glass prism'],'Ionic Junction':['🧂','Salt crystal'],'Mole Hill':['🫘','Jar of a mole of beans'],'Dipole Divide':['🧲','Trail magnet'],'Orbital Overlook':['🎈','Balloon orbital model'],'Melting Point':['🧊','Ice that holds at 0 °C'],'Boyle’s Bluff':['🫧','Bubble jar'],'Lake Solute':['🧪','Volumetric flask'],'Combustion Canyon':['🕯','Canyon candle'],'Yield Ridge':['⚖️','Pan balance'],'Litmus Landing':['📜','Litmus strip'],'Balance Rock':['🪨','Rocking stone'],'Half-Life Hollow':['🏮','Glow lantern']};
+/* painted souvenirs (assets/souv-<slug>.webp; slug = the stop name in lower case with dashes, or 'summit') and crew (assets/crew-bea|moe|ty|al.webp). Add a name when its picture is added. */
+const SOUV_ART=[],CREW_ART=[];const slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const souvPic=(key,emoji)=>SOUV_ART.indexOf(key)>=0?'<img src="assets/souv-'+key+'.webp" alt="" width="46" height="46">':'<i aria-hidden="true">'+emoji+'</i>';
 const souvGot=s=>S.stars[s.ch]===3,souvCount=()=>STOPS.filter(souvGot).length+(S.summit===3?1:0);
-function renderShelf(){const el=$('shelf');if(!el)return;el.innerHTML=STOPS.map(s=>{const v=SOUV[s.name]||['🎁','Souvenir'],g=souvGot(s);return '<div class="'+(g?'got':'')+'"><i aria-hidden="true">'+v[0]+'</i>'+esc(v[1])+'<small>'+(g?esc(s.name):'★★★ at '+esc(s.name))+'</small></div>'}).join('')+'<div class="'+(S.summit===3?'got':'')+'"><i aria-hidden="true">🚩</i>Summit flag<small>'+(S.summit===3?'Summit Station':'★★★ on a Summit Climb')+'</small></div>'}
+function renderShelf(){const el=$('shelf');if(!el)return;el.innerHTML=STOPS.map(s=>{const v=SOUV[s.name]||['🎁','Souvenir'],g=souvGot(s);return '<div class="'+(g?'got':'')+'">'+souvPic(slug(s.name),v[0])+esc(v[1])+'<small>'+(g?esc(s.name):'★★★ at '+esc(s.name))+'</small></div>'}).join('')+'<div class="'+(S.summit===3?'got':'')+'">'+souvPic('summit','🚩')+'Summit flag<small>'+(S.summit===3?'Summit Station':'★★★ on a Summit Climb')+'</small></div>'}
 const D3=IS1A?72:90,D2=IS1A?92:115;   /* Long Trail days for ★★★ and ★★ (the 1A trail is 300 miles shorter) */
 const BADGES=[['souv','🎒 Collector','Earn every trail souvenir',()=>souvCount()>=NS+1],['exam','📝 Exam Ready','Finish an Exam Prep Trail',()=>S.exams>0],['first','🌱 First Mile','Answer a question',j=>j.correct>=1],['ten','🔟 Ten Correct','10 on your own',j=>j.correct>=10],['fifty','🏅 Fifty Correct','50 on your own',j=>j.correct>=50],
  ['s5','🔥 Hot Streak','5 in a row',j=>j.best>=5],['s10','⚡ On Fire','10 in a row',j=>j.best>=10],['school','🎒 Trail School','Finish the practice trip',()=>!!S.school],
@@ -685,7 +695,13 @@ function leg(){if(T.kind==='exam')return{key:'exam',name:'Exam Rock',title:(T.ch
  if(T.kind==='daily'){const s=STOPS[T.leg];return{key:s.ch,name:'Today’s Camp',title:s.title,len:DAILY_MI,bio:s.bio,ch:s.ch,art:s.art}}
  if(T.kind==='school')return{key:'school',name:'Practice Post',title:'Training trip',len:SCHOOL_MI,bio:'meadow',ch:0};
  if(T.leg>=STOPS.length)return{key:'summit',name:SUMMIT.name,title:SUMMIT.title,len:SUMMIT_MI,bio:'peak',ch:0};
- const s=STOPS[T.leg];return{key:s.ch,name:s.name,title:s.title,len:LEG_MI,bio:s.bio,ch:s.ch,art:s.art}}
+ const s=so(T.leg);return{key:s.ch,name:s.name,title:s.title,len:LEG_MI,bio:s.bio,ch:s.ch,art:s.art}}
+/* 🔀 Route forks: at two stops on the Long Trail the student picks which of the next two chapters comes first. T.ord maps a place on the trail to a stop in STOPS (missing = the usual order). */
+const FORKS=IS1A?[3,7]:[4,10];   /* T.leg of the stop where the trail forks */
+const so=i=>STOPS[T&&T.kind==='trail'&&T.ord&&T.ord[i]!=null?T.ord[i]:i];
+const forkHere=()=>T&&T.kind==='trail'&&!T.fin&&FORKS.indexOf(T.leg)>=0&&T.leg+2<STOPS.length;
+function forkHTML(){if(!forkHere())return'';const a=so(T.leg+1),b=so(T.leg+2);return `<div class="fork" id="forkBox">🔀 The trail forks here, and both paths meet again. Which chapter first?<div class="store"><button type="button" class="choice sel" id="fkA" aria-pressed="true">➡️ ${esc(a.name)}<small>Ch ${a.ch} · ${esc(a.title)} · chosen</small></button><button type="button" class="choice" id="fkB" aria-pressed="false">↪️ ${esc(b.name)}<small>Ch ${b.ch} · ${esc(b.title)} · tap to go here first</small></button></div></div>`}
+function forkSwap(){if(!forkHere())return;T.ord=T.ord||STOPS.map((x,i)=>i);const a=T.leg+1,b=T.leg+2,t=T.ord[a];T.ord[a]=T.ord[b];T.ord[b]=t;keep();showStop('🔀 New plan: '+so(a).name+' first, then '+so(b).name+'.')}
 const keep=()=>{if(T&&T.kind==='trail'&&!T.fin){S.trip=T}save()};
 const lastLeg=()=>T.kind!=='trail'||T.leg>=STOPS.length;
 
@@ -716,7 +732,7 @@ function showView(v){view=v;$('homeCard').classList.toggle('hidden',v!=='home');
 /* Scrolling: only through ddView (embed.js), never scrollIntoView, which scrolls the Canvas page around the game */
 function goTop(){if(window.ddView){const el=view==='home'?$('homeCard'):$('practice');/* the whole trip card: title, scene, supplies, then the question */ddView.toQuestion(el,{behavior:'auto'});if(!ddView.inCanvas())setTimeout(()=>ddView.toQuestion(el,{behavior:'auto'}),250)}}
 function goHome(){hush();replayStop();CUT=null;token++;showView('home');goTop()}
-function stats(){if(!T)return;crewFix();$('crewRow').innerHTML=T.crew.map((v,i)=>`<span class="${v<25&&T.kind!=='school'?'ride':''}" title="${CREW[i]}: ${v} health">${v<25&&T.kind!=='school'?'🛒 ':''}${CREW[i].split(' ')[0]} <b>${v}</b><i><u style="width:${v}%"></u></i></span>`).join('');[['nDay',T.day],['nFood',T.food],['nHealth',T.health],['nParts',T.parts],['nCoins',T.coins]].forEach(([id,v])=>{const e=$(id);if(e.textContent!==String(v)){e.textContent=v;const p=e.parentElement;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}});
+function stats(){if(!T)return;crewFix();$('crewRow').innerHTML=T.crew.map((v,i)=>`<span data-c="${i}" class="${v<25&&T.kind!=='school'?'ride':v<50?'off':''}" title="${CREW[i]}, ${JOBS[i][1]}: ${JOBS[i][2]}. ${v} health${v<50?' (too tired to help; needs 50)':''}">${v<25&&T.kind!=='school'?'🛒 ':JOBS[i][0]+' '}${CREW[i].split(' ')[0]} <b>${v}</b><i><u style="width:${v}%"></u></i></span>`).join('');[['nDay',T.day],['nFood',T.food],['nHealth',T.health],['nParts',T.parts],['nCoins',T.coins]].forEach(([id,v])=>{const e=$(id);if(e.textContent!==String(v)){e.textContent=v;const p=e.parentElement;p.classList.remove('pop');void p.offsetWidth;p.classList.add('pop')}});
  $('nFood').parentElement.classList.toggle('low',T.kind!=='school'&&T.food<15);$('nHealth').parentElement.classList.toggle('low',T.kind!=='school'&&T.health<30);renderMap()}
 function renderMap(){const L=leg(),pct=Math.round(100*T.miles/L.len);let h='';
  if(T.kind==='trail')h+='<div class="dots" role="img" aria-label="Stop '+T.leg+' of '+(NS+1)+' reached">'+Array.from({length:STOPS.length+2},(x,i)=>`<i class="${i<=T.leg?'on':''}${i===T.leg+1?' nx':''}"></i>`).join('')+'</div>';
@@ -823,10 +839,11 @@ function finish(revealed){const q=state.q,use=state.use,firstTry=!revealed&&!sta
  $('qArea').querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(q.type==='mc'&&q.opts[+b.dataset.i].stored===q.key)b.classList.add('right')});const inp=$('ansIn');if(inp)inp.disabled=true;
  noteSkill(q,firstTry);if(use!=='forage'){T.tot++;if(firstTry)T.first++}
  if(revealed||state.missed)T.streak=0;else T.streak++;
+ const cook=use==='travel'&&firstTry&&T.streak>0&&T.streak%3===0&&job(1)?4:0;if(cook)T.food=Math.min(FOOD_MAX,T.food+cook);
  let trail='',next='Travel on →';
- if(use==='travel'){const P=PACE[S.pace],rd=riders(),mi=Math.max(1,Math.round((revealed?MILES.shown:firstTry?MILES.first:MILES.second)*P.m*(1-.1*rd))),c=firstTry?3:revealed?0:1,before=T.miles;T.coins+=c;T.since++;
+ if(use==='travel'){const P=PACE[S.pace],rd=riders(),nav=firstTry&&job(0)?2:0,qm=firstTry&&job(3)?1:0,mi=Math.max(1,Math.round((revealed?MILES.shown:firstTry?MILES.first:MILES.second)*P.m*(1-.1*rd)))+nav,c=(firstTry?3:revealed?0:1)+qm,before=T.miles;T.coins+=c;T.since++;
   let ag='',agMi=0;if(q.again){T.again=(T.again||0)+1;if(firstTry){T.againOk=(T.againOk||0)+1;agMi=AGAIN_MI;ag=' 🔁 Second chance made: <b>+'+AGAIN_MI+' miles</b>.'}}else if(!firstTry){const a=similar(q);if(a){a.again=1;R.again=a;ag='<div>🔁 <b>Second chance:</b> the next question is a similar one. Use what you just read.</div>'}}
-  move(mi);const went=T.miles-before;if(agMi)move(agMi);trail=`🛒 The cart rolls <b>${T.miles>=L.len&&went<mi?'the last ':''}${went} mile${went===1?'':'s'}</b>${c?' · <b>+'+c+' 🪙</b>':''}${rd?' · '+rd+' riding in the cart (10% slower each)':''}.`+ag+passDay(1,P.h);if(T.miles>=L.len)next='Roll into '+L.name+' →'}
+  move(mi);const went=T.miles-before;if(agMi)move(agMi);trail=`🛒 The cart rolls <b>${T.miles>=L.len&&went<mi?'the last ':''}${went} mile${went===1?'':'s'}</b>${c?' · <b>+'+c+' 🪙</b>':''}${rd?' · '+rd+' riding in the cart (10% slower each)':''}.`+(nav||qm||cook?'<div class="jobs">'+[nav?'🧭 Bea found a better path: +2 miles':'',qm?'🪙 Al kept the books: +1 coin':'',cook?'🍲 Moe cooked for the streak: +4 food':''].filter(Boolean).join(' · ')+'</div>':'')+ag+passDay(1,P.h);if(T.miles>=L.len)next='Roll into '+L.name+' →'}
  else if(use==='event'||use==='river'){const o=state.evOpt,res=firstTry?o.win:revealed&&o.shown?o.shown:o.lose,c=firstTry?3:0;T.coins+=c;
   if(use==='river'){T.crossed[T.leg]=1;if(firstTry){S.rivers++}}
   trail=(firstTry?'🎉 ':'')+res.m+fxApply(res.fx)+(c?' <b>+3 🪙</b>':'');if(T.miles>=L.len)next='Roll into '+L.name+' →'}
@@ -962,7 +979,7 @@ function drawCut(){const w=V.w,h=V.h,c=CUT.c,t=CUT.t,key=CUT.key,night=c.bio==='
  /* film bars */const bar=h*.07*ease(t/.6);cx.fillStyle='#10161c';cx.fillRect(0,0,w,bar);cx.fillRect(0,h-bar,w,bar)}
 
 /* ---------- stops ---------- */
-function arrive(){const L=leg(),pct=T.tot?T.first/T.tot:0,st=pct>=.85?3:pct>=.6?2:1;T.phase='stop';T.forage=0;T.fq=0;T.st=st;
+function arrive(){const L=leg(),pct=T.tot?T.first/T.tot:0,st=pct>=.85?3:pct>=.6?2:1;T.phase='stop';T.forage=0;T.fq=0;T.st=st;T.medic=0;if(st===3&&T.kind==='trail'&&L.ch&&job(2)){T.medic=1;hp(8)}
  {const s0=L.ch&&STOPS.find(s=>s.ch===L.ch),had=L.ch?S.stars[L.ch]===3:S.summit===3;if(st===3&&!had&&T.kind!=='school'&&(s0||L.key==='summit')){const v=s0?SOUV[s0.name]:['🚩','Summit flag'];if(v)setTimeout(()=>toast('Souvenir earned: '+v[0]+' '+v[1]),1600)}}
  if(L.ch)S.stars[L.ch]=Math.max(S.stars[L.ch]||0,st);if(T.kind==='school')S.school=1;if(L.key==='summit')S.summit=Math.max(S.summit||0,st);
  if(T.kind!=='school'){const w=wkRoll();w.m++;if(L.key==='summit')w.e++}
@@ -979,9 +996,9 @@ function showStop(msg){const L=leg(),end=lastLeg();T.phase='stop';state.q=null;s
  if(end){$('qPrompt').innerHTML=`<div class="debrief">${artImg(stopArt(L))}<div class="big" role="img" aria-label="${T.st} of 3 stars">${starStr(T.st)}</div><h3>🏁 You reached ${esc(L.name)}!</h3><p>${T.kind==='daily'?'🔥 <b>'+dStreak()+'-day streak.</b>'+(T.dailyNew?' +20 XP.':'')+' Come back tomorrow for a new chapter.':T.kind==='exam'?esc(L.title)+'. Go again for a new set of questions from the same chapters.':T.kind==='detour'?esc(L.title)+'. Take it again after more trips: it follows your scores.':T.kind==='school'?'That is how the trail works. Ready for the Long Trail?':L.ch?'Ch '+L.ch+' · '+esc(L.title):'Questions from the whole course'}</p>${tally}<p>${T.st===3?'Three stars: 85% or more on the first try.':'Stars come from first-try answers: 85% earns three.'}</p></div>`;
   $('qArea').innerHTML='<div class="store"><button type="button" class="dd-btn-quiet" id="againBtn">Go again ↻</button>'+(T.kind==='school'?'<button type="button" class="dd-btn-quiet" id="toTrail">🧭 Start the Long Trail</button>':'')+'</div>';
   $('againBtn').onclick=()=>{if(T.kind==='detour'&&!weakChs().length){toast('No weak spots left. Nice work!');return goHome()}startTrip(T.kind,L.ch||0)};if($('toTrail'))$('toTrail').onclick=()=>startTrip('trail',0,!!S.trip);addReport();return showNext('↩ Back to camp')}
- const nx=T.leg+1>=STOPS.length?SUMMIT.name:STOPS[T.leg+1].name;
- $('qPrompt').innerHTML=`<div class="debrief">${artImg(stopArt(L))}<div class="big" role="img" aria-label="${T.st} of 3 stars">${starStr(T.st)}</div><h3>🏁 You reached ${esc(L.name)}!</h3><p>Ch ${L.ch} · ${esc(L.title)} · first try <b>${T.first} of ${T.tot}</b></p></div><p class="tip" style="text-align:center">Stock up before you leave. You have <b>${T.coins} 🪙</b>.</p>`;
- $('qArea').innerHTML=`<div class="store"><button type="button" class="choice" id="buyFood"${T.coins>=5?'':' disabled'}>🥫 Buy 20 food<small>5 🪙</small></button><button type="button" class="choice" id="buyPart"${T.coins>=6?'':' disabled'}>🔧 Buy a spare part<small>6 🪙</small></button><button type="button" class="choice" id="restBtn"${T.health<100?'':' disabled'}>😴 Rest a day<small>+20 ❤️ · costs 1 day and 5 🥫</small></button><button type="button" class="choice" id="forageBtn"${T.forage?' disabled':''}>🌿 Forage<small>${T.forage?'Done at this stop.':'3 review questions · +8 🥫 each'}</small></button></div>`;
+ const nx=T.leg+1>=STOPS.length?SUMMIT.name:so(T.leg+1).name;
+ $('qPrompt').innerHTML=`<div class="debrief">${artImg(stopArt(L))}<div class="big" role="img" aria-label="${T.st} of 3 stars">${starStr(T.st)}</div><h3>🏁 You reached ${esc(L.name)}!</h3><p>Ch ${L.ch} · ${esc(L.title)} · first try <b>${T.first} of ${T.tot}</b></p></div><p class="tip" style="text-align:center">Stock up before you leave. You have <b>${T.coins} 🪙</b>.${T.medic?' 🩹 Ty patched everyone up for the three stars: +8 ❤️.':''}</p>`;
+ $('qArea').innerHTML=`<div class="store"><button type="button" class="choice" id="buyFood"${T.coins>=5?'':' disabled'}>🥫 Buy 20 food<small>5 🪙</small></button><button type="button" class="choice" id="buyPart"${T.coins>=6?'':' disabled'}>🔧 Buy a spare part<small>6 🪙</small></button><button type="button" class="choice" id="restBtn"${T.health<100?'':' disabled'}>😴 Rest a day<small>+20 ❤️ · costs 1 day and 5 🥫</small></button><button type="button" class="choice" id="forageBtn"${T.forage?' disabled':''}>🌿 Forage<small>${T.forage?'Done at this stop.':'3 review questions · +8 🥫 each'}</small></button></div>`+forkHTML();if($('fkB'))$('fkB').onclick=forkSwap;
  $('buyFood').onclick=()=>{T.coins-=5;T.food=Math.min(FOOD_MAX,T.food+20);showStop('🥫 +20 food.')};$('buyPart').onclick=()=>{T.coins-=6;T.parts++;showStop('🔧 +1 spare part.')};
  $('restBtn').onclick=()=>{T.day++;T.food=Math.max(0,T.food-FOOD_DAY);hp(20);showStop('😴 The crew rests for a day. +20 health for everyone.')};
  $('forageBtn').onclick=()=>{T.forage=1;T.fq=0;keep();askQ('forage');goTop()};
@@ -1053,7 +1070,7 @@ function wheel(x,y,r,a){cx.fillStyle='#fffdf6';cx.strokeStyle='#5b4636';cx.lineW
 const CREW_COL=[['#e0675a','#7a4a2b'],['#3f94c9','#2b2b2b'],['#7fbf6a','#b5651d'],['#b99cf0','#d9a441']];
 function drawCrew(x,y,u,moving,top){   /* top = the pass after the cart is drawn: riders' heads only */const kids=(T&&Array.isArray(T.crew)?T.crew:[100,100,100,100]),ride=T&&!gentle();let n=0;cx.lineCap='round';cx.lineJoin='round';
  kids.forEach((v,i)=>{const col=CREW_COL[i];if(ride&&v<25){if(!top)return;const hx=x-u*(2.75-i*.62),hy=y-u*2.0;cx.fillStyle='#f3c9a5';cx.beginPath();cx.arc(hx,hy,u*.26,0,7);cx.fill();cx.fillStyle=col[1];cx.beginPath();cx.arc(hx,hy-u*.06,u*.27,Math.PI,0);cx.fill();cx.fillStyle="#22313b";cx.beginPath();cx.arc(hx+u*.1,hy+u*.02,Math.max(.8,u*.035),0,7);cx.fill();return}if(top){n++;return}
-  const px=x-u*4.25-n*u*1.12,ph=RM||!moving?0:Math.sin(V.t*12+i*1.7),bob=RM||!moving?0:Math.abs(Math.sin(V.t*12+i*1.7))*u*.05,fy=y,hip=fy-u*.62-bob;n++;
+  const px=x-u*4.25-n*u*1.12,ck=['bea','moe','ty','al'][i],im=CREW_ART.indexOf(ck)>=0&&pic('crew-'+ck);if(im){const hh=u*1.75,ww=hh*im.naturalWidth/im.naturalHeight,b2=RM||!moving?0:Math.abs(Math.sin(V.t*12+i*1.7))*u*.07;cx.drawImage(im,px-ww/2,y-hh-b2,ww,hh);n++;return}const ph=RM||!moving?0:Math.sin(V.t*12+i*1.7),bob=RM||!moving?0:Math.abs(Math.sin(V.t*12+i*1.7))*u*.05,fy=y,hip=fy-u*.62-bob;n++;
   cx.strokeStyle='#4b3b33';cx.lineWidth=Math.max(1.6,u*.13);cx.beginPath();cx.moveTo(px,hip);cx.lineTo(px-ph*u*.24,fy);cx.moveTo(px,hip);cx.lineTo(px+ph*u*.24,fy);cx.stroke();
   cx.fillStyle=col[0];rr(px-u*.27,hip-u*.72,u*.54,u*.78,u*.16);cx.fill();
   cx.strokeStyle=col[0];cx.beginPath();cx.moveTo(px,hip-u*.55);cx.lineTo(px+u*.3+ph*u*.12,hip-u*.2);cx.stroke();
@@ -1083,9 +1100,17 @@ function drawStop(x,y,u,name,art){const im=art&&pic(art),topY=im?y-u*4.35:y-u*2.
  cx.fillStyle='#e0675a';cx.beginPath();cx.moveTo(x-u*1.4,y-u*1.5);cx.lineTo(x,y-u*2.5);cx.lineTo(x+u*1.4,y-u*1.5);cx.closePath();cx.fill();cx.stroke();cx.fillStyle='#8a5a2b';cx.fillRect(x-u*.25,y-u*.9,u*.5,u*.9);cx.fillStyle='#bfe6ff';cx.fillRect(x+u*.45,y-u*1.1,u*.4,u*.4)}
  if(!name)return;cx.font='800 '+Math.max(10,Math.min(13,u*.75))+'px system-ui,-apple-system,sans-serif';const w=cx.measureText(name).width+12,lx=Math.max(4,Math.min(V.w-w-4,x-w/2)),ly=Math.max(2,topY-22);if(lx+w<0||lx>V.w)return;
  cx.fillStyle='#fffefa';cx.strokeStyle='#8a5a2b';cx.lineWidth=1.5;rr(lx,ly,w,18,6);cx.fill();cx.stroke();cx.fillStyle='#22313b';cx.textAlign='left';cx.textBaseline='middle';cx.fillText(name,lx+6,ly+9.5)}
+/* 🌦 Weather and time of day (looks only, nothing in the game depends on them). Weather is fixed for each leg: snow on the summit climb, light rain on about 1 leg in 5. */
+function wxOf(L){if(L.bio==='peak')return'snow';if(T.kind==='school')return'';return seeded((T.leg+1)*7919+L.len)()<.2?'rain':''}
+function drawSky2(tod,L,w,h){const dawn=Math.max(0,1-tod/.18)*.22,dusk=Math.max(0,(tod-.72)/.28);
+ if(dawn>0){cx.fillStyle='rgba(255,188,140,'+dawn.toFixed(3)+')';cx.fillRect(0,0,w,h)}
+ if(dusk>0){cx.fillStyle='rgba(250,140,90,'+(dusk*.2).toFixed(3)+')';cx.fillRect(0,0,w,h);cx.fillStyle='rgba(70,60,120,'+(Math.max(0,dusk-.5)*.3).toFixed(3)+')';cx.fillRect(0,0,w,h)}
+ const wx=wxOf(L),t=RM?0:V.t;if(!wx)return;
+ if(wx==='rain'){cx.fillStyle='rgba(70,90,120,.10)';cx.fillRect(0,0,w,h);cx.strokeStyle='rgba(255,255,255,.4)';cx.lineWidth=1.2;cx.beginPath();const r=seeded(77);for(let i=0;i<22;i++){const x=(r()*w+t*-40)%w,y=(r()*h+t*260*(.7+r()*.5))%h,xx=x<0?x+w:x;cx.moveTo(xx,y);cx.lineTo(xx-3,y+9)}cx.stroke()}
+ else{cx.fillStyle='rgba(255,255,255,.9)';const r=seeded(55);for(let i=0;i<28;i++){const sp=.5+r(),x=((r()*w+Math.sin(t*.8+i)*8-V.x*.15)%w+w)%w,y=(r()*h+t*22*sp)%h;cx.beginPath();cx.arc(x,y,1.2+r()*1.4,0,7);cx.fill()}}}
 function drawScene(){const w=V.w,h=V.h,L=leg(),B=BIO[L.bio]||BIO.meadow;cx.setTransform(V.dpr,0,0,V.dpr,0,0);
  const g=cx.createLinearGradient(0,0,0,h*.7);g.addColorStop(0,B[0]);g.addColorStop(1,B[1]);cx.fillStyle=g;cx.fillRect(0,0,w,h);
- /* sun and clouds */cx.fillStyle='#fff3b0';cx.beginPath();cx.arc(w*.84,h*.2,h*.1,0,7);cx.fill();cx.fillStyle='#ffffffd9';
+ /* sun and clouds: the sun crosses the sky as this leg's miles go by */const tod=Math.max(0,Math.min(1,T.miles/(L.len||1)));cx.fillStyle=tod>.8?'#ffd08a':'#fff3b0';cx.beginPath();cx.arc(w*(.12+.76*tod),h*(.46-.3*Math.sin(Math.PI*tod)),h*.1,0,7);cx.fill();cx.fillStyle='#ffffffd9';
  for(let i=0;i<3;i++){const span=w+160,x0=((i*span/3+60-V.x*.05-(RM?0:V.t*3))%span+span)%span-80,y0=h*(.14+.08*((i*7)%3));cx.beginPath();cx.ellipse(x0,y0,26,9,0,0,7);cx.ellipse(x0+18,y0-6,16,9,0,0,7);cx.ellipse(x0-16,y0-4,14,7,0,0,7);cx.fill()}
  if(L.bio==='peak'){cx.fillStyle='#c9d6ea';cx.beginPath();cx.moveTo(w*.3,h*.66);cx.lineTo(w*.62,h*.08);cx.lineTo(w*.98,h*.66);cx.fill();cx.fillStyle='#fff';cx.beginPath();cx.moveTo(w*.62,h*.08);cx.lineTo(w*.535,h*.24);cx.lineTo(w*.6,h*.21);cx.lineTo(w*.64,h*.27);cx.lineTo(w*.7,h*.2);cx.fill()}
  hills(.15,h*.66,h*.26,B[2],1.3);hills(.4,h*.7,h*.16,B[3],1);
@@ -1095,14 +1120,15 @@ function drawScene(){const w=V.w,h=V.h,L=leg(),B=BIO[L.bio]||BIO.meadow;cx.setTr
  const u=Math.max(10,Math.min(20,h*.108)),cartX=Math.max(u*4,w*.34),road=ry+rh*.72,lag=V.target-V.x,moving=lag>1.5;
  if(T.phase==='event'&&curEv&&curEv.river||state.use==='river'&&!state.done){const rx=cartX+u*3.6,rw=u*5;cx.fillStyle='#6fb7e8';cx.beginPath();cx.moveTo(rx,gy);cx.lineTo(rx+rw,gy);cx.lineTo(rx+rw+u*1.5,h);cx.lineTo(rx-u*1.5,h);cx.fill();cx.strokeStyle='#ffffffaa';cx.lineWidth=2;for(let i=0;i<4;i++){const yy=gy+(h-gy)*(.18+i*.22),ph=RM?0:V.t*2+i;cx.beginPath();cx.moveTo(rx+u*.3+Math.sin(ph)*4,yy);cx.quadraticCurveTo(rx+rw*.5,yy-5,rx+rw-u*.3+Math.sin(ph)*4,yy);cx.stroke()}}
  const sx=cartX+(L.len-T.miles)*PX+lag+u*3.4;if(sx<w+u*3)drawStop(sx,ry+rh*.3,u,L.name,stopArt(L));
- if(T.kind==='trail'){const px=cartX-u*6.5-T.miles*PX+lag;if(px>-u*3)drawStop(px,ry+rh*.3,u,'',T.leg===0?'stop-base':stopArt(STOPS[T.leg-1]))}   /* the place you just left, behind the cart */
+ if(T.kind==='trail'){const px=cartX-u*6.5-T.miles*PX+lag;if(px>-u*3)drawStop(px,ry+rh*.3,u,'',T.leg===0?'stop-base':stopArt(so(T.leg-1)))}   /* the place you just left, behind the cart */
  drawCrew(cartX,road,u,moving);drawCart(cartX,road,u,V.x/(u*.6),moving);drawCrew(cartX,road,u,moving,1);
- drawFx(cartX,road,u,w,h,gy);
+ drawSky2(tod,L,w,h);drawFx(cartX,road,u,w,h,gy);
  if(V.rain>0){cx.fillStyle='rgba(60,80,110,'+(.22*Math.min(1,V.rain))+')';cx.fillRect(0,0,w,h);cx.strokeStyle='rgba(255,255,255,.55)';cx.lineWidth=1.5;const r=seeded(Math.floor(V.t*12));cx.beginPath();for(let i=0;i<40;i++){const x=r()*w,y=r()*h;cx.moveTo(x,y);cx.lineTo(x-4,y+11)}cx.stroke()}}
 
 if(IS1A){document.title='Trail Mixture! • ItsDrDan • CHEM 1A';document.querySelector('.hero .badge').textContent='🧭 Course review • ItsDrDan • CHEM 1A';document.querySelector('.subtitle').textContent='Lead a lab cart across '+NS+' chapters of CHEM 1A. Every right answer moves you down the trail.';if(!(window.BANK_SNAPSHOT&&BANK_SNAPSHOT.v1a&&Object.keys(BANK_SNAPSHOT.v1a).length))$('videoPanel').classList.add('hidden')}
 if(params.get('dsps')==='1'&&!S.easy){S.easy=true;save()}easyApply();$('easyBtn').onclick=easyToggle;$('easyHome').onclick=easyToggle;
 $('storyLog').addEventListener('click',e=>{const b=e.target.closest('[data-replay]');if(b)replay(b.dataset.replay,b)});
+$('crewRow').addEventListener('click',e=>{const s=e.target.closest('[data-c]');if(!s||!T)return;const i=+s.dataset.c;toast(JOBS[i][0]+' '+CREW[i]+', '+JOBS[i][1]+': '+JOBS[i][2]+'.'+(job(i)?'':' Too tired to help right now (needs 50 health).'))});
 lbRoll();lbTick();wkRoll();sndUI();
 buildHome();renderJ();video();renderBoard();if(LB.teach){$('boardPanel').open=true}
 /* deep links: ?exam=1.2.3 (Exam Prep Trail for those chapters)  ?dsps=1 (♿ Support mode on)  ?school=1  ?daily=1  ?trail=1  ?ch=6 (Day Hike for that chapter)  ?detour=1  ?summit=1   (add course=1A for the CHEM 1A trail) */
