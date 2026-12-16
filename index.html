@@ -280,22 +280,22 @@ const UNIT3B=[0,1,2,3,4,5,5,6,7,8,9,10,11,12,13,14,15,15],bankTags=ch=>IS3B?UNIT
 const PLAYLIST='PLEaxsqCAZKoAvzESG5KwkzeNLHWl0ElL9'; // fallback playlist (CHEM 3A)
 /* One stop per CHEM 3A chapter (same chapter titles as games/data/chapters.js). bio = the scenery on the way there.
    The route (v1.7): Central Valley orchards near Fresno, the foothills, Sequoia, Kings Canyon, then Yosemite. Stop names are chemistry puns set in that country; they are not official place names. */
-const STOPS=IS3B?[   /* CHEM 3B: the book's 15 chapters (Introductory Organic and Biological Chemistry). art = the painted picture each stop borrows from the CHEM 3A set until 3B pictures are painted (ART-BRIEF Set 7). */
- {ch:1,name:'Hybrid Orchards',title:'Bonding Review',bio:'orchard',art:'stop-2'},
- {ch:2,name:'Methane Meadows',title:'Alkanes and Cycloalkanes',bio:'foothill',art:'stop-6'},
- {ch:3,name:'Benzene Grove',title:'Alkenes, Alkynes, and Aromatic Compounds',bio:'grove',art:'stop-5'},
- {ch:4,name:'Hydroxyl Falls',title:'Alcohols, Phenols, Ethers, and Thiols',bio:'forest',art:'stop-3'},
- {ch:5,name:'Carbonyl Cave',title:'Aldehydes and Ketones',bio:'granite',art:'stop-4'},
- {ch:6,name:'Ester Landing',title:'Carboxylic Acids and Esters',bio:'marsh',art:'stop-12'},
- {ch:7,name:'Amide Ridge',title:'Amines and Amides',bio:'forest',art:'stop-11'},
- {ch:8,name:'Glucose Canyon',title:'Carbohydrates',bio:'canyon',art:'stop-1'},
- {ch:9,name:'Lipid Lake',title:'Lipids',bio:'lake',art:'stop-9'},
- {ch:10,name:'Peptide Pass',title:'Amino Acids and Proteins',bio:'cloud',art:'stop-8'},
- {ch:11,name:'Lock-and-Key Rock',title:'Enzymes and Vitamins',bio:'granite',art:'stop-13'},
- {ch:12,name:'Helix Overlook',title:'Nucleic Acids and Protein Synthesis',bio:'granite',art:'stop-1a-8'},
- {ch:13,name:'Glycolysis Glacier',title:'Carbohydrate Metabolism',bio:'snow',art:'stop-7'},
- {ch:14,name:'Krebs Cycle Dome',title:'Metabolism and Energy Production',bio:'alpenglow',art:'stop-14'},
- {ch:15,name:'Beta-Oxidation Peak',title:'Metabolism of Lipids and Proteins',bio:'peak',art:'stop-10'}]:IS1A?[   /* CHEM 1A: OpenStax Chemistry 2e chapters 1–11. art = the painted picture each stop borrows from the CHEM 3A set. */
+const STOPS=IS3B?[   /* CHEM 3B: the book's 15 chapters (Introductory Organic and Biological Chemistry). art = its painted badge (ART-BRIEF Set 7, assets/stop-3b-N.webp). */
+ {ch:1,name:'Hybrid Orchards',title:'Bonding Review',bio:'orchard',art:'stop-3b-1'},
+ {ch:2,name:'Methane Meadows',title:'Alkanes and Cycloalkanes',bio:'foothill',art:'stop-3b-2'},
+ {ch:3,name:'Benzene Grove',title:'Alkenes, Alkynes, and Aromatic Compounds',bio:'grove',art:'stop-3b-3'},
+ {ch:4,name:'Hydroxyl Falls',title:'Alcohols, Phenols, Ethers, and Thiols',bio:'forest',art:'stop-3b-4'},
+ {ch:5,name:'Carbonyl Cave',title:'Aldehydes and Ketones',bio:'granite',art:'stop-3b-5'},
+ {ch:6,name:'Ester Landing',title:'Carboxylic Acids and Esters',bio:'marsh',art:'stop-3b-6'},
+ {ch:7,name:'Amide Ridge',title:'Amines and Amides',bio:'forest',art:'stop-3b-7'},
+ {ch:8,name:'Glucose Canyon',title:'Carbohydrates',bio:'canyon',art:'stop-3b-8'},
+ {ch:9,name:'Lipid Lake',title:'Lipids',bio:'lake',art:'stop-3b-9'},
+ {ch:10,name:'Peptide Pass',title:'Amino Acids and Proteins',bio:'cloud',art:'stop-3b-10'},
+ {ch:11,name:'Lock-and-Key Rock',title:'Enzymes and Vitamins',bio:'granite',art:'stop-3b-11'},
+ {ch:12,name:'Helix Overlook',title:'Nucleic Acids and Protein Synthesis',bio:'granite',art:'stop-3b-12'},
+ {ch:13,name:'Glycolysis Glacier',title:'Carbohydrate Metabolism',bio:'snow',art:'stop-3b-13'},
+ {ch:14,name:'Krebs Cycle Dome',title:'Metabolism and Energy Production',bio:'alpenglow',art:'stop-3b-14'},
+ {ch:15,name:'Beta-Oxidation Peak',title:'Metabolism of Lipids and Proteins',bio:'peak',art:'stop-3b-15'}]:IS1A?[   /* CHEM 1A: OpenStax Chemistry 2e chapters 1–11. art = the painted picture each stop borrows from the CHEM 3A set. */
  {ch:1,name:'Metric Orchards',title:'Essential Ideas',bio:'orchard',art:'stop-1'},
  {ch:2,name:'Proton Foothills',title:'Atoms, Molecules, and Ions',bio:'foothill',art:'stop-2'},
  {ch:3,name:'Mole Grove',title:'Composition of Substances and Solutions',bio:'grove',art:'stop-5'},
@@ -620,8 +620,8 @@ const nStars=()=>STOPS.filter(s=>S.stars[s.ch]>0).length;
 /* 🎒 Trail souvenirs: one per stop, earned by reaching that stop with three stars on any trip (S.stars), plus the summit flag. */
 const SOUV={'Metric Orchards':['📏','Meter stick'],'Proton Foothills':['⚛️','Atom model'],'Spectrum Falls':['🌈','Glass prism'],'Ionic Crystal Cave':['💎','Cave crystal'],'Mole Grove':['🌲','Sequoia cone'],'Dipole Divide':['🧲','Trail magnet'],'Orbital Overlook':['🎈','Balloon orbital model'],'Melting Point':['🧊','Ice that holds at 0 °C'],'Boyle’s Pass':['🫧','Bubble jar'],'Lake Solute':['🧪','Volumetric flask'],'Combustion Canyon':['🕯','Canyon candle'],'Yield Ridge':['⚖️','Pan balance'],'Litmus Landing':['📜','Litmus strip'],'Balance Rock':['🪨','Rocking stone'],'Half-Life Dome':['🏮','Glow lantern']};
 /* painted souvenirs (assets/souv-<slug>.webp; slug = the stop name in lower case with dashes, or 'summit') and crew (assets/crew-bea|moe|ty|al.webp). Add a name when its picture is added. */
-const BG_ART=['valley','foothills','forest','granite','high','night'],BG_ART2=['valley','foothills','forest','granite','high'],PROP_ART=['pine','tree','rock','reed'],PROP_H={pine:1.4,tree:1.37,rock:.6,reed:1},BG_OF={night:'night',orchard:'valley',foothill:'foothills',meadow:'valley',grove:'forest',forest:'forest',marsh:'forest',granite:'granite',canyon:'granite',lake:'granite',cloud:'high',snow:'high',alpenglow:'high',peak:'high'},SOUV_ART=['balance-rock','boyle-s-pass','combustion-canyon','dipole-divide','half-life-dome','ionic-crystal-cave','lake-solute','litmus-landing','melting-point','metric-orchards','mole-grove','orbital-overlook','proton-foothills','spectrum-falls','summit','yield-ridge'],CREW_ART=['bea','moe','ty','al'];const slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const souvPic=(key,emoji)=>SOUV_ART.indexOf(key)>=0?'<img src="assets/souv-'+key+'.webp" alt="" width="46" height="46" loading="lazy" decoding="async">':'<i aria-hidden="true">'+emoji+'</i>';
-Object.assign(SOUV,{'Hybrid Orchards':['🌳','Grafted twig'],'Methane Meadows':['🔥','Propane canister'],'Benzene Grove':['💍','Benzene ring'],'Hydroxyl Falls':['🦨','Skunk warning sign'],'Carbonyl Cave':['🪞','Cave mirror'],'Ester Landing':['🍓','Fruit-scented ester'],'Amide Ridge':['⛺','Nylon tent cord'],'Glucose Canyon':['🍯','Honey stick'],'Lipid Lake':['🫒','Olive oil flask'],'Peptide Pass':['🕸️','Spider silk thread'],'Lock-and-Key Rock':['🔑','Old cabin key'],'Helix Overlook':['🧬','DNA bead bracelet'],'Glycolysis Glacier':['🧊','Glacier ice chip'],'Krebs Cycle Dome':['🔋','ATP battery charm'],'Beta-Oxidation Peak':['🥜','Trail-mix peanut']});   /* CHEM 3B souvenirs (emoji until painted) */
+const BG_ART=['valley','foothills','forest','granite','high','night'],BG_ART2=['valley','foothills','forest','granite','high'],PROP_ART=['pine','tree','rock','reed'],PROP_H={pine:1.4,tree:1.37,rock:.6,reed:1},BG_OF={night:'night',orchard:'valley',foothill:'foothills',meadow:'valley',grove:'forest',forest:'forest',marsh:'forest',granite:'granite',canyon:'granite',lake:'granite',cloud:'high',snow:'high',alpenglow:'high',peak:'high'},SOUV_ART=['hybrid-orchards','methane-meadows','benzene-grove','hydroxyl-falls','carbonyl-cave','ester-landing','amide-ridge','glucose-canyon','lipid-lake','peptide-pass','lock-and-key-rock','helix-overlook','glycolysis-glacier','krebs-cycle-dome','beta-oxidation-peak','balance-rock','boyle-s-pass','combustion-canyon','dipole-divide','half-life-dome','ionic-crystal-cave','lake-solute','litmus-landing','melting-point','metric-orchards','mole-grove','orbital-overlook','proton-foothills','spectrum-falls','summit','yield-ridge'],CREW_ART=['bea','moe','ty','al'];const slug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const souvPic=(key,emoji)=>SOUV_ART.indexOf(key)>=0?'<img src="assets/souv-'+key+'.webp" alt="" width="46" height="46" loading="lazy" decoding="async">':'<i aria-hidden="true">'+emoji+'</i>';
+Object.assign(SOUV,{'Hybrid Orchards':['🌳','Grafted twig'],'Methane Meadows':['🔥','Propane canister'],'Benzene Grove':['💍','Benzene ring'],'Hydroxyl Falls':['🦨','Skunk warning sign'],'Carbonyl Cave':['🪞','Cave mirror'],'Ester Landing':['🍓','Fruit-scented ester'],'Amide Ridge':['⛺','Nylon tent cord'],'Glucose Canyon':['🍯','Honey stick'],'Lipid Lake':['🫒','Olive oil flask'],'Peptide Pass':['🕸️','Spider silk thread'],'Lock-and-Key Rock':['🔑','Old cabin key'],'Helix Overlook':['🧬','DNA bead bracelet'],'Glycolysis Glacier':['🧊','Glacier ice chip'],'Krebs Cycle Dome':['🔋','ATP battery charm'],'Beta-Oxidation Peak':['🥜','Trail-mix peanut']});   /* CHEM 3B souvenirs (painted, ART-BRIEF Set 7; the emoji is the fallback) */
 const souvGot=s=>S.stars[s.ch]===3,souvCount=()=>STOPS.filter(souvGot).length+(S.summit===3?1:0);
 function renderShelf(){const el=$('shelf');if(!el)return;el.innerHTML=STOPS.map(s=>{const v=SOUV[s.name]||['🎁','Souvenir'],g=souvGot(s);return '<div class="'+(g?'got':'')+'">'+souvPic(slug(s.name),v[0])+esc(v[1])+'<small>'+(g?esc(s.name):'★★★ at '+esc(s.name))+'</small></div>'}).join('')+'<div class="'+(S.summit===3?'got':'')+'">'+souvPic('summit','🚩')+'Summit flag<small>'+(S.summit===3?'Summit Station':'★★★ on a Summit Climb')+'</small></div>'}
 const D3=IS1A?72:IS3B?96:90,D2=IS1A?92:IS3B?123:115;   /* Long Trail days for ★★★ and ★★ (the 1A trail is 300 miles shorter) */

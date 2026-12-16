@@ -2,8 +2,9 @@
 
 Journey-and-supplies review game for all of CHEM 3A (LibreTexts *Introductory Chemistry, Atoms First for FCC*, Chapters 1–14). Live at https://itsdrdan.github.io/trailmixture/
 
-Current version: 1.20.1
+Current version: 1.21
 
+- v1.21: painted art for the CHEM 3B trail (ART-BRIEF Set 7): 15 stop badges `assets/stop-3b-1…15.webp` (256 px) and 15 souvenirs `assets/souv-<stop>.webp` (138 px). Each 3B stop now shows its own picture instead of a borrowed 3A one; tools/check.js requires it.
 - v1.20.1: a unit-conversion chain from the question bank keeps each bracketed factor and its power together, so a phone no longer breaks the line before )² (glue() in prep); taller brackets and a little space around × and = in those chains.
 - v1.20: a CHEM 3B trail (`?course=3B`). The trail follows the 15 chapters of the CHEM 3B book; the question bank files 3B items under the 17 old course units, and `UNIT3B` (the same map as games/data/chapters.js) sends each unit to its book chapter (`bankTags`, `bookCh`). New stops, story lines, trail notes and souvenirs; each stop borrows a CHEM 3A painting until 3B pictures are made (ART-BRIEF Set 7). Saved apart from 3A and 1A (`-3b` keys). The offline copy now holds 75 CHEM 3B items and the 3B lesson videos by book chapter. Class method cards and new-numbers questions stay CHEM 3A only.
 - v1.19: the two paintings of a region now join with a crossfade loop (painting 1 → 2 → 1) instead of mirror copies, so no landmark appears twice as a mirror pair. Night camp draws dark pine silhouettes instead of daytime trees. A number answer with no sig-fig count shows the zeros its explanation uses (7.60, not 7.6). Trail School spans its row on wide screens.

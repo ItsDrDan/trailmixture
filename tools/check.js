@@ -27,7 +27,7 @@ ok(Object.keys(RIVERS1A).length === 4 && Object.keys(RIVERS1A).every(k => +k >= 
 const STOPS3B = grab('STOPS', ';\\nconst SUMMIT', '3B') || [], RIVERS3B = grab('RIVERS', ';', '3B') || {}, PLACE3B = grab('PLACE', ',BASE_FT', '3B') || [];
 ok(STOPS3B.length === 15 && STOPS3B.every((s, i) => s.ch === i + 1), 'CHEM 3B STOPS must list chapters 1 to 15 in order');
 ok(new Set(STOPS3B.map(s => s.name)).size === 15 && STOPS3B.every(s => !STOPS.concat(STOPS1A).some(x => x.name === s.name)), 'CHEM 3B stop names must be different from each other and from the other trails');
-for (const s of STOPS3B) { ok(BIO[s.bio] && BIO[s.bio].length === 7, '3B stop ' + s.name + ': scenery is not in BIO'); ok(/^stop-(1a-)?\d+$/.test(s.art || '') && fs.existsSync(path.join(ROOT, 'assets', s.art + '.webp')), '3B stop ' + s.name + ': art picture is missing'); }
+for (const s of STOPS3B) { ok(BIO[s.bio] && BIO[s.bio].length === 7, '3B stop ' + s.name + ': scenery is not in BIO'); ok(s.art === 'stop-3b-' + s.ch && fs.existsSync(path.join(ROOT, 'assets', s.art + '.webp')), '3B stop ' + s.name + ': needs its own painted badge assets/stop-3b-' + s.ch + '.webp (ART-BRIEF Set 7)'); }
 ok(PLACE3B.length === 15, 'CHEM 3B PLACE needs one place per stop (found ' + PLACE3B.length + ')');
 ok(Object.keys(RIVERS3B).length === 4 && Object.keys(RIVERS3B).every(k => +k >= 1 && +k <= 14), 'CHEM 3B RIVERS: 4 rivers on legs 1 to 14');
 { const u = /const UNIT3B=\[([^\]]*)\]/.exec(game), m = u && u[1].split(',').map(Number); ok(!!m && m.length === 18 && m[0] === 0 && [...Array(15)].every((_, i) => m.includes(i + 1)), 'UNIT3B maps the 17 bank units onto all 15 book chapters'); }

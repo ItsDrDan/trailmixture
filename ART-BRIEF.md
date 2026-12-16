@@ -264,7 +264,7 @@ The game works without these. Each one replaces something the game still draws w
 | `bg-granite-2.png` | Kings Canyon: a long granite wall with a thin waterfall, pines along the base |
 | `bg-high-2.png` | High Sierra: a wide snowfield saddle between two rounded peaks, a small frozen tarn |
 
-## Set 7: the CHEM 3B trail (to do)
+## Set 7: the CHEM 3B trail (done, in the game since v1.21)
 
 Since v1.20 there is a CHEM 3B trail (`?course=3B`, organic and biological chemistry) with **15 new stops**. For now each one borrows a CHEM 3A picture. These pictures give the 3B stops their own look. Ask for them in the same chat as the earlier sets, and attach the finished logo and one Set 4 stop badge so the style matches.
 
