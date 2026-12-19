@@ -16,7 +16,7 @@
     "class board",
     "CHEM 3B"
   ],
-  "version": "1.21",
+  "version": "1.21.1",
   "status": "working",
   "provides": [
     {

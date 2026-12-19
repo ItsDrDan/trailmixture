@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- ============================================================================
  TRAIL MIXTURE!  (repo ItsDrDan/trailmixture)  ·  CHEM 3A trail-journey review, built from game-template.html
  An original journey-and-supplies game: a mole named Digby pulls a lab cart from Base Camp to Summit Station,
@@ -43,7 +43,7 @@
 <style>
 :root{--ink:#22313b;--muted:#5c6a75;--line:#e4dfd3;--card:#fffefa;--blue:#4a9fd6}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.45;min-height:100vh;
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.45;min-height:100vh;min-height:100dvh;
  background:radial-gradient(circle at 8% -5%,#dff0ff 0,transparent 38%),radial-gradient(circle at 95% 5%,#ffe6df 0,transparent 34%),linear-gradient(120deg,#f3faff,#fffaf2 50%,#fff3f1);background-attachment:fixed}
 button,input,select{font:inherit;color:inherit}.hidden{display:none!important}
 html{touch-action:manipulation}   /* required: stops iOS Safari zooming when a student double-taps a button */
@@ -79,6 +79,7 @@ button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
 .toprow{display:flex;justify-content:space-between;align-items:center;gap:12px}.toprow h2{min-width:0}#campBtn{flex:none}
 .toprow h2{margin:0;font-size:25px;font-weight:900;line-height:1.15}.toprow h2 small{display:block;font-size:13.5px;font-weight:700;color:var(--muted)}
 /* the trail scene */
+.dash{display:contents}
 .scene{position:relative;height:170px;border-radius:16px;overflow:hidden;margin:10px 0 8px;border:2px solid #dbe6ee;background:#cfe9fb}
 .scene canvas{display:block;width:100%;height:100%}
 .dots{display:flex;align-items:center;justify-content:space-between;margin:2px 2px 6px;position:relative}
@@ -192,8 +193,8 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 @media(min-width:1001px){.scene{height:250px;margin:10px 0 8px}.main{grid-template-rows:auto auto auto 1fr}
  body.intrip .hero{padding-top:8px;padding-bottom:8px}body.intrip .subtitle,body.intrip .hero .badge{display:none}body.intrip .hero h1{font-size:28px;margin:0}body.intrip .logo{width:52px;flex-basis:52px}
  /* the one-row stats + crew + pace needs a card at least ~800 px wide; narrower laptops keep them stacked */
- @media(min-width:1240px){#practice:not(.hidden){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,1fr);column-gap:12px;align-items:center}#practice>*{grid-column:1/-1;min-width:0}
- #practice>#statBar{grid-column:1}#practice>#crewRow{grid-column:2;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}#practice>#paceRow{grid-column:3;margin:0}#paceRow>span{display:none}#paceRow button{font-size:13.5px;padding:0 4px}.stat b{font-size:19px}}
+ @media(min-width:1240px){#practice:not(.hidden){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,1fr);column-gap:12px;align-items:center}#practice>*,#dash>*{grid-column:1/-1;min-width:0}
+ #dash>#statBar{grid-column:1}#dash>#crewRow{grid-column:2;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}#dash>#paceRow{grid-column:3;margin:0}#paceRow>span{display:none}#paceRow button{font-size:13.5px;padding:0 4px}.stat b{font-size:19px}}
  #qPrompt,#qArea,#btnRow,#hintBox,#fb,#nextBottom{width:100%;max-width:720px;margin-left:auto;margin-right:auto}
  .modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mode{grid-template-columns:76px 1fr;min-height:98px;padding:12px 16px;column-gap:14px}.mode .ic,.mode .ic.art{width:74px;height:74px}.mode .ic{font-size:34px}.mode b{font-size:20px}.mode small{font-size:14px}#m-school{grid-column:1/-1}}
 @media(max-width:700px){.app{padding:10px}.card{padding:14px}.hero{padding:12px 14px}.subtitle{display:none}.logo{width:72px;flex-basis:72px}.options{grid-template-columns:1fr}
@@ -202,6 +203,33 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 /* bank prompts with a big one-line sequence (CHEM 3B nucleic acids: font-size 30.4px, nowrap) shrink to fit a phone; anything still too wide scrolls inside the question instead of being cut off */
 #qPrompt{overflow-x:auto;max-width:100%}@media(max-width:700px){#qPrompt .prompt,.opt{overflow-wrap:anywhere}}   /* long condensed formulas (CH3CH2CH(CH3)…) may break on a phone */
 #qPrompt span[style*="monospace"]{font-size:clamp(13px,4.7vw,30.4px)!important}#qPrompt svg{max-width:100%;height:auto}
+/* 📱↔ phone turned sideways (short landscape, 2026-12-18): notch padding, smaller header, and a trip splits into two columns:
+   the trail dashboard (scene, map, supplies, crew, pace) stays in view on the left; the question, buttons and feedback sit on the right. */
+.app{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right));padding-bottom:max(40px,env(safe-area-inset-bottom))}
+.toast{bottom:calc(22px + env(safe-area-inset-bottom))}
+@media(max-width:700px){.app{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));padding-bottom:max(10px,env(safe-area-inset-bottom))}}
+@media(orientation:landscape) and (max-height:500px){
+ .app{padding-top:6px}.hero{padding:8px 14px}.hero h1{font-size:28px;margin:2px 0}.subtitle{display:none}.logo{width:56px;flex-basis:56px}
+ body.intrip .hero .badge{display:none}body.intrip .hero h1{font-size:24px;margin:0}body.intrip .logo{width:44px;flex-basis:44px}body.intrip .hero{padding:6px 14px}
+ .card{padding:12px}
+ #practice:not(.hidden){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:repeat(9,auto) 1fr;column-gap:12px;align-items:start;overflow:hidden;overflow:clip}
+ #practice>*{grid-column:2;min-width:0}
+ #practice>.dash{display:block;grid-column:1;grid-row:1/-1;position:sticky;top:max(6px,env(safe-area-inset-top))}
+ .scene{height:clamp(96px,calc(100vh - 262px),170px);height:clamp(96px,calc(100dvh - 262px),170px);margin:0 0 6px}
+ .dots{margin:0 2px 4px}.legbar{margin-bottom:6px;font-size:12.5px}
+ .stats{gap:4px}.stat{padding:3px 2px}.stat b{font-size:16px}.stat small{font-size:10px}
+ .crew{gap:4px;margin-top:4px}.pace{margin:6px 0 0;font-size:12.5px}.pace button{font-size:13px;padding:0 4px}
+ .toprow h2{font-size:19px}.toprow h2 small{font-size:12px}
+ .prompt{font-size:17px;margin:8px 0 6px}.event{margin:8px 0 4px;padding:8px 10px}.event b{font-size:16.5px}.event .ic{font-size:32px}.event img.evpic{width:56px;height:56px}
+ .options{grid-template-columns:1fr}.opt{min-height:48px;font-size:16px;padding:8px 12px}.choice{min-height:48px;font-size:15.5px}
+ .story img{max-height:calc(100vh - 210px);max-height:calc(100dvh - 210px);object-fit:cover}
+ .btnrow{margin-top:10px}
+ .debrief .art{width:80px;height:80px}.debrief .big{font-size:36px}
+ #paceRow>span{display:none}
+ /* toasts sit bottom-left, over the dashboard, so they never cover Check or Travel on */
+ .toast{left:max(12px,env(safe-area-inset-left));max-width:44vw;transform:translate(0,30px)}.toast.on{transform:translate(0,0)}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:740px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}.legbar{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .topbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}.topbar button{min-height:44px}.topbar [aria-expanded=true]{background:#e9ecff;border-color:#9aa5e8}
 @media(max-width:700px){.topbar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.topbar #tourSlot{display:flex}.topbar #tourSlot>*{flex:1;margin:0}.topbar button{padding-left:6px;padding-right:6px;font-size:14.5px;white-space:nowrap}}
@@ -242,12 +270,14 @@ body.big .prompt{font-size:23px;line-height:1.45}body.big .opt{font-size:20px;mi
 </section>
 <section class="card hidden" id="practice">
  <div class="toprow"><h2 id="modeTitle">Trail</h2><span class="tools"><button type="button" class="dd-btn-quiet" id="easyBtn" aria-pressed="false" aria-label="Support mode: larger text, read aloud, less motion, gentle trail">♿</button><button type="button" class="dd-btn-quiet" id="sndBtn" aria-pressed="false" aria-label="Sound and music">🔇</button><button type="button" class="dd-btn-quiet" id="campBtn">↩ Camp</button></span></div>
+ <div class="dash" id="dash"><!-- the trail dashboard (scene, map, supplies, crew, pace); display:contents except on a phone turned sideways, where it is the left column -->
  <div class="scene"><canvas id="sky" role="img" aria-label="A mole pulls a lab cart along the trail"></canvas></div>
  <div id="trailMap"></div>
  <div class="stats" id="statBar">
   <span class="stat s1"><b id="nDay">1</b><small>📅 Day</small></span><span class="stat s2"><b id="nFood">0</b><small>🥫 Food</small></span><span class="stat s3"><b id="nHealth">0</b><small>❤️ Health</small></span><span class="stat s4"><b id="nParts">0</b><small>🔧 Parts</small></span><span class="stat s5"><b id="nCoins">0</b><small>🪙 Coins</small></span></div>
  <div class="crew" id="crewRow" role="group" aria-label="Crew health"></div>
  <div class="pace" id="paceRow" role="group" aria-label="Travel pace"><span>Pace</span><button type="button" data-p="easy">🐢 Easy</button><button type="button" data-p="steady">🥾 Steady</button><button type="button" data-p="push">🏃 Push</button></div>
+ </div>
  <div id="qPrompt"></div><div id="qArea"></div>
  <!-- one filled button at a time: Check Answer while answering; after Check this row hides and the Next button shows under the explanation -->
  <div class="btnrow dd-answer" id="btnRow"><button class="btn dd-btn" id="checkBtn">Check Answer</button><button class="btn dd-btn-soft dd-hint" id="hintBtn">💡 Hint</button><button class="btn dd-btn-soft dd-show" id="showBtn">👀 Show answer</button></div>
@@ -1212,6 +1242,8 @@ const V={w:300,h:170,dpr:1,x:0,target:0,t:0,last:0,rain:0,seen:true};
 if(window.IntersectionObserver)new IntersectionObserver(es=>{V.seen=es[0].intersectionRatio>=.6},{threshold:[0,.6,1]}).observe(sky);
 function size(){const r=sky.getBoundingClientRect();if(!r.width)return;V.dpr=Math.min(2,window.devicePixelRatio||1);V.w=r.width;V.h=r.height;sky.width=Math.round(r.width*V.dpr);sky.height=Math.round(r.height*V.dpr)}
 addEventListener('resize',()=>{if(view==='trail')size()});
+/* turning the phone mid-trip: iOS reports the new size a moment late, so measure the scene again and bring the trip card back into view (the trip, its supplies and the open question stay) */
+{const turn=()=>{if(view!=='trail')return;const r=$('practice').getBoundingClientRect(),back=r.bottom>0&&r.top<innerHeight;[350,900].forEach(t=>setTimeout(()=>{if(view!=='trail')return;size();if(back&&window.ddView){const land=matchMedia('(orientation:landscape) and (max-height:500px)').matches,nb=$('nextBottom');const fb=$('fb');try{if(!nb.classList.contains('hidden')||fb.textContent.trim())ddView.reveal(nb.classList.contains('hidden')?fb:nb,{block:'nearest',margin:16,behavior:'auto'});/* answered: keep the feedback (and Travel on) in view */else ddView.reveal($('practice'),land?{block:'start',margin:0,behavior:'auto'}:{block:'question',behavior:'auto'})}catch(e){}}},t))};addEventListener('orientationchange',turn);if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',turn)}
 function frame(ts){raf=0;if(view!=='trail'||!T)return;const dt=Math.min(.05,(ts-(V.last||ts))/1000);V.last=ts;V.t+=dt;
  if(RM)V.x=V.target;else if(V.seen)V.x+=(V.target-V.x)*Math.min(1,dt*2.2);V.rain=Math.max(0,V.rain-dt);if(V.fx)V.fx.t+=dt;
  if(CUT){if(!RM)CUT.t=Math.min(CUT.c.dur,CUT.t+dt);try{drawCut()}catch(e){}cutCaps();cutSnd(CUT);if(CUT.t>=CUT.c.dur&&!CUT.fin){CUT.fin=1;$('nextBottom').textContent='Continue →'}raf=requestAnimationFrame(frame);return}
